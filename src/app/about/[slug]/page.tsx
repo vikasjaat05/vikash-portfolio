@@ -13,6 +13,7 @@ import Counter from "@/components/Counter";
 import CTA from "@/components/CTA";
 import ResumeExperienceSection from "@/components/ResumeExperienceSection";
 import WorkspaceGear from "@/components/WorkspaceGear";
+import WikiProfile from "@/components/WikiProfile";
 import { getCategory } from "@/data/portfolio";
 import { getFounder, getAllFounderSlugs } from "@/lib/team-data";
 import { clip, ldJson } from "@/lib/seo";
@@ -99,6 +100,9 @@ export default async function TeamMemberPage({
           description={founder.bio}
           breadcrumb={[{ label: "About", href: "/about" }, { label: founder.name }]}
         />
+
+        {/* 1b. Encyclopedia-style profile: answers "Who is Vikash Choudhary?" */}
+        {founder.slug === "vikash-choudhary" && <WikiProfile />}
 
         {/* 2. About */}
         <section id="about" className="px-6 md:px-10 py-20 md:py-28">
