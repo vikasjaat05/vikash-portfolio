@@ -53,7 +53,7 @@ export const EXPLORATIONS = [
 ];
 
 export const STATS = [
-  { value: "8+", label: "Years Experience" },
-  { value: "40+", label: "Sites Shipped" },
-  { value: "97%", label: "Client Retention" },
+  { value: "2", label: "Years Experience" },
+  { value: "15", label: "Portfolio Projects" },
+  { value: "3", label: "Companies Worked With" },
 ];

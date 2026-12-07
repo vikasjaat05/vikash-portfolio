@@ -11,7 +11,7 @@ export default function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section className="relative py-24 md:py-36 px-6 md:px-10 bg-white">
+    <section id="faq" className="relative py-24 md:py-36 px-6 md:px-10 bg-white scroll-mt-24">
       <div className="max-w-[1000px] mx-auto">
         <Reveal>
           <div className="flex items-center justify-center gap-3 mb-6">

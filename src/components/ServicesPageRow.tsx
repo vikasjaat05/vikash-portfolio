@@ -48,7 +48,7 @@ const SERVICE_PREVIEWS: Record<string, PreviewData> = {
     imageUrl:
       "https://res.cloudinary.com/dh0amtajw/image/upload/v1783577413/eda9108d-48f3-4060-878a-234360ddd785_toe3tv.png",
     slug: "/work/web/maison-nagi",
-    metric: "0.6s Load Time • +38% Mobile Conversion",
+    metric: "Bespoke Theme • Multi-Currency Checkout",
     turnaround: "2 – 4 Weeks",
     idealFor: "Luxury brands, high-growth DTC stores & global merchants",
   },
@@ -59,7 +59,7 @@ const SERVICE_PREVIEWS: Record<string, PreviewData> = {
     imageUrl:
       "https://res.cloudinary.com/dh0amtajw/image/upload/v1783577279/25b3c37a-add8-4e2e-920a-fa6239df736b_jyz3ni.png",
     slug: "/work/web/solax24",
-    metric: "99/100 Lighthouse • 3.2x Inquiries",
+    metric: "Solar ROI Estimator • DE / EN Routing",
     turnaround: "3 – 6 Weeks",
     idealFor: "SaaS startups, enterprise tools, portals & complex web apps",
   },
@@ -81,7 +81,7 @@ const SERVICE_PREVIEWS: Record<string, PreviewData> = {
     imageUrl:
       "https://res.cloudinary.com/dh0amtajw/image/upload/v1783576778/1fd8772d-4e80-4c1e-b1bb-36b5fe9ed7f4_nda3wy.png",
     slug: "/work/web/flaneur-global",
-    metric: "+45% AOV • Bespoke Color Visualizer",
+    metric: "Bespoke Color Visualizer • Bundles",
     turnaround: "1 – 3 Weeks",
     idealFor: "Existing stores & apps with sluggish speed or low conversion",
   },

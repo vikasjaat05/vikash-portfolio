@@ -244,7 +244,7 @@ export default function ResumeExperienceSection() {
                   Looking for the PDF?
                 </h3>
                 <p className="text-sm text-white/70 leading-relaxed mb-6">
-                  Download or inspect the official high-resolution resume sheet (Vikash_Chaudhry_Resume.pdf) with verified contact and employment history.
+                  Download or inspect the official high-resolution resume sheet (Vikash_Choudhary_Resume.pdf) with verified contact and employment history.
                 </p>
                 <div className="flex flex-wrap items-center gap-3">
                   <Link

@@ -14,7 +14,7 @@ export default function TrustBar() {
       <div className="max-w-[1400px] mx-auto mb-5 sm:mb-7">
         <Reveal>
           <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-black/45">
-            What We Do
+            What I Do
           </p>
         </Reveal>
       </div>

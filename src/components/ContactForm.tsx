@@ -63,7 +63,7 @@ export default function ContactForm({ defaultEmail = "", requestedPlan }: { defa
           Message sent.
         </h3>
         <p className="text-black/60 max-w-sm">
-          Thanks for reaching out — we&apos;ll get back to you within one business day.
+          Thanks for reaching out — I&apos;ll get back to you within one business day.
         </p>
       </motion.div>
     );

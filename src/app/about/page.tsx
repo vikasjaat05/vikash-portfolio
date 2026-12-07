@@ -8,7 +8,8 @@ import FounderCard from "@/components/FounderCard";
 import Counter from "@/components/Counter";
 import CTA from "@/components/CTA";
 import { HOW_WE_WORK } from "@/data/howWeWork";
-import { Clock3, Repeat2, ArrowUpRight } from "lucide-react";
+import { Clock3, Layers, ArrowUpRight } from "lucide-react";
+import { WORK_CATEGORIES } from "@/data/portfolio";
 import { getFounders } from "@/lib/team-data";
 import Link from "next/link";
 import ResumeExperienceSection from "@/components/ResumeExperienceSection";
@@ -19,22 +20,23 @@ export const metadata: Metadata = {
     absolute: "About Vikash Choudhary | Web & Shopify Developer",
   },
   description:
-    "Learn about Vikash Choudhary, a Web & Shopify Developer specializing in high-converting luxury e-commerce storefronts, bespoke Liquid themes, and modern Next.js engineering.",
+    "About Vikash Choudhary, a Shopify and frontend developer from India building custom Liquid themes, eCommerce storefronts and Next.js websites.",
   alternates: {
     canonical: "https://vikash.website/about",
   },
   openGraph: {
     title: "About Vikash Choudhary | Web & Shopify Developer",
     description:
-      "Learn about Vikash Choudhary, a Web & Shopify Developer specializing in high-converting luxury e-commerce storefronts, bespoke Liquid themes, and modern Next.js engineering.",
+      "About Vikash Choudhary, a Shopify and frontend developer from India building custom Liquid themes, eCommerce storefronts and Next.js websites.",
     url: "https://vikash.website/about",
     type: "profile",
   },
 };
 
+// Only verifiable numbers: experience since Jan 2025, and the case studies listed on /work.
 const STATS = [
-  { icon: Clock3, value: 1, suffix: "+", label: "Years Experience" },
-  { icon: Repeat2, value: 98, suffix: "%", label: "Client Satisfaction" },
+  { icon: Clock3, value: 2, suffix: "", label: "Years Experience" },
+  { icon: Layers, value: WORK_CATEGORIES.reduce((n, c) => n + c.items.length, 0), suffix: "", label: "Portfolio Projects" },
 ];
 
 export default async function AboutPage() {

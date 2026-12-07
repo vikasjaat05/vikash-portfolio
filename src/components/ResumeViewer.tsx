@@ -19,15 +19,15 @@ import {
   ExternalLink,
 } from "lucide-react";
 
-const RESUME_PDF = "/Vikash_Chaudhry_Resume.pdf";
-const RESUME_IMG = "/Vikash_Chaudhry_Resume.png";
+const RESUME_PDF = "/Vikash_Choudhary_Resume.pdf";
+const RESUME_IMG = "/Vikash_Choudhary_Resume.png";
 
 const PLAIN_TEXT_RESUME = `VIKASH CHAUDHRY
 Shopify Developer | Frontend Developer | E-commerce
 +91 80001 65311 | vikkijaat800@gmail.com | Alwar, Rajasthan, India
 
 PROFESSIONAL SUMMARY
-Frontend and Shopify Developer with 1.5+ years of hands-on experience building, customising and maintaining e-commerce websites. Skilled in Shopify Liquid, HTML, CSS and JavaScript, with working experience in WordPress, responsive design and conversion-focused store layouts. Manages multi-channel product catalogues across Amazon, Flipkart, eBay and Etsy, and creates marketing visuals in Canva. Seeking to contribute to a product or e-commerce team in a structured, fast-paced organisation.
+Frontend and Shopify Developer with 2 years of hands-on experience building, customising and maintaining e-commerce websites. Skilled in Shopify Liquid, HTML, CSS and JavaScript, with working experience in WordPress, responsive design and conversion-focused store layouts. Manages multi-channel product catalogues across Amazon, Flipkart, eBay and Etsy, and creates marketing visuals in Canva. Seeking to contribute to a product or e-commerce team in a structured, fast-paced organisation.
 
 TECHNICAL SKILLS
 E-commerce Platforms: Shopify (Liquid, theme customisation, store setup), WordPress
@@ -100,7 +100,7 @@ export default function ResumeViewer() {
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="font-display font-bold text-sm sm:text-base text-black">
-                  Vikash Chaudhry — Official Resume
+                  Vikash Choudhary — Official Resume
                 </h3>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
                   Updated
@@ -186,7 +186,7 @@ export default function ResumeViewer() {
 
           <a
             href={RESUME_PDF}
-            download="Vikash_Chaudhry_Resume.pdf"
+            download="Vikash_Choudhary_Resume.pdf"
             data-cursor-hover
             className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-full bg-red text-white px-5 py-2.5 text-xs sm:text-sm font-semibold hover:bg-black transition-colors shadow-md"
             title="Download original PDF resume"
@@ -204,7 +204,7 @@ export default function ResumeViewer() {
           <div className="relative w-full rounded-xl overflow-hidden bg-neutral-100 flex flex-col items-center">
             <Image
               src={RESUME_IMG}
-              alt="Vikash Chaudhry Resume"
+              alt="Vikash Choudhary Resume"
               width={1414}
               height={2000}
               priority
@@ -230,7 +230,7 @@ export default function ResumeViewer() {
               <span className="text-black/20">&bull;</span>
               <a
                 href={RESUME_IMG}
-                download="Vikash_Chaudhry_Resume.png"
+                download="Vikash_Choudhary_Resume.png"
                 className="font-semibold text-black hover:text-red transition-colors"
               >
                 Download PNG (2000px)
@@ -243,9 +243,9 @@ export default function ResumeViewer() {
         <div className="relative w-full rounded-2xl sm:rounded-3xl shadow-xl border border-black/10 bg-white p-6 sm:p-10 md:p-14 text-black">
           {/* Header */}
           <div className="border-b-2 border-black pb-6 mb-6">
-            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-black uppercase mb-1">
-              Vikash Chaudhry
-            </h1>
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-black uppercase mb-1">
+              Vikash Choudhary
+            </h2>
             <p className="font-display text-base sm:text-lg font-semibold text-red mb-3">
               Shopify Developer | Frontend Developer | E-commerce
             </p>
@@ -277,7 +277,7 @@ export default function ResumeViewer() {
               Professional Summary
             </h2>
             <p className="text-sm sm:text-base text-black/85 leading-relaxed">
-              Frontend and Shopify Developer with 1.5+ years of hands-on experience building,
+              Frontend and Shopify Developer with 2 years of hands-on experience building,
               customising and maintaining e-commerce websites. Skilled in Shopify Liquid, HTML,
               CSS and JavaScript, with working experience in WordPress, responsive design and
               conversion-focused store layouts. Manages multi-channel product catalogues across

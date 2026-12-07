@@ -153,7 +153,7 @@ export default function BuyPortfolioTiers() {
     const text = encodeURIComponent(
       `Hi Vikash! I am interested in purchasing your portfolio: "${tierName}". Can we discuss the setup and onboarding?`
     );
-    return `https://wa.me/918185000000?text=${text}`;
+    return `https://wa.me/918000165311?text=${text}`;
   };
 
   return (

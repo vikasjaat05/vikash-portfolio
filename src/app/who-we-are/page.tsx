@@ -8,17 +8,17 @@ import CTA from "@/components/CTA";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Who We Are & Philosophy | Vikash Choudhary",
+    absolute: "My Story & Approach | Vikash Choudhary",
   },
   description:
-    "Independent web engineering and Shopify development backed by senior attention. Learn the values and approach behind Vikash Choudhary's work.",
+    "Independent Shopify and web development with direct, personal attention. The values and approach behind Vikash Choudhary's work.",
   alternates: {
     canonical: "https://vikash.website/who-we-are",
   },
   openGraph: {
-    title: "Who We Are & Philosophy | Vikash Choudhary",
+    title: "My Story & Approach | Vikash Choudhary",
     description:
-      "Independent web engineering and Shopify development backed by senior attention. Learn the values and approach behind Vikash Choudhary's work.",
+      "Independent Shopify and web development with direct, personal attention. The values and approach behind Vikash Choudhary's work.",
     url: "https://vikash.website/who-we-are",
     type: "website",
   },
@@ -27,11 +27,11 @@ export const metadata: Metadata = {
 const VALUES = [
   {
     title: "Craft over shortcuts",
-    desc: "We'd rather ship something a week later that we're proud of than rush something forgettable.",
+    desc: "I'd rather ship something a week later that I'm proud of than rush something forgettable.",
   },
   {
     title: "Direct access, always",
-    desc: "You work with the people actually building your project — no account managers relaying messages.",
+    desc: "You work directly with me, the person actually building your project — no account managers relaying messages.",
   },
   {
     title: "Data before opinions",
@@ -55,7 +55,7 @@ export default function WhoWeArePage() {
               Building fast, modern digital products with <span className="text-red">craft &amp; code.</span>
             </>
           }
-          description="Independent web engineering backed by senior attention — no layered agencies, no juniors learning on your budget."
+          description="Independent web development with direct, personal attention — no layered agencies, no hand-offs."
         />
 
         <section className="px-6 md:px-10 pb-20 md:pb-28">
@@ -64,7 +64,7 @@ export default function WhoWeArePage() {
               <p className="text-lg md:text-2xl font-display font-medium leading-relaxed text-black/80">
                 Hi, I&apos;m Vikash Choudhary. I work with founders and high-growth brands who need
                 a website, Shopify storefront, or web application that actually converts and
-                performs — backed by senior attention from day one to launch.
+                performs — with my personal attention from the first call to launch.
               </p>
             </FadeSection>
           </div>
@@ -74,7 +74,7 @@ export default function WhoWeArePage() {
           <div className="max-w-[1400px] mx-auto">
             <FadeSection>
               <h2 className="font-display font-extrabold text-3xl md:text-5xl leading-[1.05] mb-12 md:mb-16 max-w-2xl">
-                What we believe in.
+                What I believe in.
               </h2>
             </FadeSection>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">

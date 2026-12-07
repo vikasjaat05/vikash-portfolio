@@ -11,13 +11,31 @@ export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (localStorage.getItem(STORAGE_KEY)) return;
-    const timer = setTimeout(() => setVisible(true), 800);
-    return () => clearTimeout(timer);
+    try {
+      if (localStorage.getItem(STORAGE_KEY)) return;
+    } catch {
+      return;
+    }
+    // Show after the visitor's first interaction instead of on a timer. Browsers stop
+    // measuring Largest Contentful Paint at first input, so the banner no longer
+    // becomes the page's LCP element (it was pushing mobile LCP past 3.5s).
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const events = ["scroll", "pointerdown", "keydown", "touchstart"] as const;
+    const show = () => {
+      events.forEach((e) => window.removeEventListener(e, show));
+      timer = setTimeout(() => setVisible(true), 600);
+    };
+    events.forEach((e) => window.addEventListener(e, show, { once: true, passive: true }));
+    return () => {
+      events.forEach((e) => window.removeEventListener(e, show));
+      if (timer) clearTimeout(timer);
+    };
   }, []);
 
   const accept = () => {
-    localStorage.setItem(STORAGE_KEY, "accepted");
+    try {
+      localStorage.setItem(STORAGE_KEY, "accepted");
+    } catch {}
     setVisible(false);
   };
 

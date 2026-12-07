@@ -23,21 +23,21 @@ export default function PricingVideoHero() {
           className="text-4xl sm:text-6xl lg:text-7xl text-white mb-6 tracking-tight"
         >
           <span style={{ fontFamily: "'Instrument Serif', serif" }}>
-            Answers, and proof it works
+            Pricing, process & answers
           </span>
         </AnimatedHeading>
 
         <p className="text-white/70 text-sm sm:text-base max-w-md leading-relaxed px-4 mb-10">
-          Everything clients usually ask before starting a project — plus what
-          they had to say once it shipped.
+          Everything clients usually ask before starting a project — scope,
+          timelines, payments and support.
         </p>
 
         <a
-          href="#testimonials"
+          href="#faq"
           data-cursor-hover
           className="liquid-glass rounded-full px-8 py-3 text-white text-sm font-medium hover:bg-white/5 transition-colors inline-flex items-center gap-2"
         >
-          See Reviews
+          Read the FAQ
           <ArrowDown size={16} />
         </a>
       </div>

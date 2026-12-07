@@ -16,6 +16,7 @@ export default function AnimatedLogo({
   return (
     <Link
       href="/"
+      aria-label="Vikash Choudhary — home"
       data-cursor-hover
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 import { ReactNode } from "react";
+import { breadcrumbLd, ldJson } from "@/lib/seo";
 
 export default function PageHeader({
   eyebrow,
@@ -25,6 +26,12 @@ export default function PageHeader({
       />
 
       <div className="max-w-[1400px] mx-auto relative z-10">
+        {breadcrumb && breadcrumb.length > 0 && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: ldJson(breadcrumbLd(breadcrumb)) }}
+          />
+        )}
         {breadcrumb && breadcrumb.length > 0 && (
           <motion.nav
             initial={{ opacity: 0 }}
@@ -62,7 +69,7 @@ export default function PageHeader({
         </motion.div>
 
         <motion.h1
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="font-display font-extrabold text-4xl md:text-6xl lg:text-7xl leading-[1.03] max-w-4xl"
@@ -72,7 +79,7 @@ export default function PageHeader({
 
         {description && (
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
             className="mt-6 text-base md:text-lg text-black/60 max-w-xl leading-relaxed"

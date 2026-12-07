@@ -15,6 +15,7 @@ import ResumeExperienceSection from "@/components/ResumeExperienceSection";
 import WorkspaceGear from "@/components/WorkspaceGear";
 import { getCategory } from "@/data/portfolio";
 import { getFounder, getAllFounderSlugs } from "@/lib/team-data";
+import { clip, ldJson } from "@/lib/seo";
 
 export async function generateStaticParams() {
   const slugs = await getAllFounderSlugs();
@@ -30,8 +31,14 @@ export async function generateMetadata({
   const founder = await getFounder(slug);
   if (!founder) return {};
 
-  const title = `${founder.name} — ${founder.role} Profile | Vikash Choudhary`;
-  const description = `${founder.bio} Specialized in ${founder.focus}.`;
+  const title =
+    founder.slug === "vikash-choudhary"
+      ? "Who is Vikash Choudhary? Shopify & Frontend Developer"
+      : `${founder.name} — Profile | Vikash Choudhary`;
+  const description =
+    founder.slug === "vikash-choudhary"
+      ? "Vikash Choudhary is a Shopify and frontend developer from Rajasthan, India, with 2 years of experience building Shopify themes and eCommerce stores."
+      : clip(founder.bio);
   const url = `https://vikash.website/about/${founder.slug}`;
 
   return {
@@ -67,6 +74,24 @@ export default async function TeamMemberPage({
     <>
       <Navbar />
       <main className="relative">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: ldJson({
+              "@context": "https://schema.org",
+              "@type": "ProfilePage",
+              "@id": `https://vikash.website/about/${founder.slug}#profilepage`,
+              url: `https://vikash.website/about/${founder.slug}`,
+              name: `${founder.name} — Profile`,
+              dateModified: "2026-12-07",
+              isPartOf: { "@id": "https://vikash.website/#website" },
+              mainEntity:
+                founder.slug === "vikash-choudhary"
+                  ? { "@id": "https://vikash.website/#person" }
+                  : { "@type": "Person", name: founder.name, jobTitle: founder.role },
+            }),
+          }}
+        />
         {/* 1. Hero */}
         <PageHeader
           eyebrow={founder.focus}

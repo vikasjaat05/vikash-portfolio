@@ -154,7 +154,7 @@ export default function FloatingDock() {
     },
     {
       id: "pricing",
-      title: "Reviews",
+      title: "Pricing",
       renderIcon: ({ isActive, isHovered }) => (
         <Star
           size={18}
@@ -240,7 +240,7 @@ export default function FloatingDock() {
     { title: "Services & Tech Stack", href: "/services", category: "Offerings" },
     { title: "Resume & Experience (CV)", href: "/resume", category: "Career" },
     { title: "Buy Portfolio / Source Code", href: "/buy-portfolio", category: "Store" },
-    { title: "FAQ & Client Reviews", href: "/pricing", category: "Pricing" },
+    { title: "Pricing & FAQ", href: "/pricing", category: "Pricing" },
     { title: "Start a Project / Contact", href: "/contact", category: "Action" },
   ];
 

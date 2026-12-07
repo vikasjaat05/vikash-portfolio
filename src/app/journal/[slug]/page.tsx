@@ -8,6 +8,7 @@ import PageHeader from "@/components/PageHeader";
 import FadeSection from "@/components/FadeSection";
 import CTA from "@/components/CTA";
 import { ARTICLES, getArticle } from "@/data/journal";
+import { ldJson } from "@/lib/seo";
 
 export function generateStaticParams() {
   return ARTICLES.map((a) => ({ slug: a.slug }));
@@ -22,7 +23,7 @@ export async function generateMetadata({
   const article = getArticle(slug);
   if (!article) return {};
 
-  const title = `${article.title} | Vikash Choudhary`;
+  const title = `${article.title} | Vikash Choudhary`.length <= 60 ? `${article.title} | Vikash Choudhary` : article.title;
   const description = article.excerpt;
   const url = `https://vikash.website/journal/${article.slug}`;
 
@@ -64,10 +65,27 @@ export default async function ArticlePage({
     <>
       <Navbar />
       <main className="relative">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: ldJson({
+              "@context": "https://schema.org",
+              "@type": "BlogPosting",
+              headline: article.title,
+              description: article.excerpt,
+              datePublished: article.date,
+              url: `https://vikash.website/journal/${article.slug}`,
+              mainEntityOfPage: `https://vikash.website/journal/${article.slug}`,
+              author: { "@id": "https://vikash.website/#person", name: "Vikash Choudhary", url: "https://vikash.website/about/vikash-choudhary" },
+              publisher: { "@id": "https://vikash.website/#person" },
+              isPartOf: { "@id": "https://vikash.website/#website" },
+            }),
+          }}
+        />
         <PageHeader
           eyebrow={`${article.category} — ${date}`}
           title={article.title}
-          description={article.excerpt}
+          description={`${article.excerpt} — By Vikash Choudhary`}
           breadcrumb={[{ label: "Journal", href: "/journal" }, { label: article.title }]}
         />
 

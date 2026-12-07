@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
@@ -25,6 +26,13 @@ const SECTIONS = [
     body: "You can ask me to delete any information you've shared with me at any time by emailing vikkijaat800@gmail.com.",
   },
 ];
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "How vikash.website collects, uses and protects personal data submitted through contact forms, cookies and purchases.",
+  alternates: { canonical: "https://vikash.website/privacy" },
+  openGraph: { url: "https://vikash.website/privacy", title: "Privacy Policy | Vikash Choudhary", description: "How vikash.website collects, uses and protects personal data submitted through contact forms, cookies and purchases." },
+};
 
 export default function PrivacyPage() {
   return (

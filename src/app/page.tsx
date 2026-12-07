@@ -14,6 +14,27 @@ import Footer from "@/components/Footer";
 import FadeSection from "@/components/FadeSection";
 import LocalAgencyThemeSync from "@/components/LocalAgencyThemeSync";
 import { getFounders } from "@/lib/team-data";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "https://vikash.website/" },
+  openGraph: {
+    type: "profile",
+    url: "https://vikash.website/",
+    title: "Vikash Choudhary | Web & Shopify Developer",
+    description:
+      "Vikash Choudhary is a Shopify and frontend developer from India building custom Shopify themes, eCommerce stores and fast web experiences.",
+    siteName: "Vikash Choudhary",
+    images: [
+      {
+        url: "https://res.cloudinary.com/dh0amtajw/image/upload/v1783076813/ChatGPT_Image_Jul_3_2026_12_25_31_PM_t7giml.png",
+        width: 1200,
+        height: 630,
+        alt: "Vikash Choudhary — Web & Shopify Developer",
+      },
+    ],
+  },
+};
 
 export default async function Home() {
   const founders = await getFounders();

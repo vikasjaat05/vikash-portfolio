@@ -8,7 +8,7 @@ const STEPS = [
   {
     n: "01",
     title: "Discover",
-    desc: "We dig into your business, audience and goals to find the real opportunity worth building for.",
+    desc: "I dig into your business, audience and goals to find the real opportunity worth building for.",
   },
   {
     n: "02",
@@ -18,12 +18,12 @@ const STEPS = [
   {
     n: "03",
     title: "Develop",
-    desc: "Our engineers turn designs into fast, resilient websites, apps and campaigns — built to scale from day one.",
+    desc: "I turn designs into fast, resilient websites and web apps — built to scale from day one.",
   },
   {
     n: "04",
     title: "Deliver & Grow",
-    desc: "We launch, measure and iterate — pairing marketing muscle with product data to keep compounding results.",
+    desc: "I launch, measure and iterate — using real visitor data to keep improving after go-live.",
   },
 ];
 
@@ -42,7 +42,7 @@ export default function Process() {
           <div className="flex items-center gap-3 mb-6">
             <span className="w-2.5 h-2.5 rounded-full bg-red" />
             <span className="text-xs font-semibold uppercase tracking-widest text-black/50">
-              How we work
+              How I work
             </span>
           </div>
         </Reveal>

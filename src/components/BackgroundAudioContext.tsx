@@ -54,7 +54,7 @@ function getOrCreateGlobalAudio(): HTMLAudioElement {
     globalAudio = new Audio(track.src);
     globalAudio.loop = true;  // Loop the single track
     globalAudio.volume = 0.65;
-    globalAudio.preload = "auto";
+    globalAudio.preload = "none"; // 3 MB track: fetch only when the visitor presses play
   }
   return globalAudio!;
 }

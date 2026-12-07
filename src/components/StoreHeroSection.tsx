@@ -359,12 +359,12 @@ export default function StoreHeroSection() {
               
               <div className="relative z-10 flex items-center justify-between gap-1 p-2 rounded-xl bg-black/75 backdrop-blur-md text-white border border-white/10">
                 <div>
-                  <span className="text-[8px] text-white/60 block">Load Speed</span>
-                  <span className="text-[11px] font-extrabold text-emerald-400">0.6s Avg</span>
+                  <span className="text-[8px] text-white/60 block">Platform</span>
+                  <span className="text-[11px] font-extrabold text-emerald-400">Shopify</span>
                 </div>
                 <div className="border-l border-white/15 pl-2">
-                  <span className="text-[8px] text-white/60 block">Conversion</span>
-                  <span className="text-[11px] font-extrabold text-white">+38% Mobile</span>
+                  <span className="text-[8px] text-white/60 block">Checkout</span>
+                  <span className="text-[11px] font-extrabold text-white">Multi-Currency</span>
                 </div>
               </div>
             </div>

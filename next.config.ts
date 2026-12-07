@@ -42,6 +42,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/Vikash_Chaudhry_Resume.pdf", destination: "/Vikash_Choudhary_Resume.pdf", permanent: true },
+      { source: "/Vikash_Chaudhry_Resume.png", destination: "/Vikash_Choudhary_Resume.png", permanent: true },
       {
         source: "/:path*",
         has: [

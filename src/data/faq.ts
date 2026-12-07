@@ -38,7 +38,7 @@ export const FAQS: FAQItem[] = [
   {
     question: "What is your process to start a new project?",
     answer:
-      "You can send an inquiry via the Contact page or email me directly at vikkijaat800@gmail.com (or WhatsApp at +91 8000165311). We'll review your goals and wireframes, agree on scope, and begin development with real-time preview links.",
+      "You can send an inquiry via the Contact page or email me directly at vikkijaat800@gmail.com (or WhatsApp at +91 8000165311). I'll review your goals and wireframes, agree on scope, and begin development with real-time preview links.",
     category: "Getting Started",
   },
 ];

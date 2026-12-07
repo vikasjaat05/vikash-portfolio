@@ -13,14 +13,14 @@ export const metadata: Metadata = {
     absolute: "Web & Shopify Development Projects | Vikash Choudhary",
   },
   description:
-    "Explore 14+ live Shopify e-commerce stores, custom Liquid themes, and modern Next.js web applications engineered by Web & Shopify Developer Vikash Choudhary.",
+    "Shopify stores, custom Liquid themes and Next.js web apps built by Shopify and frontend developer Vikash Choudhary, with case studies for each project.",
   alternates: {
     canonical: "https://vikash.website/work",
   },
   openGraph: {
     title: "Web & Shopify Development Projects | Vikash Choudhary",
     description:
-      "Explore 14+ live Shopify e-commerce stores, custom Liquid themes, and modern Next.js web applications engineered by Web & Shopify Developer Vikash Choudhary.",
+      "Shopify stores, custom Liquid themes and Next.js web apps built by Shopify and frontend developer Vikash Choudhary, with case studies for each project.",
     url: "https://vikash.website/work",
     type: "website",
   },

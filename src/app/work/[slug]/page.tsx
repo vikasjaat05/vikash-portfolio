@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { clip } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -22,7 +23,7 @@ export async function generateMetadata({
   if (!category) return {};
 
   const title = `${category.label} Projects & Case Studies | Vikash Choudhary`;
-  const description = `${category.description} Built by Web & Shopify Developer Vikash Choudhary.`;
+  const description = clip(`${category.description} Built by Vikash Choudhary.`);
   const url = `https://vikash.website/work/${category.slug}`;
 
   return {

@@ -1,184 +1,56 @@
 import { MetadataRoute } from "next";
+import { WORK_CATEGORIES } from "@/data/portfolio";
+import { ARTICLES } from "@/data/journal";
 
 const BASE_URL = "https://vikash.website";
 
+// Date the page content last genuinely changed. Update this when you edit a
+// page's content — do NOT use the build date, or Google learns to ignore lastmod.
+const CONTENT_UPDATED = "2026-12-07";
+
+type Entry = MetadataRoute.Sitemap[number];
+
+const page = (
+  path: string,
+  priority: number,
+  changeFrequency: Entry["changeFrequency"] = "monthly",
+  lastModified: string = CONTENT_UPDATED
+): Entry => ({
+  url: `${BASE_URL}${path}`,
+  lastModified,
+  changeFrequency,
+  priority,
+});
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastMod = new Date().toISOString().split("T")[0];
-
-  // Core High-Priority Pages
-  const coreRoutes: MetadataRoute.Sitemap = [
-    {
-      url: `${BASE_URL}`,
-      lastModified: lastMod,
-      changeFrequency: "weekly",
-      priority: 1.0,
-    },
-    {
-      url: `${BASE_URL}/work`,
-      lastModified: lastMod,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/services`,
-      lastModified: lastMod,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/about`,
-      lastModified: lastMod,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/agency`,
-      lastModified: lastMod,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/about/vikash-choudhary`,
-      lastModified: lastMod,
-      changeFrequency: "monthly",
-      priority: 0.85,
-    },
-    {
-      url: `${BASE_URL}/contact`,
-      lastModified: lastMod,
-      changeFrequency: "monthly",
-      priority: 0.85,
-    },
-    {
-      url: `${BASE_URL}/pricing`,
-      lastModified: lastMod,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/buy-portfolio`,
-      lastModified: lastMod,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
-      url: `${BASE_URL}/verify`,
-      lastModified: lastMod,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/resume`,
-      lastModified: lastMod,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/journal`,
-      lastModified: lastMod,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/careers`,
-      lastModified: lastMod,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/who-we-are`,
-      lastModified: lastMod,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/fashion`,
-      lastModified: lastMod,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/vanguard`,
-      lastModified: lastMod,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/lgpsm`,
-      lastModified: lastMod,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/privacy`,
-      lastModified: lastMod,
-      changeFrequency: "yearly",
-      priority: 0.4,
-    },
-    {
-      url: `${BASE_URL}/terms`,
-      lastModified: lastMod,
-      changeFrequency: "yearly",
-      priority: 0.4,
-    },
+  // Personal-brand pages first. Template demos (/fashion, /lgpsm, /vanguard)
+  // and the noindexed /verify page are intentionally excluded.
+  const core: MetadataRoute.Sitemap = [
+    page("", 1.0, "weekly"),
+    page("/about/vikash-choudhary", 0.95),
+    page("/about", 0.9),
+    page("/resume", 0.9),
+    page("/work", 0.9, "weekly"),
+    page("/services", 0.8),
+    page("/contact", 0.8),
+    page("/journal", 0.7, "weekly"),
+    page("/agency", 0.6),
+    page("/who-we-are", 0.6),
+    page("/pricing", 0.6),
+    page("/careers", 0.4),
+    page("/buy-portfolio", 0.5),
+    page("/privacy", 0.2, "yearly"),
+    page("/terms", 0.2, "yearly"),
   ];
 
-  // Work Categories
-  const categoryRoutes: MetadataRoute.Sitemap = [
-    {
-      url: `${BASE_URL}/work/web`,
-      lastModified: lastMod,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
-      url: `${BASE_URL}/work/app`,
-      lastModified: lastMod,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
-  ];
+  const work: MetadataRoute.Sitemap = WORK_CATEGORIES.flatMap((cat) => [
+    page(`/work/${cat.slug}`, 0.8),
+    ...cat.items.map((item) => page(`/work/${cat.slug}/${item.slug}`, 0.75)),
+  ]);
 
-  // Work Projects
-  const projectSlugs = [
-    { cat: "web", project: "maison-nagi" },
-    { cat: "web", project: "solax24" },
-    { cat: "web", project: "flaneur-global" },
-    { cat: "web", project: "flaneur-kara-gold" },
-    { cat: "web", project: "unphltered" },
-    { cat: "web", project: "sag-harbor-decor" },
-    { cat: "web", project: "qudrat" },
-    { cat: "web", project: "ptacustom" },
-    { cat: "web", project: "the-one-pill" },
-    { cat: "web", project: "qudrat-studio" },
-    { cat: "web", project: "hallmark-gold" },
-    { cat: "web", project: "american-bullion-brokers" },
-    { cat: "web", project: "zhongpan-client" },
-    { cat: "app", project: "avara-sound-of-emotion" },
-    { cat: "app", project: "khushbu-choudhary" },
-  ];
+  const journal: MetadataRoute.Sitemap = ARTICLES.map((a) =>
+    page(`/journal/${a.slug}`, 0.6, "yearly", a.date)
+  );
 
-  const projectRoutes: MetadataRoute.Sitemap = projectSlugs.map((p) => ({
-    url: `${BASE_URL}/work/${p.cat}/${p.project}`,
-    lastModified: lastMod,
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }));
-
-  // Journal Articles
-  const journalSlugs = [
-    "why-slow-websites-lose-customers",
-    "app-launch-checklist",
-    "brand-identity-vs-logo",
-    "paid-ads-vs-seo-2026",
-  ];
-
-  const journalRoutes: MetadataRoute.Sitemap = journalSlugs.map((slug) => ({
-    url: `${BASE_URL}/journal/${slug}`,
-    lastModified: lastMod,
-    changeFrequency: "monthly",
-    priority: 0.75,
-  }));
-
-  return [...coreRoutes, ...categoryRoutes, ...projectRoutes, ...journalRoutes];
+  return [...core, ...work, ...journal];
 }

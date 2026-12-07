@@ -43,7 +43,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         liveUrl: "https://www.maisonnagi.com/",
         challenge: "Needed an ultra-luxurious editorial aesthetic that loads instantly across mobile and desktop without lagging or losing high-fashion visual fidelity.",
         solution: "Engineered a bespoke Shopify theme with progressive image optimization, micro-interactions, and a streamlined frictionless cart drawer.",
-        results: ["0.6s Average Page Load", "+38% Mobile Conversion", "Global Multi-Currency Checkout"],
+        results: ["Bespoke Shopify Theme", "Progressive Image Optimization", "Global Multi-Currency Checkout"],
       },
       {
         slug: "solax24",
@@ -57,7 +57,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         liveUrl: "https://www.solax24.at/en",
         challenge: "Complex technical solar product catalog and energy calculation tools that needed to be intuitive for European enterprise and residential buyers.",
         solution: "Built a responsive Next.js frontend with dynamic ROI calculator, automated inquiry pipelines, and localized German/English routing.",
-        results: ["3.2x Lead Inquiries", "99/100 Google Lighthouse Score", "Instant Interactive Solar Estimator"],
+        results: ["Interactive Solar ROI Estimator", "German / English Localized Routing", "Automated Inquiry Pipeline"],
       },
       {
         slug: "flaneur-global",
@@ -65,13 +65,13 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         client: "Flâneur Global (India & Global)",
         year: "2026",
         description: "Bespoke color-driven luxury fine silver, jewels & bedding brand with custom shade visualizer and international multi-currency commerce.",
-        tags: ["Shopify Plus", "India & Global", "Color Configurator", "High AOV"],
+        tags: ["Shopify Plus", "India & Global", "Color Configurator", "Custom Variants"],
         color: "#0a0a0a",
         imageUrl: "https://res.cloudinary.com/dh0amtajw/image/upload/v1783576778/1fd8772d-4e80-4c1e-b1bb-36b5fe9ed7f4_nda3wy.png",
         liveUrl: "https://www.flaneurglobal.com/",
         challenge: "Offering custom dyed bedding across hundreds of PANTONE shades required a lightning-fast real-time color visualizer on product pages.",
         solution: "Crafted an interactive custom palette selector directly integrated into Shopify product variations and checkout bundles.",
-        results: ["+45% Average Order Value (AOV)", "Seamless Global Shipping", "Featured in Design Press"],
+        results: ["Custom Palette Selector on Product Variants", "Checkout Bundle Integration", "Global Shipping Setup"],
       },
       {
         slug: "flaneur-kara-gold",
@@ -85,7 +85,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         liveUrl: "https://www.flaneurglobal.com/pages/kara-gold",
         challenge: "Launching an exclusive designer capsule collection that demanded a distinct visual identity while maintaining Shopify checkout integration.",
         solution: "Built an immersive storytelling landing page with smooth scroll reveals, high-resolution zoom details, and instant 1-click bundle purchase.",
-        results: ["Sold Out First Capsule Run", "Average 3.5m Session Time", "Zero Checkout Friction"],
+        results: ["Immersive Storytelling Landing Page", "High-Resolution Zoom Details", "1-Click Bundle Purchase"],
       },
       {
         slug: "unphltered",
@@ -99,7 +99,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         liveUrl: "https://unphltered.myshopify.com/",
         challenge: "High traffic spikes during limited apparel drops caused inventory desync and checkout bottlenecks on default templates.",
         solution: "Developed a lightweight custom Shopify theme with instant cart sliding, automated size guides, and peak-traffic cache resilience.",
-        results: ["Instant Mobile Checkout", "+52% Repeat Purchase Rate", "Zero Drop Crashes"],
+        results: ["Lightweight Custom Shopify Theme", "Instant Slide-Out Cart", "Automated Size Guides"],
       },
       {
         slug: "sag-harbor-decor",
@@ -113,7 +113,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         liveUrl: "https://sagharbordecor.com/",
         challenge: "Showcasing high-ticket interior furnishings with rich photographic detail without slowing down page load times.",
         solution: "Implemented modern image format pipelines, sticky product buy-boxes, and cross-sell recommendation carousels.",
-        results: ["+34% Cart-to-Checkout Rate", "Sub-second Page Loads", "Enhanced Mobile Browsing"],
+        results: ["Modern Image Format Pipeline", "Sticky Product Buy-Box", "Cross-Sell Recommendation Carousels"],
       },
       {
         slug: "qudrat",
@@ -127,7 +127,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         liveUrl: "https://www.qudrat.org/",
         challenge: "Communicating complex environmental impact data and circular economy products in an engaging, modern aesthetic.",
         solution: "Designed and developed an animated web platform with dynamic carbon-offset counters and modular content architecture.",
-        results: ["Over 100k Global Visitors", "+80% Partner Inquiry Rate", "Recognized for Eco Design"],
+        results: ["Animated Web Platform", "Dynamic Carbon-Offset Counters", "Modular Content Architecture"],
       },
       {
         slug: "ptacustom",
@@ -142,7 +142,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         password: "Ptacustom",
         challenge: "Handling bespoke B2B team order workflows alongside direct B2C custom gear with private catalog access.",
         solution: "Configured a customized Shopify storefront with tiered password access, bulk quantity pricing, and interactive customization notes.",
-        results: ["Streamlined Bulk Ordering", "+60% Faster Quote-to-Order", "Protected Client Catalog"],
+        results: ["Tiered Password Access", "Bulk Quantity Pricing", "Protected Client Catalog"],
       },
       {
         slug: "the-one-pill",
@@ -156,7 +156,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         liveUrl: "https://theonepill.co.uk/",
         challenge: "Educating users on nutritional efficacy while creating a friction-free single-click monthly recurring subscription.",
         solution: "Built a conversion-focused landing flow with Recharge subscription integration, trust badges, and medical-grade design polish.",
-        results: ["42% Subscription Adoption at Checkout", "2.4x Increase in Customer Lifetime Value", "Flawless UK Delivery Sync"],
+        results: ["Recharge Subscription Integration", "Conversion-Focused Landing Flow", "Trust Badges & UK Delivery Details"],
       },
       {
         slug: "qudrat-studio",
@@ -170,7 +170,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         liveUrl: "https://www.qudrat.studio/",
         challenge: "Creating an avant-garde digital presence that reflects world-class creative studio capabilities without sacrificing responsiveness.",
         solution: "Implemented fluid WebGL/Framer Motion micro-animations, bespoke grid layouts, and sound-responsive interactions.",
-        results: ["Featured in Awwwards Nominees", "High User Engagement (>4 mins avg)", "Instant Asset Loading"],
+        results: ["WebGL / Framer Motion Micro-Animations", "Bespoke Grid Layouts", "Sound-Responsive Interactions"],
       },
       {
         slug: "hallmark-gold",
@@ -185,7 +185,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         password: "2026",
         challenge: "Presenting high-value luxury gold pieces with dynamic karat pricing and secure private preview authentication.",
         solution: "Built a customized Shopify theme with live purity breakdown, certificate verification modals, and passcode-gated previews.",
-        results: ["Enterprise-Grade Security", "Custom Gold Rate Sync", "Seamless Luxury UX"],
+        results: ["Live Purity Breakdown", "Certificate Verification Modals", "Passcode-Gated Previews"],
       },
       {
         slug: "american-bullion-brokers",
@@ -199,7 +199,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         liveUrl: "https://americanbullionbrokers.com/",
         challenge: "Institutional investors need real-time market data alongside easy self-service gold IRA account creation forms.",
         solution: "Engineered a high-performance web portal with live financial price streaming and automated multi-step investor qualification forms.",
-        results: ["+85% Qualified Investor Inquiries", "Real-Time Spot Market Feeds", "High Trust & Security Standards"],
+        results: ["Live Financial Price Streaming", "Multi-Step Investor Qualification Forms", "Lead-Generation Portal"],
       },
       {
         slug: "zhongpan-client",
@@ -212,7 +212,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         liveUrl: "https://zhongpan-client.myshopify.com/",
         challenge: "Delivering a seamless shopping experience for multi-regional customers with complex currency and localized inventory.",
         solution: "Deployed a custom Shopify theme with geolocated currency conversion, express checkout, and lightweight styling.",
-        results: ["Fast Global Delivery", "Multi-Language Support", "Zero Checkout Drop-off"],
+        results: ["Geolocated Currency Conversion", "Express Checkout", "Lightweight Custom Theme"],
       },
     ],
   },
@@ -236,7 +236,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         isWip: true,
         challenge: "Delivering studio-quality spatial audio playback and zero-latency soundscapes in a fluid, high-frame-rate web UI.",
         solution: "Built a customized Web Audio API engine with canvas visualizers, ambient lighting shaders, and offline caching capabilities.",
-        results: ["60fps Audio Visualization", "In Active Development", "Ultra-Smooth Touch Navigation"],
+        results: ["Web Audio API Engine", "Canvas Audio Visualizers", "In Active Development"],
       },
       {
         slug: "khushbu-choudhary",
@@ -250,7 +250,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         liveUrl: "https://khusi-insta.vercel.app/",
         challenge: "Traditional static PDF rate cards get lost, cannot play high-definition video reels, and suffer from friction when brands want to calculate custom campaign costs and reach out.",
         solution: "Engineered a high-performance web platform featuring interactive rate tier calculators, embedded reel previews, audience demographic analytics, and direct 1-click Instagram DM inquiry dispatches.",
-        results: ["Instant Sub-Second Loading", "+65% Direct Brand Inquiry Rate", "Zero PDF Friction & 100% Mobile Fluidity"],
+        results: ["Interactive Rate-Tier Calculator", "Embedded Reel Previews", "1-Click Instagram DM Inquiries"],
       },
     ],
   },

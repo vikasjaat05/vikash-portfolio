@@ -16,12 +16,13 @@ import {
 import { getOrderByLicenseKey } from "@/lib/orders";
 
 export const metadata: Metadata = {
-  title: "Official Commercial License Verification | Vikash Choudhary",
+  title: { absolute: "License Verification | Vikash Choudhary" },
+  alternates: { canonical: "https://vikash.website/verify" },
   description:
     "Verify cryptographic authenticity, commercial deployment rights, and source code provenance for Vikash Choudhary digital portfolio themes.",
   robots: {
     index: false,
-    follow: false,
+    follow: true,
   },
 };
 

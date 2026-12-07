@@ -12,11 +12,11 @@ import styles from "./agency.module.css";
 export const metadata: Metadata = {
   title: { absolute: "Vikash Studio | Digital Design, Shopify & Web Development" },
   description:
-    "Vikash Studio is an independent digital studio led by Vikash Choudhary. We design and build distinctive websites, Shopify storefronts, and web applications.",
+    "Vikash Studio is the independent practice of Shopify and frontend developer Vikash Choudhary: websites, Shopify storefronts and web applications.",
   alternates: { canonical: "https://vikash.website/agency" },
   openGraph: {
     title: "Vikash Studio | Digital Design, Shopify & Web Development",
-    description: "An independent digital studio for ambitious brands and businesses.",
+    description: "The independent practice of Shopify and frontend developer Vikash Choudhary.",
     url: "https://vikash.website/agency",
     type: "website",
   },
@@ -30,10 +30,10 @@ const SERVICES = [
 ];
 
 const PROCESS = [
-  { number: "01", title: "Listen", description: "We understand your business, audience, and what needs to change." },
-  { number: "02", title: "Shape", description: "A clear creative and technical direction takes form before we build." },
+  { number: "01", title: "Listen", description: "I get to know your business, audience, and what needs to change." },
+  { number: "02", title: "Shape", description: "A clear creative and technical direction takes form before I build." },
   { number: "03", title: "Make", description: "Design and engineering come together with direct, useful feedback." },
-  { number: "04", title: "Refine", description: "We polish the details, launch carefully, and learn from real use." },
+  { number: "04", title: "Refine", description: "I polish the details, launch carefully, and learn from real use." },
 ];
 
 const featuredSlugs = ["maison-nagi", "solax24", "flaneur-global"];
@@ -67,16 +67,16 @@ export default function AgencyPage() {
             <p className="max-w-[660px] font-display text-2xl font-medium leading-[1.3] tracking-[-0.04em] sm:text-3xl md:text-4xl">The best digital work happens when the thinking and the making stay close.</p>
             <div className="mt-9 grid gap-6 border-t border-[#192025]/20 pt-7 text-base leading-relaxed text-[#576064] sm:grid-cols-2 sm:gap-9">
               <p>Vikash Studio is an independent practice led by Vikash Choudhary. You work directly with the person shaping and building your project.</p>
-              <p>We bring clarity to the brief, personality to the design, and care to every interaction, from the first screen to the final detail.</p>
+              <p>I bring clarity to the brief, personality to the design, and care to every interaction, from the first screen to the final detail.</p>
             </div>
-            <Link href="/about" className="mt-9 inline-flex w-fit items-center gap-2 border-b border-[#192025] pb-1 text-sm font-semibold transition-colors hover:text-[#a84436]">Meet the founder <ArrowUpRight size={17} /></Link>
+            <Link href="/about" className="mt-9 inline-flex w-fit items-center gap-2 border-b border-[#192025] pb-1 text-sm font-semibold transition-colors hover:text-[#a84436]">Meet Vikash <ArrowUpRight size={17} /></Link>
           </div>
         </section>
 
         <section className="bg-[#dedbd2] px-6 py-24 sm:px-8 md:py-32 lg:px-12">
           <div className="mx-auto max-w-[1400px]">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-              <div><p className="mb-6 text-xs font-semibold uppercase tracking-[0.2em] text-[#a84436]">02 / What we do</p><h2 className="font-display text-[clamp(3.2rem,7vw,7.5rem)] font-semibold leading-[0.94] tracking-[-0.075em]">One vision.<br />Many ways to make it real.</h2></div>
+              <div><p className="mb-6 text-xs font-semibold uppercase tracking-[0.2em] text-[#a84436]">02 / What I do</p><h2 className="font-display text-[clamp(3.2rem,7vw,7.5rem)] font-semibold leading-[0.94] tracking-[-0.075em]">One vision.<br />Many ways to make it real.</h2></div>
               <div className="flex items-center gap-6">
                 <Link href="/services" className="inline-flex w-fit items-center gap-2 border-b border-[#192025] pb-1 text-sm font-semibold">All services <ArrowUpRight size={17} /></Link>
                 <Link href="#agency-plans" className="inline-flex w-fit items-center gap-2 border-b border-[#192025] pb-1 text-sm font-semibold">View plans <ArrowUpRight size={17} /></Link>
@@ -132,7 +132,7 @@ export default function AgencyPage() {
                 <p className="mb-6 text-xs font-semibold uppercase tracking-[0.2em] text-[#a84436]">05 / Ways to work together</p>
                 <h2 className="font-display text-[clamp(3.2rem,6.8vw,7rem)] font-semibold leading-[0.94] tracking-[-0.075em]">Find your<br /><span className="text-[#a84436]">starting point.</span></h2>
               </div>
-              <p className="max-w-[420px] text-base leading-relaxed text-[#526064] sm:text-lg">Choose the closest fit. We&apos;ll shape the final scope together and share a private quote after your brief.</p>
+              <p className="max-w-[420px] text-base leading-relaxed text-[#526064] sm:text-lg">Choose the closest fit. I&apos;ll shape the final scope with you and share a private quote after your brief.</p>
             </div>
 
             <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:mt-16 xl:grid-cols-4">

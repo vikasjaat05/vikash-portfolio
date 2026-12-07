@@ -5,37 +5,35 @@ export type JobOpening = {
   location: string;
 };
 
+// Vikash is an independent developer — these are freelance collaboration areas, not employee positions.
 export const OPENINGS: JobOpening[] = [
-  { title: "Senior Frontend Developer", department: "Web Development", type: "Full-time", location: "Remote" },
-  { title: "React Native Engineer", department: "App Development", type: "Full-time", location: "Remote" },
-  { title: "Performance Marketing Manager", department: "Digital Marketing", type: "Full-time", location: "Remote" },
-  { title: "Senior Brand Designer", department: "Graphic Design", type: "Contract", location: "Remote" },
+  { title: "Shopify / Frontend Developer", department: "Web Development", type: "Freelance, project-based", location: "Remote" },
+  { title: "UI / Brand Designer", department: "Design", type: "Freelance, project-based", location: "Remote" },
+  { title: "Digital Marketer", department: "Marketing", type: "Freelance, project-based", location: "Remote" },
 ];
 
 export const VALUES = [
   {
     title: "Craft over shortcuts",
-    desc: "We'd rather ship something a week later that we're proud of than rush something forgettable.",
+    desc: "I'd rather ship something a week later that I'm proud of than rush something forgettable.",
   },
   {
-    title: "Direct access, always",
-    desc: "Every team member works directly with clients — no layers of account managers in between.",
+    title: "Direct communication",
+    desc: "You talk to me directly — no account managers or middle layers between us and the client.",
   },
   {
-    title: "Own your work",
-    desc: "Small team, real ownership. You'll see your work ship and hear directly from the people using it.",
+    title: "Clear scope",
+    desc: "Every collaboration starts with a written brief, a fixed scope and agreed timelines.",
   },
   {
-    title: "Growth is expected",
-    desc: "We invest in the tools, courses, and time you need to get better at your craft every quarter.",
+    title: "Keep learning",
+    desc: "I'm early in my career and always improving — I enjoy working with people I can learn from.",
   },
 ];
 
 export const PERKS = [
-  "Fully remote, flexible hours",
-  "Health & wellness stipend",
-  "Annual learning budget",
-  "Four-day work weeks in summer",
-  "Profit-sharing after one year",
-  "Home office setup budget",
+  "Project-based freelance work",
+  "Fully remote, async-friendly",
+  "Written scope before work starts",
+  "Direct client context, no middle layers",
 ];

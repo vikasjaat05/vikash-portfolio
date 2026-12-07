@@ -47,7 +47,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     description:
       "US-based luxury fashion & lifestyle storefront with bespoke typography, editorial layout, and sub-second global checkout.",
     tags: ["Shopify Plus", "Liquid Engine", "US / Global", "Luxury Fashion"],
-    metric: "0.6s Load • +38% Mobile CRO",
+    metric: "Bespoke Theme • Multi-Currency Checkout",
     metricIcon: Zap,
     imageUrl:
       "https://res.cloudinary.com/dh0amtajw/image/upload/v1783577413/eda9108d-48f3-4060-878a-234360ddd785_toe3tv.png",
@@ -67,7 +67,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     description:
       "Austrian clean energy enterprise web portal with an interactive real-time solar ROI calculator and bilingual European routing.",
     tags: ["Next.js 15", "Austria / Europe", "CleanTech", "Solar Estimator"],
-    metric: "99/100 Lighthouse • 3.2x Inquiries",
+    metric: "Solar ROI Estimator • DE / EN",
     metricIcon: TrendingUp,
     imageUrl:
       "https://res.cloudinary.com/dh0amtajw/image/upload/v1783577279/25b3c37a-add8-4e2e-920a-fa6239df736b_jyz3ni.png",
@@ -87,7 +87,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     description:
       "Bespoke color-driven luxury bedding & fine jewels brand with custom shade visualizer and international multi-currency commerce.",
     tags: ["Shopify Plus", "Color Swatches", "Multi-Currency", "High AOV"],
-    metric: "+45% AOV with Live Palette Tool",
+    metric: "Live Palette Selector on Variants",
     metricIcon: TrendingUp,
     imageUrl:
       "https://res.cloudinary.com/dh0amtajw/image/upload/v1783576778/1fd8772d-4e80-4c1e-b1bb-36b5fe9ed7f4_nda3wy.png",
@@ -779,7 +779,7 @@ function ExploreMoreCard({ isActive }: { isActive: boolean }) {
         </h3>
 
         <p className="text-white/70 text-xs sm:text-sm leading-relaxed mb-4">
-          Explore our complete archive of bespoke Shopify Plus themes, Next.js web applications,
+          Explore my complete archive of bespoke Shopify themes, Next.js web applications,
           and interactive digital platforms.
         </p>
 

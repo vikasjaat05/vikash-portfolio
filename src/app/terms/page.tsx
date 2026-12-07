@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
@@ -33,6 +34,13 @@ const SECTIONS = [
     body: "If anything here is unclear, or you want to talk through terms before starting a project, email me at vikkijaat800@gmail.com.",
   },
 ];
+
+export const metadata: Metadata = {
+  title: "Terms & Conditions",
+  description: "Terms for web and Shopify development services and digital product purchases from Vikash Choudhary.",
+  alternates: { canonical: "https://vikash.website/terms" },
+  openGraph: { url: "https://vikash.website/terms", title: "Terms & Conditions | Vikash Choudhary", description: "Terms for web and Shopify development services and digital product purchases from Vikash Choudhary." },
+};
 
 export default function TermsPage() {
   return (

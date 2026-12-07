@@ -35,9 +35,6 @@ export const metadata: Metadata = {
   authors: [{ name: "Vikash Choudhary", url: "https://vikash.website" }],
   creator: "Vikash Choudhary",
   publisher: "Vikash Choudhary",
-  alternates: {
-    canonical: "/",
-  },
   robots: {
     index: true,
     follow: true,
@@ -52,7 +49,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://vikash.website/",
     title: "Vikash Choudhary | Web & Shopify Developer",
     description:
       "Vikash Choudhary is a Web & Shopify Developer creating modern, high-performance websites, eCommerce experiences, and interactive digital products.",
@@ -74,7 +70,6 @@ export const metadata: Metadata = {
     images: [
       "https://res.cloudinary.com/dh0amtajw/image/upload/v1783076813/ChatGPT_Image_Jul_3_2026_12_25_31_PM_t7giml.png",
     ],
-    creator: "@vikasjaat05",
   },
   icons: {
     icon: [
@@ -116,7 +111,6 @@ export default function RootLayout({
       className={`${inter.variable} h-full antialiased`}
     >
       <head>
-        <meta name="google-site-verification" content="WyOpBL41Wrqr6AhktIenI-5QeSRbvk4x0e-7UwaVJ4g" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />

@@ -6,9 +6,9 @@ import styles from "./portfolio.module.css";
 import { HERO_VIDEO } from "./data";
 
 const SOCIALS = [
-  { label: "LinkedIn", href: "https://linkedin.com" },
-  { label: "GitHub", href: "https://github.com" },
-  { label: "Dribbble", href: "https://dribbble.com" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/vikash-choudhary-2492162a7" },
+  { label: "GitHub", href: "https://github.com/vikasjaat05" },
+  { label: "Instagram", href: "https://www.instagram.com/vikas12_20/" },
 ];
 
 export default function PortfolioFooter() {

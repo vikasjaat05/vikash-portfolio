@@ -45,15 +45,15 @@ const moreNavLinks = [
     icon: BookOpen,
   },
   {
-    label: "Reviews",
+    label: "Pricing",
     href: "/pricing",
-    description: "Client reviews, packages & rates",
+    description: "Packages, rates & FAQ",
     icon: Star,
   },
   {
     label: "Careers",
     href: "/careers",
-    description: "Collaborate & open opportunities",
+    description: "Freelance collaboration",
     icon: Users,
   },
 ];
@@ -68,7 +68,7 @@ const allLinks = [
   { label: "Resume", href: "/resume", category: "Experience" },
   { label: "Agency", href: "/agency", category: "Studio" },
   { label: "Journal", href: "/journal", category: "Articles" },
-  { label: "Reviews & Pricing", href: "/pricing", category: "Reviews" },
+  { label: "Pricing & FAQ", href: "/pricing", category: "Pricing" },
   { label: "Careers", href: "/careers", category: "Company" },
   { label: "Contact", href: "/contact", category: "Inquiries" },
 ];

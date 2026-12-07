@@ -37,7 +37,7 @@ full **member-editable CMS** on top, backed by Supabase.
 ### Concept
 Each team member gets a PIN. Logging in at `/admin/login` with their PIN
 opens their own `/about/[slug]` page in an **editable state** — not a
-separate dashboard. A super-admin PIN (`8185`) exists only to add new team
+separate dashboard. A super-admin PIN (redacted) exists only to add new team
 members via `/admin`.
 
 ### Critical design rule: draft/publish, never live-on-save
@@ -71,13 +71,9 @@ reintroduce this exact class of bug.
   anything if the visitor already has a valid session matching that exact
   page's slug; it never shows a login prompt itself.
 
-### Real PINs (already seeded in Supabase, live)
-| Person | Role | PIN |
-|---|---|---|
-| Admin (super-admin) | — | `8185` |
-| Vikash Choudhary | Web & Shopify Developer | `5311` |
-| Yunus Ali | Digital Marketing & WordPress Developer | `0716` |
-| Chandra Prakash | Graphic Designer | `2540` |
+### PINs
+Redacted (Dec 2026). PINs must never be committed — this repo is public.
+Store them in a password manager. **Rotate every PIN that was previously listed here.**
 
 ### Data model (Supabase tables)
 - `team_members` — slug, pin_hash, is_active, `published_data` (jsonb:
@@ -379,7 +375,7 @@ Most recent user request (the one that led to creating this file):
    is non-trivial.
 3. Vikash Choudhary's projects are still uncategorized (`general`). If the
    user asks to "do the same" for Vikash as was done for Chandra/Yunus,
-   that means: log in as Vikash (PIN `5311`), review his real projects,
+   that means: log in as Vikash (PIN redacted), review his real projects,
    assign appropriate categories (probably mostly `general`/web-specific —
    there's no dedicated "web dev" category yet, might need one), and
    publish.

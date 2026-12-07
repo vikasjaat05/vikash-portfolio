@@ -33,6 +33,6 @@ export const DIFFERENTIATORS: Differentiator[] = [
     number: "05",
     title: "Speed without shortcuts",
     description:
-      "A small, focused team moves faster than a bloated agency — without cutting corners on quality or craft.",
+      "Working with one focused developer moves faster than a bloated agency — without cutting corners on quality or craft.",
   },
 ];

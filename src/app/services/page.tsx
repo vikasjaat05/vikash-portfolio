@@ -13,14 +13,14 @@ export const metadata: Metadata = {
     absolute: "Web & Shopify Development Services | Vikash Choudhary",
   },
   description:
-    "Bespoke Shopify store development, custom Liquid theme engineering, fullstack Next.js web applications, and sub-1s Core Web Vitals speed optimization by Vikash Choudhary.",
+    "Shopify store development, custom Liquid themes, Next.js websites and Core Web Vitals speed optimization by developer Vikash Choudhary.",
   alternates: {
     canonical: "https://vikash.website/services",
   },
   openGraph: {
     title: "Web & Shopify Development Services | Vikash Choudhary",
     description:
-      "Bespoke Shopify store development, custom Liquid theme engineering, fullstack Next.js web applications, and sub-1s Core Web Vitals speed optimization by Vikash Choudhary.",
+      "Shopify store development, custom Liquid themes, Next.js websites and Core Web Vitals speed optimization by developer Vikash Choudhary.",
     url: "https://vikash.website/services",
     type: "website",
   },

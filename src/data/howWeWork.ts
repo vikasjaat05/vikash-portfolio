@@ -8,7 +8,7 @@ export const HOW_WE_WORK: WorkStep[] = [
   {
     step: "Week 1",
     title: "Discovery call",
-    desc: "We learn your goals, constraints, and what success actually looks like.",
+    desc: "I learn your goals, constraints, and what success actually looks like.",
   },
   {
     step: "Week 1–2",
@@ -23,6 +23,6 @@ export const HOW_WE_WORK: WorkStep[] = [
   {
     step: "Launch",
     title: "Ship & support",
-    desc: "We launch, monitor, and stay on for the fixes that come after.",
+    desc: "I launch, monitor, and stay on for the fixes that come after.",
   },
 ];

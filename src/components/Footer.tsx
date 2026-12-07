@@ -5,9 +5,16 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import AnimatedHeading from "./AnimatedHeading";
 import AnimatedLogo from "./AnimatedLogo";
+import { PROFILES } from "@/data/profiles";
 
 const BG_VIDEO =
   "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260928_144832_2b6b23aa-4416-4fcb-9df4-132349c59edc.mp4";
+
+const SAME_AS_LINKS = [
+  { label: "LinkedIn", href: PROFILES.linkedin },
+  { label: "GitHub", href: PROFILES.github },
+  { label: "Instagram", href: PROFILES.instagram },
+];
 
 const SERVICES_LINKS = [
   { label: "Web Development", href: "/work/web" },
@@ -24,7 +31,7 @@ const COMPANY_LINKS = [
 ];
 const RESOURCES_LINKS = [
   { label: "Buy Portfolio", href: "/buy-portfolio" },
-  { label: "FAQ & Reviews", href: "/pricing" },
+  { label: "Pricing & FAQ", href: "/pricing" },
   { label: "Journal", href: "/journal" },
   { label: "Contact", href: "/contact" },
 ];
@@ -42,11 +49,12 @@ export default function Footer() {
       }
     };
 
-    playVideo();
+    // Only play (and therefore download) once the footer is on screen.
+    let inView = false;
 
     // Mobile fallback triggers for power-saver / user-gesture restrictions
     const onUserInteraction = () => {
-      playVideo();
+      if (inView) playVideo();
     };
 
     window.addEventListener("touchstart", onUserInteraction, { once: true, passive: true });
@@ -56,6 +64,7 @@ export default function Footer() {
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
+            inView = entry.isIntersecting;
             if (entry.isIntersecting) {
               playVideo();
             } else {
@@ -85,11 +94,10 @@ export default function Footer() {
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <video
           ref={videoRef}
-          autoPlay
           muted
           loop
           playsInline
-          preload="auto"
+          preload="none"
           aria-hidden="true"
           tabIndex={-1}
           disablePictureInPicture
@@ -122,16 +130,32 @@ export default function Footer() {
             <div className="md:col-span-5">
               <AnimatedLogo onDark={true} />
               <p className="text-white/70 mt-4 max-w-xs leading-relaxed">
-                Web &amp; Shopify Developer crafting fast, scalable storefronts, web
-                applications, and modern digital experiences.
+                Vikash Choudhary — Shopify &amp; frontend developer from India, building fast
+                storefronts, web applications and modern digital experiences.
               </p>
+              {/* Verified profiles — edit the list in src/data/profiles.ts */}
+              <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label="Vikash Choudhary on social media">
+                {SAME_AS_LINKS.map((s) => (
+                  <li key={s.label}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="me noopener"
+                      data-cursor-hover
+                      className="text-white/80 hover:text-white underline-offset-4 hover:underline transition-colors"
+                    >
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 md:gap-10 md:col-span-7">
               <div>
-                <h4 className="text-xs font-semibold uppercase tracking-widest text-white/50 mb-5">
+                <h3 className="text-xs font-semibold uppercase tracking-widest text-white/50 mb-5">
                   Services
-                </h4>
+                </h3>
                 <ul className="space-y-3">
                   {SERVICES_LINKS.map((s) => (
                     <li key={s.label}>
@@ -148,9 +172,9 @@ export default function Footer() {
               </div>
 
               <div>
-                <h4 className="text-xs font-semibold uppercase tracking-widest text-white/50 mb-5">
+                <h3 className="text-xs font-semibold uppercase tracking-widest text-white/50 mb-5">
                   Navigation
-                </h4>
+                </h3>
                 <ul className="space-y-3">
                   {COMPANY_LINKS.map((c) => (
                     <li key={c.label}>
@@ -167,9 +191,9 @@ export default function Footer() {
               </div>
 
               <div>
-                <h4 className="text-xs font-semibold uppercase tracking-widest text-white/50 mb-5">
+                <h3 className="text-xs font-semibold uppercase tracking-widest text-white/50 mb-5">
                   Resources
-                </h4>
+                </h3>
                 <ul className="space-y-3">
                   {RESOURCES_LINKS.map((r) => (
                     <li key={r.label}>

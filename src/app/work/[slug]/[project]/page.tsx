@@ -9,6 +9,7 @@ import PageHeader from "@/components/PageHeader";
 import FadeSection from "@/components/FadeSection";
 import CTA from "@/components/CTA";
 import { getAllProjectParams, getProject } from "@/data/portfolio";
+import { clip, ldJson } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getAllProjectParams();
@@ -24,8 +25,9 @@ export async function generateMetadata({
   if (!result || !result.item) return {};
 
   const { item, category } = result;
-  const title = `${item.title} — ${category.label} Case Study | Vikash Choudhary`;
-  const description = `${item.description} Built with ${item.tags.slice(0, 3).join(", ")} by Web & Shopify Developer Vikash Choudhary.`;
+  const full = `${item.title} — ${category.label} Case Study | Vikash Choudhary`;
+  const title = full.length <= 60 ? full : `${item.title.split(" — ")[0]} — Case Study | Vikash Choudhary`;
+  const description = clip(`${item.description} Built by Vikash Choudhary.`);
   const url = `https://vikash.website/work/${category.slug}/${item.slug}`;
 
   return {
@@ -61,6 +63,27 @@ export default async function ProjectDetailPage({
     <>
       <Navbar />
       <main className="relative">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: ldJson({
+              "@context": "https://schema.org",
+              "@type": "CreativeWork",
+              "@id": `https://vikash.website/work/${category.slug}/${item.slug}#work`,
+              name: `${item.title} — ${category.label} case study`,
+              headline: item.title,
+              description: item.description,
+              url: `https://vikash.website/work/${category.slug}/${item.slug}`,
+              ...(item.imageUrl ? { image: item.imageUrl } : {}),
+              dateCreated: item.year,
+              keywords: item.tags.join(", "),
+              creator: { "@id": "https://vikash.website/#person" },
+              author: { "@id": "https://vikash.website/#person" },
+              ...(item.liveUrl && !item.password ? { sameAs: item.liveUrl } : {}),
+              isPartOf: { "@id": "https://vikash.website/#website" },
+            }),
+          }}
+        />
         <PageHeader
           eyebrow={item.client}
           title={item.title}
@@ -176,7 +199,7 @@ export default async function ProjectDetailPage({
               <div className="flex items-center gap-2 mb-8">
                 <span className="w-2 h-2 rounded-full bg-red" />
                 <h2 className="font-display text-2xl md:text-3xl font-bold">
-                  Key Deliverables &amp; Impact
+                  Key Deliverables
                 </h2>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-black/10 pt-8">

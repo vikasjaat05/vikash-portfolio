@@ -5,17 +5,17 @@ import BuyPortfolioStoreClient from "@/components/BuyPortfolioStoreClient";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Buy Portfolio Themes, Figma Designs & Web Templates | Vikash Choudhary",
+    absolute: "Portfolio Themes & Web Templates | Vikash Choudhary",
   },
   description:
-    "Browse and buy production-ready Next.js portfolio themes, Shopify storefronts, UI/UX Figma kits, and custom source code by Vikash Choudhary. Instant delivery, full commercial rights.",
+    "Buy production-ready Next.js portfolio themes, Shopify templates and Figma kits by Vikash Choudhary, with full source code and commercial rights.",
   alternates: {
     canonical: "https://vikash.website/buy-portfolio",
   },
   openGraph: {
     title: "Buy Portfolio Themes, Figma Designs & Web Templates | Vikash Choudhary",
     description:
-      "Acquire official Next.js portfolio themes, Shopify e-commerce templates, and Figma design kits by Vikash Choudhary. Full source code, commercial rights, and turnkey support.",
+      "Next.js portfolio themes, Shopify templates and Figma kits by Vikash Choudhary, with full source code, commercial rights and setup support.",
     url: "https://vikash.website/buy-portfolio",
     type: "website",
   },

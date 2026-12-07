@@ -9,8 +9,8 @@ import { useBackgroundAudio } from "./BackgroundAudioContext";
 import MusicCursorToggle from "./MusicCursorToggle";
 
 // Static Hero Background Images
-const HERO_STATIC_BG_DESKTOP = "https://res.cloudinary.com/dh0amtajw/image/upload/v1787203179/ChatGPT_Image_Aug_20_2026_10_49_32_AM_rmnxml.png";
-const HERO_STATIC_BG_MOBILE = "https://res.cloudinary.com/dh0amtajw/image/upload/v1787203925/ChatGPT_Image_Aug_20_2026_11_01_59_AM_jmwr2y.png";
+const HERO_STATIC_BG_DESKTOP = "https://res.cloudinary.com/dh0amtajw/image/upload/f_auto,q_auto,w_1920/v1787203179/ChatGPT_Image_Aug_20_2026_10_49_32_AM_rmnxml.png";
+const HERO_STATIC_BG_MOBILE = "https://res.cloudinary.com/dh0amtajw/image/upload/f_auto,q_auto,w_900/v1787203925/ChatGPT_Image_Aug_20_2026_11_01_59_AM_jmwr2y.png";
 
 // Creative Dual-Image Reveal Assets
 const BG_IMAGE_1 = "/images/model_1.png";
@@ -173,21 +173,21 @@ export default function Hero() {
       id="top"
       className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-white cursor-pointer select-none"
     >
-      {/* Mobile Top Header: Proper H1 + Make Creative Capsule (Zero collision, in white sky) */}
+      {/* Mobile Top Header: name label (the page H1 lives in the main hero block) + Make Creative Capsule */}
       <div className="block md:hidden relative z-10 w-full pt-16 sm:pt-20 px-4">
         <div className="flex items-start justify-between gap-2">
-          {/* Proper H1 Headline on Left */}
+          {/* Name label on Left */}
           <div className="max-w-[210px] text-left">
             <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-widest text-red mb-1">
               <Sparkles size={10} className="text-red" />
               <span>Portfolio &bull; 2026</span>
             </span>
-            <h1 className="font-display font-black text-xl leading-[1.14] tracking-tight text-black">
+            <p className="font-display font-black text-xl leading-[1.14] tracking-tight text-black">
               Vikash Choudhary
               <span className="block text-xs font-mono font-bold text-red tracking-wider uppercase mt-0.5">
                 Web &amp; Shopify Developer
               </span>
-            </h1>
+            </p>
           </div>
 
           {/* Make Creative Toggle Capsule on Right */}

@@ -42,7 +42,7 @@ export default function ContactVideoHero({
               Let&apos;s start something.
             </h1>
             <p className="text-white/70 text-xs sm:text-base md:text-lg max-w-[520px] leading-relaxed mb-6">
-              Tell us where you&apos;re headed. We&apos;ll reply within one business day
+              Tell me where you&apos;re headed. I&apos;ll reply within one business day
               with next steps — no sales runaround.
             </p>
 

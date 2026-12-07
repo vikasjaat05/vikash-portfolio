@@ -6,11 +6,20 @@ import { ExternalLink, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import ResumeExperienceSection from "@/components/ResumeExperienceSection";
 import ResumeViewer from "@/components/ResumeViewer";
+import type { Metadata } from "next";
 
-export const metadata = {
-  title: "Resume — Vikash Chaudhry | Shopify Developer & Frontend Developer",
+export const metadata: Metadata = {
+  title: { absolute: "Resume — Vikash Choudhary, Shopify & Frontend Developer" },
   description:
-    "Official resume and career history of Vikash Chaudhry — Shopify Developer, Frontend Developer, and E-commerce Specialist with 1.5+ years of experience.",
+    "Resume of Vikash Choudhary: Shopify and frontend developer from India with 2 years of experience in Liquid themes, eCommerce stores and responsive UI.",
+  alternates: { canonical: "https://vikash.website/resume" },
+  openGraph: {
+    type: "profile",
+    url: "https://vikash.website/resume",
+    title: "Resume — Vikash Choudhary, Shopify & Frontend Developer",
+    description:
+      "Work history, skills and education of Vikash Choudhary, Shopify and frontend developer.",
+  },
 };
 
 export default function ResumePage() {
@@ -22,7 +31,7 @@ export default function ResumePage() {
           eyebrow="Curriculum Vitae"
           title={
             <>
-              Vikash Chaudhry <span className="text-red">Resume.</span>
+              Vikash Choudhary <span className="text-red">Resume.</span>
             </>
           }
           description="Shopify Developer & Frontend Developer specializing in custom Liquid themes, e-commerce storefronts, multi-channel marketplace management, and conversion-focused architectures."

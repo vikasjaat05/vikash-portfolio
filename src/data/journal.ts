@@ -52,7 +52,7 @@ export const ARTICLES: Article[] = [
     readTime: "5 min read",
     color: "#e10600",
     content: [
-      "We regularly meet founders who think they need 'a logo' when what they actually need is a decision-making framework for every visual choice their business will make for the next five years.",
+      "I regularly meet founders who think they need 'a logo' when what they actually need is a decision-making framework for every visual choice their business will make for the next five years.",
       "A logo without a system falls apart the moment someone outside your original designer touches it — a new hire makes a slide deck, a printer gets the color slightly wrong, a partner uses the wrong version on a co-branded asset.",
       "A real brand identity documents color values, type pairings, spacing rules, and tone of voice so that anyone on your team — or any agency you hire in the future — can produce consistent work without guessing.",
       "The investment pays for itself the first time you scale past a two-person team. Consistency compounds trust, and trust is what turns a visitor into a customer.",
