@@ -25,6 +25,20 @@ export const HERO = {
   secondaryCta: { label: "View my work", href: ROUTES.work },
 };
 
+/**
+ * Ambient hero background (desktop only, from 1024px): morning leaf shadows drifting over a
+ * pale plaster wall. Stills by Codex image generation, looped with ffmpeg (16s, seamless, no
+ * audio, faststart). The poster paints first; the video is attached after the page is idle.
+ */
+export const HERO_BACKDROP = {
+  poster: "/images/home/home-hero-poster.webp",
+  video: "/videos/home-hero-1080.mp4",
+  /** 2560x1440 encode for wide (2K and 4K) screens. */
+  videoWide: "/videos/home-hero-1440.mp4",
+  /** CSS px viewport width from which the wide encode is used. */
+  wideFrom: 1921,
+};
+
 export interface CarouselImage {
   src: string;
   alt: string;

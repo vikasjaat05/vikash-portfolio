@@ -97,6 +97,78 @@
   }
 }
 
+/* Ambient background (hero-backdrop), desktop only. The poster is set only inside the media
+   query so smaller screens never download it. The layer melts into the page at the bottom and
+   the sides, and a soft veil keeps the text band at least as light as the page background. */
+.hv2-hero-bg {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .hv2-hero-bg {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--hv2-hero-poster) center / cover no-repeat;
+    -webkit-mask-image:
+      linear-gradient(180deg, #000 0%, #000 62%, transparent 97%),
+      linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(180deg, #000 0%, #000 62%, transparent 97%),
+      linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  .hv2-hero-bg canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.8s ease;
+  }
+
+  .hv2-hero-bg canvas[data-playing="true"] {
+    opacity: 1;
+  }
+
+  /* The video only feeds the canvas (see hero-backdrop); it is never shown itself. */
+  .hv2-hero-bg video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  /* Soft light pool behind the heading, cards and lead: a touch lighter than the page, so the
+     text contrast is never lower than on the plain background. */
+  .hv2-hero-bg::after {
+    --hv2-hero-glow: color-mix(in srgb, var(--hv2-bg) 75%, #fff);
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 42% 66% at 50% 48%,
+      var(--hv2-hero-glow),
+      var(--hv2-hero-glow) 45%,
+      color-mix(in srgb, var(--hv2-hero-glow) 70%, transparent) 70%,
+      transparent 100%
+    );
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .hv2-hero-bg canvas {
+    display: none;
+  }
+}
+
 .hv2-hero-title {
   font-size: clamp(46px, 6.4vw, 150px);
   line-height: 0.98;

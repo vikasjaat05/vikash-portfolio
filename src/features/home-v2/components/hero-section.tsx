@@ -5,6 +5,7 @@ import { LimeCta } from "@/components/v2/lime-cta";
 import { TextLink } from "@/components/v2/text-link";
 import { TypewriterWord } from "./typewriter-word";
 import { BrandMarquee } from "./brand-marquee";
+import { HeroBackdrop } from "./hero-backdrop";
 
 /** Delay before the first word swap, so the visitor reads the heading after it lands. */
 const TYPE_START_DELAY = 900;
@@ -22,10 +23,12 @@ const typeShiftEstimate = `${(((longestWord - (HERO.rotatingWords[0]?.length ?? 
  * Hero load sequence (CSS only, runs without JS):
  * heading lines slide up out of their masks, the lime highlight sweeps under the typed word,
  * the card stack rises and then fans out (hero-carousel), then the lead, the CTAs and the brands.
+ * On desktop an ambient video (hero-backdrop) fades in behind everything after that sequence.
  */
 export function HeroSection() {
   return (
-    <section aria-labelledby="hv2-hero-title" className="hv2-hero relative overflow-hidden pb-16">
+    <section aria-labelledby="hv2-hero-title" className="hv2-hero relative isolate overflow-hidden pb-16">
+      <HeroBackdrop />
       <div className="hv2-container text-center">
         <h1 id="hv2-hero-title" className="hv2-hero-title mx-auto">
           <span className="sr-only">
