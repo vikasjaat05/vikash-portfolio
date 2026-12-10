@@ -1,0 +1,50 @@
+/* /about feature styles. Only things Tailwind classes cannot express (keyframes, marquee). */
+
+/* Expertise strip: the old TrustBar marquee, CSS only. Pauses on hover and keyboard focus. */
+.ab-marquee {
+  display: flex;
+  width: max-content;
+  animation: ab-marquee 34s linear infinite;
+}
+
+.ab-marquee-wrap:hover .ab-marquee,
+.ab-marquee-wrap:focus-within .ab-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes ab-marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ab-fade-x {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No movement: one wrapped, centred row of links, without the duplicate copy. */
+  .ab-marquee {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: none;
+  }
+
+  .ab-marquee > ul {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-inline: var(--v2-gutter, 16px);
+  }
+
+  .ab-marquee [data-copy] {
+    display: none;
+  }
+
+  .ab-fade-x {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
