@@ -1,6 +1,16 @@
 "use client";
 
-import { Children, isValidElement, useRef, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import {
+  Children,
+  isValidElement,
+  useEffect,
+  useRef,
+  type CSSProperties,
+  type FocusEvent,
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactNode,
+} from "react";
 import { useShowOnView } from "./reveal";
 import { prefersReducedMotion, useWorkCarousel } from "./work-carousel";
 
@@ -22,11 +32,13 @@ interface DragState {
 const DRAG_THRESHOLD = 6;
 
 /**
- * Horizontal scroll-snap track. Touch and trackpads scroll it natively; a mouse can drag it.
- * A drag never opens a card; a plain click does. Left and right keys move one card.
+ * Horizontal track. Phones (and reduced motion): native scroll-snap, a mouse can drag it,
+ * a drag never opens a card. Pinned mode (from 768px): the page scroll owns the movement,
+ * so drag is off, a sideways trackpad swipe scrolls the page and a focused card is brought
+ * into view. Left and right keys move one card in both modes.
  */
 export function WorkCarouselTrack({ children, label }: WorkCarouselTrackProps) {
-  const { trackRef, go, step } = useWorkCarousel();
+  const { trackRef, listRef, go, step, isPinned, revealSlide, nudge } = useWorkCarousel();
   const revealRef = useShowOnView<HTMLDivElement>("0px 0px -10% 0px");
   const drag = useRef<DragState | null>(null);
   const items = Children.toArray(children);
@@ -64,8 +76,27 @@ export function WorkCarouselTrack({ children, label }: WorkCarouselTrackProps) {
     }
   };
 
+  // Pinned mode: a mostly sideways wheel / trackpad swipe moves the page, which moves the cards.
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const onWheel = (e: WheelEvent) => {
+      if (!isPinned() || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1;
+      if (nudge(e.deltaX * unit)) e.preventDefault();
+    };
+    track.addEventListener("wheel", onWheel, { passive: false });
+    return () => track.removeEventListener("wheel", onWheel);
+  }, [trackRef, isPinned, nudge]);
+
+  const onFocus = (e: FocusEvent<HTMLDivElement>) => {
+    if (!isPinned()) return;
+    const slide = (e.target as HTMLElement).closest<HTMLElement>("[data-slide]");
+    if (slide) revealSlide(slide);
+  };
+
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    if (e.pointerType !== "mouse" || e.button !== 0 || isPinned()) return;
     const track = trackRef.current;
     if (!track) return;
     drag.current = { id: e.pointerId, x: e.clientX, left: track.scrollLeft, moved: false, lastX: e.clientX, lastT: e.timeStamp, v: 0 };
@@ -115,9 +146,10 @@ export function WorkCarouselTrack({ children, label }: WorkCarouselTrackProps) {
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         onKeyDown={onKeyDown}
+        onFocus={onFocus}
         onDragStart={(e) => e.preventDefault()}
       >
-        <ul className="hv2-swiper__list">
+        <ul ref={listRef} className="hv2-swiper__list">
           {items.map((child, i) => (
             <li
               key={isValidElement(child) && child.key != null ? child.key : i}

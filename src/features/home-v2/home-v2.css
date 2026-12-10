@@ -1356,6 +1356,44 @@ body:has([data-home-v2]) {
   transition: transform 0.12s linear;
 }
 
+/* ---------- work pin (scroll-driven carousel, 768px and up) ----------
+   work-carousel.tsx sets data-pinned and the --hv2-pin-* values. The section sticks, the
+   ::after spacer gives the page exactly the horizontal distance to scroll, and the list
+   moves with a transform. Phones and reduced motion never get data-pinned. */
+
+.hv2-work-pin[data-pinned="true"]::after {
+  content: "";
+  display: block;
+  height: var(--hv2-pin-dist, 0px);
+}
+
+.hv2-work-pin[data-pinned="true"] > .hv2-work-pin__sticky {
+  position: sticky;
+  top: var(--hv2-pin-top, 92px);
+}
+
+.hv2-work-pin[data-pinned="true"] .hv2-swiper {
+  /* keep the card (aspect 1 / 0.86) small enough that the whole pinned block fits the screen */
+  --hv2-slide-cap: calc((var(--hv2-pin-vh, 100svh) - var(--hv2-pin-reserve, 380px)) / 0.86);
+  --hv2-slide-w: min(60%, var(--hv2-slide-cap));
+  overflow: visible;
+  scroll-snap-type: none;
+}
+
+@media (min-width: 1024px) {
+  .hv2-work-pin[data-pinned="true"] .hv2-swiper {
+    --hv2-slide-w: min(calc((100% - var(--hv2-swiper-gap) * 2) / 2.16), var(--hv2-slide-cap));
+  }
+}
+
+[data-home-v2] .hv2-work-pin[data-pinned="true"] .hv2-swiper {
+  cursor: auto;
+}
+
+.hv2-work-pin[data-pinned="true"] .hv2-swiper__list {
+  will-change: transform;
+}
+
 /* ---------- reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
