@@ -1,0 +1,58 @@
+/*
+ * Footer dot-matrix wordmark. Kept out of home-v2.css on purpose (that file is owned by the
+ * Selected work section). The box size is set here so the canvas never shifts the layout:
+ * full width up to 2560px, centred above that, height 30% of the width.
+ */
+.hv2-dw {
+  position: relative;
+  width: 100%;
+  max-width: 2560px;
+  margin-inline: auto;
+  aspect-ratio: 100 / 30;
+  container-type: inline-size;
+  color: #e2e6de;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/*
+ * Real text fallback, drawn as a square dot grid with a CSS mask. Visible when JS never runs
+ * (or the canvas fails), hidden the moment the canvas takes over.
+ */
+.hv2-dw-text {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -2.3vw;
+  bottom: -2.3cqw;
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 33.9vw;
+  font-size: 33.9cqw;
+  line-height: 1;
+  letter-spacing: 0;
+  color: currentColor;
+  pointer-events: none;
+  --hv2-dw-step: max(4px, 0.5cqw);
+  -webkit-mask-image: linear-gradient(90deg, #000 78%, transparent 78%), linear-gradient(#000 78%, transparent 78%);
+  mask-image: linear-gradient(90deg, #000 78%, transparent 78%), linear-gradient(#000 78%, transparent 78%);
+  -webkit-mask-size: var(--hv2-dw-step) var(--hv2-dw-step);
+  mask-size: var(--hv2-dw-step) var(--hv2-dw-step);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.hv2-dw-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+/* armed: JS is ready to play the entrance, so the fallback steps aside until the dots form. */
+.hv2-dw:is([data-state="armed"], [data-state="playing"], [data-state="done"], [data-state="static"]) .hv2-dw-text {
+  visibility: hidden;
+}
