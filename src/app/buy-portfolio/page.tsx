@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import BuyPortfolioStoreClient from "@/components/BuyPortfolioStoreClient";
+import { StorePage } from "@/features/store/components/store-page";
 
 export const metadata: Metadata = {
   title: {
@@ -22,13 +20,5 @@ export const metadata: Metadata = {
 };
 
 export default function BuyPortfolioPage() {
-  return (
-    <>
-      <Navbar />
-      <main className="relative bg-[#faf8f5] min-h-screen">
-        <BuyPortfolioStoreClient />
-      </main>
-      <Footer />
-    </>
-  );
+  return <StorePage />;
 }

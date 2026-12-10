@@ -1,0 +1,103 @@
+/* Portfolio store (/buy-portfolio): the few rules Tailwind classes cannot express.
+   Scoped to .store-* classes so nothing leaks to other pages. */
+
+/* Running ribbon of store features (kept from the old hero). Pauses on hover and stops
+   completely under reduced motion. */
+.store-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.store-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: store-marquee 38s linear infinite;
+}
+
+.store-marquee:hover .store-marquee__track {
+  animation-play-state: paused;
+}
+
+@keyframes store-marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Live sale ticker: each new entry fades up in place. */
+.store-ticker-in {
+  animation: store-ticker-in 0.45s var(--hv2-ease) both;
+}
+
+@keyframes store-ticker-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+/* Overlays (drawer, modals, toast): enter motion. */
+.store-fade-in {
+  animation: store-fade-in 0.3s ease both;
+}
+
+.store-drawer-in {
+  animation: store-drawer-in 0.5s var(--hv2-ease) both;
+}
+
+.store-pop-in {
+  animation: store-pop-in 0.45s var(--hv2-ease) both;
+}
+
+@keyframes store-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes store-drawer-in {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@keyframes store-pop-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.97);
+  }
+}
+
+/* Product image: slow zoom on hover (pointer devices only). */
+@media (hover: hover) {
+  .store-product:hover .store-product__img {
+    transform: scale(1.03);
+  }
+}
+
+.store-product__img {
+  transition: transform 0.8s var(--hv2-ease);
+}
+
+/* Hide the native scrollbar of the category chip row (the row still scrolls). */
+.store-chips {
+  scrollbar-width: none;
+}
+
+.store-chips::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .store-marquee__track,
+  .store-ticker-in,
+  .store-fade-in,
+  .store-drawer-in,
+  .store-pop-in {
+    animation: none;
+  }
+
+  .store-product__img {
+    transition: none;
+  }
+}
