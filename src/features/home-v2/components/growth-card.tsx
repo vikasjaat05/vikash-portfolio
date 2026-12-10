@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { User } from "lucide-react";
 import { SUPPORT } from "../data";
-import { LogoMark } from "./icons";
+import { LogoMark } from "@/components/v2/icons";
 
 const VISITORS = [
   { left: "18%", top: "18%", tx: "88px", ty: "128px", bg: "#f2d7a8", delay: "0s" },

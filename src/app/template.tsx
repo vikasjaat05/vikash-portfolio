@@ -1,21 +1,10 @@
-"use client";
+import type { ReactNode } from "react";
 
-import { motion } from "framer-motion";
-import { ReactNode } from "react";
-
+/**
+ * Page transition: the page fades and rises in each time the route's top segment changes
+ * (templates remount on navigation). Plain CSS (`.page-enter` in globals.css), so the content
+ * is visible with JavaScript off and the animation starts at first paint, not after hydration.
+ */
 export default function Template({ children }: { children: ReactNode }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -10 }}
-      transition={{
-        duration: 0.42,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className="w-full flex-1 flex flex-col"
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className="page-enter w-full flex-1 flex flex-col">{children}</div>;
 }

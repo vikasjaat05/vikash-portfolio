@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import ContactPageClient from "@/components/ContactPageClient";
+import { ContactPage } from "@/features/contact/components/contact-page";
 import { getAgencyPlanName } from "@/data/agencyPlans";
 
 export const metadata: Metadata = {
@@ -20,12 +20,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function ContactPage({
+export default async function Page({
   searchParams,
 }: {
   searchParams: Promise<{ plan?: string | string[] }>;
 }) {
   const requested = (await searchParams).plan;
   const requestedPlan = getAgencyPlanName(typeof requested === "string" ? requested : undefined);
-  return <ContactPageClient requestedPlan={requestedPlan} />;
+  return <ContactPage requestedPlan={requestedPlan} />;
 }

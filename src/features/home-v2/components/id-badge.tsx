@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { ABOUT, IMAGES } from "../data";
-import { LogoMark } from "./icons";
+import { IMAGES } from "@/lib/constants/media";
+import { ABOUT } from "../data";
+import { LogoMark } from "@/components/v2/icons";
 
 const STIFFNESS = 38; // 1/s^2
 const DAMPING = 2.4; // 1/s

@@ -3,18 +3,25 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, X } from "lucide-react";
-import { CONTACT, NAV_ITEMS, SOCIALS } from "../data";
-import { ROUTES } from "@/lib/constants/routes";
-import { LogoMark, SocialIcon } from "./icons";
-import { LimeCta } from "./lime-cta";
+import { NAV_CTA, NAV_ITEMS } from "@/lib/constants/navigation";
+import { ROUTES, isActiveRoute } from "@/lib/constants/routes";
+import { CONTACT, SOCIALS } from "@/lib/constants/site";
+import { LogoMark, SocialIcon } from "../icons";
+import { LimeCta } from "../lime-cta";
 
 interface MobileMenuProps {
   open: boolean;
   onClose: () => void;
+  /** Current path, for the active marker. */
+  pathname: string | null;
+}
+
+function ActiveDot() {
+  return <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[var(--hv2-lime)]" />;
 }
 
 /** Full-screen menu panel for phones and tablets, with accordions for Work and Services. */
-export function MobileMenu({ open, onClose }: MobileMenuProps) {
+export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
   const [expanded, setExpanded] = useState<string | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -68,6 +75,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
         <ul className="divide-y divide-white/10 border-y border-white/10">
           {NAV_ITEMS.map((item) => {
             const isOpen = expanded === item.label;
+            const active = isActiveRoute(pathname, item.href, item.match);
             return (
               <li key={item.label}>
                 {item.mega ? (
@@ -78,7 +86,10 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                       aria-expanded={isOpen}
                       className="flex w-full items-center justify-between py-4 text-left text-[34px] font-medium tracking-[-0.04em]"
                     >
-                      {item.label}
+                      <span className="flex items-center gap-3">
+                        {item.label}
+                        {active && <ActiveDot />}
+                      </span>
                       <ChevronDown
                         size={24}
                         aria-hidden="true"
@@ -113,10 +124,11 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                   <Link
                     href={item.href}
                     onClick={onClose}
+                    aria-current={active ? "page" : undefined}
                     className="flex items-center justify-between py-4 text-[34px] font-medium tracking-[-0.04em]"
                   >
                     {item.label}
-                    {item.href === ROUTES.home && <span className="h-2.5 w-2.5 rounded-full bg-[var(--hv2-lime)]" />}
+                    {active && <ActiveDot />}
                   </Link>
                 )}
               </li>
@@ -126,16 +138,18 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
             <Link
               href={ROUTES.resume}
               onClick={onClose}
+              aria-current={isActiveRoute(pathname, ROUTES.resume) ? "page" : undefined}
               className="flex items-center justify-between py-4 text-[34px] font-medium tracking-[-0.04em]"
             >
               Resume
+              {isActiveRoute(pathname, ROUTES.resume) && <ActiveDot />}
             </Link>
           </li>
         </ul>
       </nav>
 
       <div className="space-y-6 px-6 pb-10 pt-8">
-        <LimeCta href={ROUTES.contact} label="Book a free call" />
+        <LimeCta href={NAV_CTA.href} label={NAV_CTA.label} />
         <a href={`mailto:${CONTACT.email}`} className="block text-[15px] text-white/70">
           {CONTACT.email}
         </a>

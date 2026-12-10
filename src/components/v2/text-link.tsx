@@ -7,6 +7,7 @@ interface TextLinkProps {
   className?: string;
 }
 
+/** Plain text link with a sliding arrow (secondary action next to a LimeCta). External URLs open in a new tab. */
 export function TextLink({ href, label, className = "" }: TextLinkProps) {
   const external = href.startsWith("http");
   const inner = (

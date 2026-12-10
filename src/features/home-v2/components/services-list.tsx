@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import type { ServiceRow } from "../data";
 import { ROUTES } from "@/lib/constants/routes";
-import { useScrollReveal } from "./reveal";
+import { useScrollReveal } from "@/components/v2/reveal";
 
 interface ServicesListProps {
   rows: ServiceRow[];

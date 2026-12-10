@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 import { SUPPORT } from "../data";
-import { LogoMark } from "./icons";
+import { LogoMark } from "@/components/v2/icons";
 
 /** "I don't disappear after launch" card with status rows passing a lime brand band. */
 export function CareCard() {

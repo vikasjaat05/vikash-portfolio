@@ -1,10 +1,11 @@
-import { ABOUT, SOCIALS } from "../data";
+import { SOCIALS } from "@/lib/constants/site";
+import { ABOUT } from "../data";
 import { AboutLine } from "./about-line";
 import { IdBadge } from "./id-badge";
-import { SocialIcon } from "./icons";
-import { LimeCta } from "./lime-cta";
-import { Reveal } from "./reveal";
-import { TextLink } from "./text-link";
+import { SocialIcon } from "@/components/v2/icons";
+import { LimeCta } from "@/components/v2/lime-cta";
+import { Reveal } from "@/components/v2/reveal";
+import { TextLink } from "@/components/v2/text-link";
 import { ToolsMarquee } from "./tools-marquee";
 import { TypewriterWord } from "./typewriter-word";
 

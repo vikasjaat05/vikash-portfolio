@@ -1,0 +1,1151 @@
+/* ==========================================================================
+   v2 design system: pill / lime design language shared by every redesigned page.
+   Loaded once by the site chrome (src/components/v2/chrome/v2-shell.tsx).
+   Everything is scoped to [data-v2] (the shell wrapper) or to hv2- / v2- classes,
+   so the demo routes (/fashion, /lgpsm, /vanguard) are never affected.
+
+   Naming: hv2-* classes and --hv2-* tokens came from the homepage and keep their names;
+   v2-* classes are the primitives added for the inner pages. Page files never add CSS
+   here; see docs/design/v2-page-guide.md.
+
+   Contents
+     1. tokens + base         5. reveal (scroll + line masks)   9. section heading
+     2. layout + type scale    6. nav shell + tab shapes        10. card slider (mobile)
+     3. buttons + links        7. grow cards                    11. forms
+     4. surfaces (cards)       8. page hero                     12. reduced motion
+   ========================================================================== */
+
+/* ---------- 1. tokens + base ---------- */
+
+[data-v2] {
+  --hv2-bg: #f1f2ee;
+  --hv2-panel: #e8eae4;
+  --hv2-card: #f7f8f5;
+  --hv2-ink: #121412;
+  --hv2-ink-2: #3c403b;
+  --hv2-ink-soft: #6b7069;
+  --hv2-ink-faint: #b7bbb4;
+  --hv2-line: rgba(18, 20, 18, 0.09);
+  --hv2-lime: #d4f53c;
+  --hv2-lime-2: #c3e82a;
+  --hv2-green: #0b4633;
+  --hv2-green-2: #07392a;
+  --hv2-green-ink: #0e5a3b;
+  --hv2-dark: #131512;
+  --hv2-dark-2: #1c1f1b;
+  --hv2-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* time-mirrored curves, so a scroll reveal played backwards retraces its forward motion */
+  --hv2-ease-rev: cubic-bezier(0.64, 0, 0.78, 0);
+  --hv2-ease-css-rev: cubic-bezier(0.75, 0, 0.75, 0.9);
+
+  /* page gutter, also used by sliders to bleed to the screen edge */
+  --v2-gutter: clamp(16px, 5vw, 64px);
+
+  /* type scale (4K steps below) */
+  --v2-fs-display: clamp(44px, 6vw, 132px);
+  --v2-fs-h2: clamp(34px, 3.6vw, 88px);
+  --v2-fs-h3: clamp(22px, 1.7vw, 36px);
+  --v2-fs-lead: 16px;
+  --v2-fs-body: 16px;
+  --v2-fs-small: 14px;
+  --v2-fs-mono: 11px;
+
+  /* vertical rhythm */
+  --v2-section-y: clamp(80px, 9vw, 168px);
+  --v2-stack: clamp(40px, 4.5vw, 80px);
+
+  /* radii */
+  --v2-radius-lg: clamp(24px, 2.4vw, 40px);
+  --v2-radius-md: 20px;
+  --v2-radius-sm: 14px;
+
+  position: relative;
+  background: var(--hv2-bg);
+  color: var(--hv2-ink);
+  font-family: var(--hv2-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-v2] :is(h1, h2, h3, h4) {
+  font-family: var(--hv2-sans), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+[data-v2] p {
+  text-wrap: pretty;
+}
+
+/* The legacy pages hide the native cursor for their custom cursor.
+   v2 pages have no custom cursor, so give the native one back. */
+body:has([data-v2]),
+body:has([data-v2]) * {
+  cursor: auto;
+}
+
+body:has([data-v2]) :is(a, button, summary, [role="button"], label[for]) {
+  cursor: pointer;
+}
+
+body:has([data-v2]) :is(button, [role="button"]):disabled {
+  cursor: not-allowed;
+}
+
+body:has([data-v2]) {
+  background: #121412;
+}
+
+[data-v2] ::selection {
+  background: var(--hv2-lime);
+  color: var(--hv2-ink);
+}
+
+[data-v2] :focus-visible {
+  outline: 2px solid var(--hv2-green-ink);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+@media (min-width: 640px) {
+  [data-v2] {
+    --v2-fs-lead: 17px;
+  }
+}
+
+@media (min-width: 2200px) {
+  [data-v2] {
+    --v2-fs-lead: 19px;
+    --v2-fs-body: 18px;
+    --v2-fs-small: 16px;
+    --v2-fs-mono: 12px;
+  }
+}
+
+@media (min-width: 3000px) {
+  [data-v2] {
+    --v2-fs-display: 168px;
+    --v2-fs-h2: 112px;
+    --v2-fs-h3: 44px;
+    --v2-fs-lead: 22px;
+    --v2-fs-body: 21px;
+    --v2-fs-small: 18px;
+    --v2-fs-mono: 14px;
+  }
+}
+
+/* ---------- 2. layout + type scale ----------
+   .hv2-container is the homepage container (kept as is). .v2-container is the same box
+   for inner pages plus one more step for 3840px screens. Modifiers narrow it for
+   long-form text (privacy, terms, journal posts). */
+
+.hv2-container,
+.v2-container {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 5vw, 64px);
+}
+
+@media (min-width: 1920px) {
+  .hv2-container,
+  .v2-container {
+    max-width: 1520px;
+  }
+}
+
+@media (min-width: 2560px) {
+  .hv2-container,
+  .v2-container {
+    max-width: 1760px;
+  }
+}
+
+@media (min-width: 3200px) {
+  .v2-container {
+    max-width: 2240px;
+  }
+}
+
+.v2-container--narrow {
+  max-width: 880px;
+}
+
+@media (min-width: 2200px) {
+  .v2-container--narrow {
+    max-width: 1080px;
+  }
+}
+
+@media (min-width: 3200px) {
+  .v2-container--narrow {
+    max-width: 1280px;
+  }
+}
+
+.v2-display {
+  font-size: var(--v2-fs-display);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.v2-h2 {
+  font-size: var(--v2-fs-h2);
+  line-height: 1.02;
+}
+
+.v2-h3 {
+  font-size: var(--v2-fs-h3);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.v2-lead {
+  max-width: 36rem;
+  font-size: var(--v2-fs-lead);
+  line-height: 1.6;
+  color: var(--hv2-ink-soft);
+}
+
+@media (min-width: 2200px) {
+  .v2-lead {
+    max-width: 44rem;
+  }
+}
+
+@media (min-width: 3000px) {
+  .v2-lead {
+    max-width: 50rem;
+  }
+}
+
+.v2-body {
+  font-size: var(--v2-fs-body);
+  line-height: 1.65;
+  color: var(--hv2-ink-2);
+}
+
+.v2-small {
+  font-size: var(--v2-fs-small);
+  line-height: 1.55;
+  color: var(--hv2-ink-soft);
+}
+
+/* Long-form text (legal pages, journal posts). */
+.v2-prose {
+  font-size: var(--v2-fs-body);
+  line-height: 1.75;
+  color: var(--hv2-ink-2);
+}
+
+.v2-prose > * + * {
+  margin-top: 1.1em;
+}
+
+.v2-prose :is(h2, h3) {
+  margin-top: 2em;
+  color: var(--hv2-ink);
+  line-height: 1.15;
+}
+
+.v2-prose h2 {
+  font-size: calc(var(--v2-fs-h3) * 1.15);
+}
+
+.v2-prose h3 {
+  font-size: var(--v2-fs-h3);
+}
+
+.v2-prose a {
+  color: var(--hv2-green-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.v2-prose :is(ul, ol) {
+  padding-left: 1.2em;
+}
+
+.v2-prose ul {
+  list-style: disc;
+}
+
+.v2-prose ol {
+  list-style: decimal;
+}
+
+.v2-section {
+  padding-block: var(--v2-section-y);
+}
+
+.v2-section--tight {
+  padding-block: calc(var(--v2-section-y) * 0.6);
+}
+
+.v2-section--panel {
+  background: var(--hv2-panel);
+}
+
+.v2-section--dark {
+  background: var(--hv2-dark);
+  color: #fff;
+}
+
+.v2-section--dark :is(.v2-lead, .v2-small) {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.v2-section--dark .v2-body {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hv2-mono {
+  font-family: var(--hv2-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- 3. buttons + links ---------- */
+
+.hv2-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+}
+
+.hv2-cta__label,
+.hv2-cta__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  border-radius: 999px;
+  background: var(--hv2-lime);
+  color: var(--hv2-ink);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  box-shadow:
+    inset 0 -2px 0 rgba(0, 0, 0, 0.08),
+    0 10px 28px -10px rgba(190, 230, 30, 0.95);
+  transition:
+    transform 0.45s var(--hv2-ease),
+    background-color 0.3s ease;
+}
+
+.hv2-cta__label {
+  padding-inline: 22px;
+  white-space: nowrap;
+}
+
+.hv2-cta__icon {
+  width: 48px;
+}
+
+.hv2-cta__icon svg {
+  transition: transform 0.45s var(--hv2-ease);
+}
+
+.hv2-cta:hover .hv2-cta__icon {
+  transform: translateX(3px);
+}
+
+.hv2-cta:hover .hv2-cta__icon svg {
+  transform: rotate(-45deg);
+}
+
+.hv2-cta:hover .hv2-cta__label {
+  background: var(--hv2-lime-2);
+}
+
+.hv2-cta--sm .hv2-cta__label,
+.hv2-cta--sm .hv2-cta__icon {
+  height: 40px;
+  font-size: 14px;
+}
+
+.hv2-cta--sm .hv2-cta__label {
+  padding-inline: 16px;
+}
+
+.hv2-cta--sm .hv2-cta__icon {
+  width: 40px;
+}
+
+.hv2-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.hv2-link svg {
+  transition: transform 0.4s var(--hv2-ease);
+}
+
+.hv2-link:hover svg {
+  transform: translateX(4px);
+}
+
+/* <button> version of the lime CTA (forms). */
+button.hv2-cta {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+}
+
+button.hv2-cta:disabled .hv2-cta__label,
+button.hv2-cta:disabled .hv2-cta__icon {
+  opacity: 0.6;
+  transform: none;
+}
+
+/* Dark pill button (secondary action on light backgrounds). */
+.v2-btn-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding-inline: 18px;
+  border-radius: 999px;
+  background: var(--hv2-dark);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.3s ease;
+}
+
+.v2-btn-dark:hover {
+  background: var(--hv2-green);
+}
+
+.v2-btn-dark svg {
+  transition: transform 0.45s var(--hv2-ease);
+}
+
+.v2-btn-dark:hover svg {
+  transform: rotate(45deg);
+}
+
+/* ---------- 4. surfaces (cards) ---------- */
+
+.v2-card {
+  border-radius: var(--v2-radius-md);
+  background: var(--hv2-card);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 0 rgba(18, 20, 18, 0.04);
+}
+
+.v2-card--panel {
+  background: var(--hv2-panel);
+}
+
+.v2-card--dark {
+  background: var(--hv2-dark);
+  color: #fff;
+  box-shadow: 0 40px 80px -50px rgba(0, 0, 0, 0.7);
+}
+
+.v2-icon-chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--hv2-dark);
+  color: var(--hv2-lime);
+}
+
+/* ---------- 5. reveal ----------
+   reveal.tsx sets data-shown when an element scrolls in from below and removes it once the
+   element is scrolled back out below the viewport. The shown rule carries the forward
+   transition (--hv2-delay), the base rule the same motion in reverse (mirrored easing,
+   --hv2-rdelay so staggered groups close last item first). */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.9s var(--hv2-ease-rev) var(--hv2-rdelay, 0s),
+    transform 0.9s var(--hv2-ease-rev) var(--hv2-rdelay, 0s);
+}
+
+[data-reveal][data-shown="true"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.9s var(--hv2-ease) var(--hv2-delay, 0s),
+    transform 0.9s var(--hv2-ease) var(--hv2-delay, 0s);
+}
+
+.hv2-lines > .hv2-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.hv2-lines > .hv2-line > span {
+  display: block;
+  transform: translateY(108%);
+  transition: transform 1.05s var(--hv2-ease-rev) var(--hv2-rdelay, 0s);
+}
+
+.hv2-lines[data-shown="true"] > .hv2-line > span {
+  transform: none;
+  transition: transform 1.05s var(--hv2-ease) var(--hv2-delay, 0s);
+}
+
+@media (scripting: none) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hv2-lines > .hv2-line > span {
+    transform: none;
+  }
+}
+
+/* ---------- 6. pill navbar shell + tab shapes ---------- */
+
+.hv2-nav-shell {
+  background: var(--hv2-dark);
+  box-shadow:
+    0 14px 30px -14px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Concave "neck" between two pills so the nav reads as one soft shape. */
+.hv2-neck {
+  width: 18px;
+  height: 30px;
+  margin-inline: -5px;
+  flex: none;
+  background: var(--hv2-dark);
+  -webkit-mask:
+    radial-gradient(circle at 50% -7px, transparent 12.5px, #000 13px) top / 100% 51% no-repeat,
+    radial-gradient(circle at 50% calc(100% + 7px), transparent 12.5px, #000 13px) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle at 50% -7px, transparent 12.5px, #000 13px) top / 100% 51% no-repeat,
+    radial-gradient(circle at 50% calc(100% + 7px), transparent 12.5px, #000 13px) bottom / 100% 51% no-repeat;
+}
+
+.hv2-tabbed {
+  --tab-w: 58%;
+  --tab-h: 34px;
+  --tab-r: 16px;
+  position: relative;
+  border-radius: var(--body-r, var(--tab-r));
+  border-top-left-radius: 0;
+}
+
+.hv2-tabbed::before,
+.hv2-tabbed::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background: inherit;
+  -webkit-backdrop-filter: inherit;
+  backdrop-filter: inherit;
+}
+
+.hv2-tabbed::before {
+  left: 0;
+  top: calc(var(--tab-h) * -1);
+  width: var(--tab-w);
+  height: calc(var(--tab-h) + 1px);
+  border-radius: var(--tab-r) var(--tab-r) 0 0;
+}
+
+.hv2-tabbed::after {
+  left: calc(var(--tab-w) - 0.5px);
+  top: calc(var(--tab-r) * -1);
+  width: var(--tab-r);
+  height: calc(var(--tab-r) + 1px);
+  -webkit-mask: radial-gradient(circle at 100% 0, transparent calc(var(--tab-r) - 0.5px), #000 var(--tab-r));
+  mask: radial-gradient(circle at 100% 0, transparent calc(var(--tab-r) - 0.5px), #000 var(--tab-r));
+}
+
+/* ---------- 7. grow cards: open up from a small shape (testimonials, CTA) ---------- */
+
+.hv2-growcard {
+  --g-r: 28px;
+  clip-path: inset(var(--g-t) var(--g-x) var(--g-b) var(--g-x) round 20px);
+  /* closing: the content fades out first, then the card shrinks back (forward run reversed) */
+  transition: clip-path 1.05s var(--hv2-ease-rev) 0.3s;
+}
+
+@media (min-width: 640px) {
+  .hv2-growcard {
+    --g-r: 36px;
+  }
+}
+
+.hv2-growcard--square {
+  --g-t: calc(100% - 120px);
+  --g-b: 24px;
+  --g-x: calc(50% - 48px);
+}
+
+.hv2-growcard--narrow {
+  --g-t: 10%;
+  --g-b: 0%;
+  --g-x: 34%;
+}
+
+.hv2-growcard[data-shown="true"] {
+  clip-path: inset(0 0 0 0 round var(--g-r));
+  transition: clip-path 1.05s var(--hv2-ease);
+}
+
+.hv2-growcard[data-done="true"] {
+  clip-path: none;
+}
+
+.hv2-growcard__content {
+  opacity: 0;
+  filter: blur(10px);
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.8s var(--hv2-ease-css-rev) 0.1s,
+    filter 0.8s var(--hv2-ease-css-rev) 0.1s,
+    transform 0.9s var(--hv2-ease-rev);
+}
+
+.hv2-growcard[data-shown="true"] .hv2-growcard__content {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition:
+    opacity 0.8s ease 0.45s,
+    filter 0.8s ease 0.45s,
+    transform 0.9s var(--hv2-ease) 0.45s;
+}
+
+@media (scripting: none) {
+  .hv2-growcard {
+    clip-path: none;
+  }
+
+  .hv2-growcard__content {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+/* ---------- 8. page hero (inner pages) ----------
+   Load sequence is CSS only, so the hero paints at first paint without waiting for JS:
+   0.08s heading lines slide up out of their masks (0.13s apart), then lead, actions and media
+   fade up (--v2-delay is set per element by page-hero.tsx). Only transform, opacity and
+   filter animate. */
+
+.v2-hero {
+  --v2-hero-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  padding-top: 124px;
+  padding-bottom: var(--v2-stack);
+}
+
+@media (min-width: 640px) {
+  .v2-hero {
+    padding-top: 140px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .v2-hero {
+    padding-top: 170px;
+  }
+}
+
+@media (min-width: 3000px) {
+  .v2-hero {
+    padding-top: 220px;
+  }
+}
+
+.v2-hero__grid {
+  display: grid;
+  gap: var(--v2-stack);
+}
+
+@media (min-width: 1024px) {
+  .v2-hero__grid--aside {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: end;
+    column-gap: clamp(48px, 5vw, 120px);
+  }
+}
+
+.v2-hero--center .v2-hero__main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.v2-hero__title {
+  font-size: var(--v2-fs-display);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.v2-hero-line {
+  display: block;
+  overflow: hidden;
+  padding: 0.02em 0 0.16em;
+  margin: -0.02em 0 -0.16em;
+}
+
+.v2-hero-line > span {
+  display: block;
+  transform-origin: 50% 100%;
+  animation: v2-line-in 1.15s var(--v2-hero-ease) both;
+  animation-delay: calc(0.08s + var(--v2-i, 0) * 0.13s);
+}
+
+@keyframes v2-line-in {
+  from {
+    transform: translate3d(0, 110%, 0) rotate(2.5deg);
+  }
+}
+
+.v2-hero__lead {
+  margin-top: clamp(20px, 2vw, 32px);
+}
+
+.v2-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: clamp(24px, 2.4vw, 40px);
+}
+
+.v2-hero--center .v2-hero__actions {
+  justify-content: center;
+}
+
+.v2-hero__media {
+  position: relative;
+  margin-top: var(--v2-stack);
+  overflow: hidden;
+  border-radius: var(--v2-radius-lg);
+  background: var(--hv2-panel);
+}
+
+.v2-hero-in {
+  animation: v2-hero-in 0.9s var(--v2-hero-ease) both;
+  animation-delay: var(--v2-delay, 0.5s);
+}
+
+@keyframes v2-hero-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translate3d(0, 18px, 0);
+  }
+}
+
+/* Large media: no blur (it would repaint the whole image every frame). */
+.v2-hero-in--plain {
+  animation-name: v2-hero-in-plain;
+}
+
+@keyframes v2-hero-in-plain {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+}
+
+/* ---------- 9. section heading ----------
+   Heading on its own, optional supporting text directly under it. Only when the heading
+   comes with an action (button or link) do the text and the action sit on the right
+   (design rule 2). No eyebrow labels. */
+
+.v2-heading {
+  display: grid;
+  gap: 20px;
+}
+
+.v2-heading__title {
+  min-width: 0;
+  font-size: var(--v2-fs-h2);
+  line-height: 1.02;
+}
+
+/* Heading in a side column (about 40% of the container): one step down from h2 so the
+   kept-together last two words always fit, up to 3840px. */
+.v2-heading--compact .v2-heading__title {
+  font-size: clamp(34px, 3.4vw, 64px);
+}
+
+@media (min-width: 3000px) {
+  .v2-heading--compact .v2-heading__title {
+    font-size: 84px;
+  }
+}
+
+.v2-heading__text {
+  max-width: 34rem;
+}
+
+@media (min-width: 2200px) {
+  .v2-heading__text {
+    max-width: 44rem;
+  }
+}
+
+.v2-heading__aside {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+@media (min-width: 768px) {
+  .v2-heading--split {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: end;
+    column-gap: clamp(32px, 4vw, 96px);
+  }
+
+  .v2-heading--split .v2-heading__aside {
+    padding-bottom: 8px;
+  }
+}
+
+.v2-heading--center {
+  justify-items: center;
+  text-align: center;
+}
+
+.v2-heading--center .v2-heading__text {
+  margin-inline: auto;
+}
+
+/* ---------- 10. card slider ----------
+   Below 768px a group of cards is a horizontal swipe row (scroll snap, about 84% wide
+   cards so the next one peeks) with dots kept in sync by card-slider.tsx. From 768px it is
+   the designed grid (--v2-cols-md / --v2-cols-lg). The track bleeds to the screen edge
+   by the page gutter unless .v2-slider--contained. */
+
+/* inline-size containment: the row never widens its parent (a grid or flex column would
+   otherwise grow to the min-content width of all cards side by side). */
+.v2-slider {
+  min-width: 0;
+  contain: inline-size;
+}
+
+.v2-slider__track {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin-inline: calc(var(--v2-gutter) * -1);
+  padding: 8px var(--v2-gutter) 14px;
+  margin-block: -8px -14px;
+  scroll-padding-inline: var(--v2-gutter);
+}
+
+.v2-slider--contained .v2-slider__track {
+  margin-inline: 0;
+  padding-inline: 0;
+  scroll-padding-inline: 0;
+}
+
+.v2-slider__track::-webkit-scrollbar {
+  display: none;
+}
+
+.v2-slider__item {
+  display: flex;
+  flex: 0 0 84%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.v2-slider__item > * {
+  flex: 1;
+  min-width: 0;
+}
+
+.v2-slider__dots {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 18px;
+}
+
+.v2-slider__dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.v2-slider__dot::before {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(18, 20, 18, 0.22);
+  transition:
+    width 0.4s var(--hv2-ease),
+    background-color 0.3s ease;
+}
+
+.v2-slider__dot[aria-current="true"]::before {
+  width: 22px;
+  background: var(--hv2-ink);
+}
+
+.v2-slider--dark .v2-slider__dot::before {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.v2-slider--dark .v2-slider__dot[aria-current="true"]::before {
+  background: var(--hv2-lime);
+}
+
+@media (min-width: 768px) {
+  .v2-slider__track {
+    display: grid;
+    grid-template-columns: repeat(var(--v2-cols-md, 2), minmax(0, 1fr));
+    gap: var(--v2-slider-gap, 24px);
+    overflow: visible;
+    scroll-snap-type: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .v2-slider__item {
+    flex: none;
+  }
+
+  .v2-slider__dots {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .v2-slider__track {
+    grid-template-columns: repeat(var(--v2-cols-lg, 3), minmax(0, 1fr));
+  }
+}
+
+/* ---------- 11. forms ---------- */
+
+.v2-field {
+  display: block;
+  min-width: 0;
+}
+
+.v2-field__label {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--hv2-mono), ui-monospace, Menlo, monospace;
+  font-size: var(--v2-fs-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hv2-ink-soft);
+}
+
+.v2-field__required {
+  color: var(--hv2-green-ink);
+}
+
+.v2-input {
+  display: block;
+  width: 100%;
+  height: 54px;
+  padding: 0 18px;
+  border: 1px solid var(--hv2-line);
+  border-radius: var(--v2-radius-sm);
+  background: #fff;
+  color: var(--hv2-ink);
+  font-size: 16px;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.v2-input::placeholder {
+  color: var(--hv2-ink-faint);
+}
+
+.v2-input:hover {
+  border-color: rgba(18, 20, 18, 0.2);
+}
+
+[data-v2] .v2-input:focus-visible,
+.v2-input:focus {
+  outline: none;
+  border-color: var(--hv2-green-ink);
+  border-radius: var(--v2-radius-sm);
+  box-shadow: 0 0 0 4px rgba(212, 245, 60, 0.5);
+}
+
+textarea.v2-input {
+  height: auto;
+  min-height: 168px;
+  padding: 14px 18px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.v2-input--dark {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.v2-input--dark::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.v2-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.v2-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--hv2-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--hv2-ink-2);
+  font-size: 14px;
+  line-height: 1.2;
+  text-align: left;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.v2-chip:hover {
+  border-color: rgba(18, 20, 18, 0.28);
+}
+
+.v2-chip[aria-pressed="true"] {
+  border-color: var(--hv2-dark);
+  background: var(--hv2-dark);
+  color: #fff;
+}
+
+.v2-chip--lime[aria-pressed="true"] {
+  border-color: var(--hv2-lime);
+  background: var(--hv2-lime);
+  color: var(--hv2-ink);
+  box-shadow: 0 6px 16px -8px rgba(190, 230, 30, 0.9);
+}
+
+.v2-note {
+  border-radius: var(--v2-radius-sm);
+  background: rgba(212, 245, 60, 0.28);
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--hv2-ink-2);
+}
+
+.v2-error {
+  font-size: 14px;
+  color: #b42318;
+}
+
+/* Focusable cards keep their own corners on focus (the base focus ring is a pill). */
+[data-v2] :is(.v2-card, .v2-focus-card):focus-visible {
+  border-radius: var(--v2-radius-md);
+}
+
+/* ---------- 12. reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-v2] *,
+  [data-v2] *::before,
+  [data-v2] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  [data-reveal],
+  .hv2-lines > .hv2-line > span,
+  .hv2-growcard__content,
+  .v2-hero-line > span,
+  .v2-hero-in {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .hv2-growcard {
+    clip-path: none !important;
+  }
+
+  .v2-hero-line > span,
+  .v2-hero-in {
+    animation: none !important;
+  }
+}
+
+/* ---------- cookie banner (chrome) ---------- */
+
+.v2-cookie {
+  animation: v2-cookie-in 0.55s var(--hv2-ease) both;
+}
+
+.v2-cookie[data-state="closing"] {
+  animation: v2-cookie-out 0.3s ease-in both;
+}
+
+@keyframes v2-cookie-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+}
+
+@keyframes v2-cookie-out {
+  to {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+}
+
+/* ---------- small entrance for content swapped in place (form success, results) ---------- */
+
+.v2-enter {
+  animation: v2-enter 0.6s var(--hv2-ease) both;
+}
+
+@keyframes v2-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+}

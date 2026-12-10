@@ -1,8 +1,8 @@
 import { FEATURED_PROJECTS, WORK_INTRO } from "../data";
 import { ProjectFolderCard } from "./project-folder-card";
-import { Reveal, RevealLines } from "./reveal";
+import { Reveal, RevealLines } from "@/components/v2/reveal";
 import { SectionLabel } from "./section-label";
-import { TextLink } from "./text-link";
+import { TextLink } from "@/components/v2/text-link";
 import { WorkCarousel } from "./work-carousel";
 import { WorkCarouselArrows } from "./work-carousel-arrows";
 import { WorkCarouselProgress } from "./work-carousel-progress";

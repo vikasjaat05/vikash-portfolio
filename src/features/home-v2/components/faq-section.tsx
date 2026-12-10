@@ -1,6 +1,7 @@
-import { CONTACT, FAQS, FAQ_INTRO } from "../data";
-import { FaqAccordion } from "./faq-accordion";
-import { Reveal, RevealLines } from "./reveal";
+import { CONTACT } from "@/lib/constants/site";
+import { FAQS, FAQ_INTRO } from "../data";
+import { FaqAccordion } from "@/components/v2/faq-accordion";
+import { Reveal, RevealLines } from "@/components/v2/reveal";
 import { SectionLabel } from "./section-label";
 
 export function FaqSection() {
@@ -38,7 +39,7 @@ export function FaqSection() {
             </div>
           </Reveal>
         </div>
-        <FaqAccordion items={FAQS} />
+        <FaqAccordion items={FAQS} numbered />
       </div>
     </section>
   );

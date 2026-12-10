@@ -1,8 +1,8 @@
 import { PROCESS_INTRO, PROCESS_STEPS } from "../data";
 import { ProcessPath } from "./process-path";
-import { Reveal, RevealLines } from "./reveal";
+import { Reveal, RevealLines } from "@/components/v2/reveal";
 import { SectionLabel } from "./section-label";
-import { TextLink } from "./text-link";
+import { TextLink } from "@/components/v2/text-link";
 
 export function ProcessSection() {
   return (

@@ -1,7 +1,7 @@
 import { SUPPORT } from "../data";
 import { CareCard } from "./care-card";
 import { GrowthCard } from "./growth-card";
-import { Reveal } from "./reveal";
+import { Reveal } from "@/components/v2/reveal";
 import { ScrollWords } from "./scroll-words";
 
 export function SupportSection() {

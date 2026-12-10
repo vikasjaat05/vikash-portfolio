@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Cookie } from "lucide-react";
+import { STORAGE_KEYS } from "@/lib/constants/storage";
 
-const STORAGE_KEY = "arix-cookie-consent";
+const STORAGE_KEY = STORAGE_KEYS.cookieConsent;
 
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false);

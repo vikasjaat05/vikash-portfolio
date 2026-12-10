@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
-import { CONTACT, FOOTER, SOCIALS } from "../data";
+import { FOOTER, NAV_CTA } from "@/lib/constants/navigation";
 import { ROUTES } from "@/lib/constants/routes";
+import { CONTACT, SOCIALS } from "@/lib/constants/site";
+import { LogoMark } from "../icons";
+import { LimeCta } from "../lime-cta";
 import { DotWordmark } from "./dot-wordmark";
-import { LogoMark } from "./icons";
-import { LimeCta } from "./lime-cta";
 
 /** Dark footer revealed under the rounded page, ending in the dot-matrix "vikash" wordmark. */
 export function SiteFooter() {
@@ -65,7 +66,7 @@ export function SiteFooter() {
             <a href={CONTACT.phoneHref} className="mt-1.5 block text-[15px] text-white/70 hover:text-[var(--hv2-lime)]">
               {CONTACT.phoneDisplay}
             </a>
-            <LimeCta href={ROUTES.contact} label="Book a free call" size="sm" className="mt-6" />
+            <LimeCta href={NAV_CTA.href} label={NAV_CTA.label} size="sm" className="mt-6" />
           </div>
         </div>
 

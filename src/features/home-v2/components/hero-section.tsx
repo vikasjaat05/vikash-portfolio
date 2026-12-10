@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
 import { HERO, HERO_CAROUSEL } from "../data";
 import { HeroCarousel } from "./hero-carousel";
-import { LimeCta } from "./lime-cta";
-import { TextLink } from "./text-link";
+import { LimeCta } from "@/components/v2/lime-cta";
+import { TextLink } from "@/components/v2/text-link";
 import { TypewriterWord } from "./typewriter-word";
 import { BrandMarquee } from "./brand-marquee";
 

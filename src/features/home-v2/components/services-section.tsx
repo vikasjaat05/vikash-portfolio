@@ -1,8 +1,8 @@
 import { BUILT_TO_SCALE, SERVICES_INTRO, SERVICE_ROWS } from "../data";
-import { Reveal, RevealLines } from "./reveal";
+import { Reveal, RevealLines } from "@/components/v2/reveal";
 import { SectionLabel } from "./section-label";
 import { ServicesList } from "./services-list";
-import { TextLink } from "./text-link";
+import { TextLink } from "@/components/v2/text-link";
 
 export function ServicesSection() {
   return (

@@ -1,5 +1,5 @@
 import { TESTIMONIALS, TESTIMONIALS_LABEL } from "../data";
-import { GrowCard } from "./grow-card";
+import { GrowCard } from "@/components/v2/grow-card";
 import { SectionLabel } from "./section-label";
 import { TestimonialSlider } from "./testimonial-slider";
 

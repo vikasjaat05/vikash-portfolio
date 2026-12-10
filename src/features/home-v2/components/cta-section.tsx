@@ -1,8 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import { CTA } from "../data";
-import { GrowCard } from "./grow-card";
-import { LimeCta } from "./lime-cta";
-import { TextLink } from "./text-link";
+import { GrowCard } from "@/components/v2/grow-card";
+import { LimeCta } from "@/components/v2/lime-cta";
+import { TextLink } from "@/components/v2/text-link";
 import { TypewriterWord } from "./typewriter-word";
 
 const PILL_COLORS = ["#c9a46a", "#6fb58c", "#d48aa0", "#7d9bc4"];

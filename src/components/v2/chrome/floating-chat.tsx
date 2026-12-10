@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { MessageSquareText } from "lucide-react";
-import { CHAT_BUBBLE, CONTACT } from "../data";
+import { CHAT_BUBBLE } from "@/lib/constants/navigation";
+import { CONTACT } from "@/lib/constants/site";
 
 /** Round chat button, bottom right. A greeting bubble shows briefly near the top of the page. */
 export function FloatingChat() {

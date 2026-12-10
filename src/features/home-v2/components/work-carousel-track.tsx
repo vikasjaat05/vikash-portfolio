@@ -11,7 +11,7 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react";
-import { useScrollReveal } from "./reveal";
+import { useScrollReveal } from "@/components/v2/reveal";
 import { prefersReducedMotion, useWorkCarousel } from "./work-carousel";
 
 interface WorkCarouselTrackProps {

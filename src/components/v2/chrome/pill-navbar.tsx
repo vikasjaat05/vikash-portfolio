@@ -2,22 +2,35 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, FileText, House, Menu } from "lucide-react";
-import { NAV_ITEMS, HERO } from "../data";
-import { ROUTES } from "@/lib/constants/routes";
-import { LogoMark } from "./icons";
+import { NAV_CTA, NAV_ITEMS } from "@/lib/constants/navigation";
+import { ROUTES, isActiveRoute } from "@/lib/constants/routes";
+import { LogoMark } from "../icons";
 import { MobileMenu } from "./mobile-menu";
 
 /**
  * Floating pill navbar from the reference: logo circle, link capsule, resume capsule and
  * lime call-to-action joined by concave necks. Work and Services open a mega panel.
+ * It stays mounted across page navigations (site chrome), so open panels are closed
+ * whenever the path changes.
  */
 export function PillNavbar() {
+  const pathname = usePathname();
   const [openKey, setOpenKey] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [shownPath, setShownPath] = useState(pathname);
   const navRef = useRef<HTMLElement>(null);
   const closeMobile = useCallback(() => setMobileOpen(false), []);
+  const resumeActive = isActiveRoute(pathname, ROUTES.resume);
+
+  // Adjust state while rendering (not in an effect) when the route changes.
+  if (shownPath !== pathname) {
+    setShownPath(pathname);
+    setOpenKey(null);
+    setMobileOpen(false);
+  }
 
   useEffect(() => {
     if (!openKey) return;
@@ -59,6 +72,7 @@ export function PillNavbar() {
           <ul className="hv2-nav-shell flex h-[50px] items-center gap-0.5 rounded-full px-[5px]">
             {NAV_ITEMS.map((item) => {
               const isHome = item.href === ROUTES.home;
+              const active = isActiveRoute(pathname, item.href, item.match);
               const open = openKey === item.label;
               return (
                 <li
@@ -69,11 +83,11 @@ export function PillNavbar() {
                 >
                   <Link
                     href={item.href}
-                    aria-current={isHome ? "page" : undefined}
+                    aria-current={active ? "page" : undefined}
                     aria-expanded={item.mega ? open : undefined}
                     aria-controls={item.mega ? `mega-${item.label}` : undefined}
                     className={`flex h-10 items-center gap-1.5 rounded-full px-4 text-[14px] transition-colors duration-300 ${
-                      isHome
+                      active
                         ? "bg-[#f1f2ee] font-medium text-[var(--hv2-ink)] shadow-[inset_0_-2px_0_rgba(0,0,0,0.08)]"
                         : open
                           ? "bg-white/10 text-white"
@@ -148,7 +162,10 @@ export function PillNavbar() {
           <span className="hv2-neck" aria-hidden="true" />
           <Link
             href={ROUTES.resume}
-            className="hv2-nav-shell flex h-[44px] items-center gap-2 rounded-full px-4 text-[14px] text-white/75 transition-colors hover:text-white"
+            aria-current={resumeActive ? "page" : undefined}
+            className={`hv2-nav-shell flex h-[44px] items-center gap-2 rounded-full px-4 text-[14px] transition-colors ${
+              resumeActive ? "font-medium text-[var(--hv2-lime)]" : "text-white/75 hover:text-white"
+            }`}
           >
             <FileText size={15} aria-hidden="true" />
             Resume
@@ -156,8 +173,8 @@ export function PillNavbar() {
           <span className="hv2-neck" aria-hidden="true" />
 
           <div className="hv2-nav-shell flex h-[54px] items-center rounded-full p-[5px]">
-            <Link href={HERO.primaryCta.href} className="hv2-cta hv2-cta--sm">
-              <span className="hv2-cta__label !h-[44px] !px-5">{HERO.primaryCta.label}</span>
+            <Link href={NAV_CTA.href} className="hv2-cta hv2-cta--sm">
+              <span className="hv2-cta__label !h-[44px] !px-5">{NAV_CTA.label}</span>
               <span className="hv2-cta__icon !h-[44px] !w-[44px]" aria-hidden="true">
                 <ArrowRight size={17} strokeWidth={2.2} />
               </span>
@@ -188,7 +205,7 @@ export function PillNavbar() {
             </button>
           </div>
           <div className="hv2-nav-shell flex h-[50px] items-center rounded-full p-[4px]">
-            <Link href={HERO.primaryCta.href} className="hv2-cta hv2-cta--sm">
+            <Link href={NAV_CTA.href} className="hv2-cta hv2-cta--sm">
               <span className="hv2-cta__label !h-[42px] !px-4">Let&apos;s talk</span>
               <span className="hv2-cta__icon !h-[42px] !w-[42px]" aria-hidden="true">
                 <ArrowRight size={16} strokeWidth={2.2} />
@@ -198,7 +215,7 @@ export function PillNavbar() {
         </div>
       </header>
 
-      <MobileMenu open={mobileOpen} onClose={closeMobile} />
+      <MobileMenu open={mobileOpen} onClose={closeMobile} pathname={pathname} />
     </>
   );
 }

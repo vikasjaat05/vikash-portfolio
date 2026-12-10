@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import SiteChrome from "@/components/SiteChrome";
 import JsonLd from "@/components/JsonLd";
+import { SiteFooter } from "@/components/v2/chrome/site-footer";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -130,7 +131,7 @@ export default function RootLayout({
       </head>
       <body className={`min-h-full max-w-[100vw] overflow-x-clip flex flex-col bg-[#faf8f5] text-[#0a0a0a] ${process.env.NODE_ENV === "development" ? "theme-agency-local" : ""}`}>
         <div className="noise" />
-        <SiteChrome>{children}</SiteChrome>
+        <SiteChrome v2Footer={<SiteFooter />}>{children}</SiteChrome>
       </body>
     </html>
   );

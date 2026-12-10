@@ -1,5 +1,5 @@
 import { STUDIO } from "../data";
-import { LogoMark } from "./icons";
+import { LogoMark } from "@/components/v2/icons";
 
 const LAYERS = [-6, -4, -2, 0, 2, 4, 6];
 

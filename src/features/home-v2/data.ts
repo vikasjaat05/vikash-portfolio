@@ -1,4 +1,6 @@
 import { ROUTES } from "@/lib/constants/routes";
+import { IMAGES } from "@/lib/constants/media";
+import { CONTACT } from "@/lib/constants/site";
 import { WORK_CATEGORIES } from "@/data/portfolio";
 
 /**
@@ -6,121 +8,8 @@ import { WORK_CATEGORIES } from "@/data/portfolio";
  * Facts (projects, clients, skills, contact) come from src/data/* and the founder profile.
  * Lines marked "COPY: new" are new marketing copy written for this layout and should be
  * reviewed by Vikash before launch (see docs/PRODUCTION_CHECKLIST.md).
+ * Shared chrome content (navigation, footer, contact, socials) lives in src/lib/constants/.
  */
-
-const CLD = "https://res.cloudinary.com/dh0amtajw/image/upload";
-
-/** Cloudinary delivery URL capped at a sensible width, so the image optimizer never pulls multi-MB PNG originals. */
-const cld = (path: string, width = 1400) => `${CLD}/c_limit,w_${width},q_auto,f_jpg/${path}`;
-
-export const IMAGES = {
-  maisonNagi: cld("v1783577413/eda9108d-48f3-4060-878a-234360ddd785_toe3tv.png"),
-  solax: cld("v1783577279/25b3c37a-add8-4e2e-920a-fa6239df736b_jyz3ni.png"),
-  flaneur: cld("v1783576778/1fd8772d-4e80-4c1e-b1bb-36b5fe9ed7f4_nda3wy.png"),
-  karaGold: cld("v1783577189/b67930ea-cd12-4142-b068-f009683ec548_p1nex0.png"),
-  unphltered: cld("v1783577098/e8164b24-b97f-42ef-a48f-e5dfb63aded4_w5xeyx.png"),
-  sagHarbor: cld("v1783577015/e7e8aa79-c5bd-4a65-b0ae-06dc47b98be7_rmq3nb.png"),
-  qudrat: cld("v1783576527/556aed7f-c087-46f1-801c-c8c3b753af25_qzqgo3.png"),
-  pta: cld("v1783576359/aa6dfd4f-b3ac-4bf6-9fa1-4c5f97cfa778_f1dhyt.png"),
-  onePill: cld("v1783576141/c4d153ce-3542-4d18-b23c-db08ab437ff1_x5afk7.png"),
-  qudratStudio: cld("v1783576020/4c21a91e-61b4-43be-93f0-737063ae7c70_ylkfat.png"),
-  americanBullion: cld("v1783575671/3b583671-ecd8-4b41-b2da-7e6ad7a929bd_abvu7r.png"),
-  avara: cld("v1787134027/Screenshot_2026-08-18_at_6.09.38_PM_tbjwvk.png"),
-  khushbu: cld("v1788502321/Screenshot_2026-09-04_at_11.40.24_AM_idfmxf.png"),
-  /** Portrait used on the hanging ID badge (same image as the founder avatar / OG image). */
-  portrait: cld("v1783076813/ChatGPT_Image_Jul_3_2026_12_25_31_PM_t7giml.png", 900),
-} as const;
-
-export const CONTACT = {
-  email: "vikkijaat800@gmail.com",
-  phoneDisplay: "+91 80001 65311",
-  phoneHref: "tel:+918000165311",
-  whatsapp: "https://wa.me/918000165311?text=Hi%20Vikash,%20I%20would%20like%20to%20discuss%20a%20project.",
-  location: "Jaipur, India",
-} as const;
-
-export interface SocialLink {
-  label: string;
-  href: string;
-  icon: "github" | "linkedin" | "whatsapp" | "x" | "mail";
-}
-
-export const SOCIALS: SocialLink[] = [
-  { label: "GitHub", href: "https://github.com/vikasjaat05", icon: "github" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/vikash-choudhary", icon: "linkedin" },
-  { label: "WhatsApp", href: CONTACT.whatsapp, icon: "whatsapp" },
-  { label: "X", href: "https://x.com/vikasjaat05", icon: "x" },
-  { label: "Email", href: `mailto:${CONTACT.email}`, icon: "mail" },
-];
-
-/* ------------------------------------------------------------------ */
-/* Navigation                                                          */
-/* ------------------------------------------------------------------ */
-
-export interface MegaLink {
-  label: string;
-  hint: string;
-  href: string;
-}
-
-export interface NavItem {
-  label: string;
-  href: string;
-  /** When present the item opens a mega panel on desktop and an accordion on mobile. */
-  mega?: {
-    title: string;
-    links: MegaLink[];
-    feature: { title: string; text: string; href: string; image: string };
-  };
-}
-
-export const NAV_ITEMS: NavItem[] = [
-  { label: "Home", href: ROUTES.home },
-  {
-    label: "Work",
-    href: ROUTES.work,
-    mega: {
-      title: "Selected work",
-      links: [
-        { label: "Maison Nagi", hint: "Shopify Plus, luxury fashion", href: ROUTES.caseStudy("web", "maison-nagi") },
-        { label: "Solax24 Energy", hint: "Next.js, clean-tech platform", href: ROUTES.caseStudy("web", "solax24") },
-        { label: "Flâneur Global", hint: "Shopify Plus, colour configurator", href: ROUTES.caseStudy("web", "flaneur-global") },
-        { label: "The One Pill", hint: "DTC Shopify subscriptions", href: ROUTES.caseStudy("web", "the-one-pill") },
-        { label: "Avara", hint: "React spatial audio app", href: ROUTES.caseStudy("app", "avara-sound-of-emotion") },
-        { label: "All projects", hint: "Every store and web app", href: ROUTES.work },
-      ],
-      feature: {
-        title: "Maison Nagi",
-        text: "0.6s average page load and +38% mobile conversion.",
-        href: ROUTES.caseStudy("web", "maison-nagi"),
-        image: IMAGES.maisonNagi,
-      },
-    },
-  },
-  {
-    label: "Services",
-    href: ROUTES.services,
-    mega: {
-      title: "What I build",
-      links: [
-        { label: "Shopify stores", hint: "Liquid themes, Shopify Plus", href: ROUTES.services },
-        { label: "Web apps", hint: "Next.js, React, TypeScript", href: ROUTES.services },
-        { label: "WordPress sites", hint: "Editable business sites", href: ROUTES.services },
-        { label: "Speed & SEO", hint: "Core Web Vitals, CRO", href: ROUTES.services },
-        { label: "UI & frontend", hint: "Figma to pixel-perfect code", href: ROUTES.services },
-        { label: "Launch & care", hint: "Updates, fixes, support", href: ROUTES.services },
-      ],
-      feature: {
-        title: "Book a free call",
-        text: "Tell me about your store or app. I reply within 24 hours.",
-        href: ROUTES.contact,
-        image: IMAGES.solax,
-      },
-    },
-  },
-  { label: "About", href: ROUTES.about },
-  { label: "Contact", href: ROUTES.contact },
-];
 
 /* ------------------------------------------------------------------ */
 /* Hero                                                                */
@@ -606,27 +495,3 @@ export const PROJECT_STRIP: StripTile[] = [
   { src: IMAGES.americanBullion, alt: "American Bullion Brokers website", size: "wide" },
   { src: IMAGES.karaGold, alt: "Kara Gold collection mockup", size: "square" },
 ];
-
-/* ------------------------------------------------------------------ */
-/* Footer                                                              */
-/* ------------------------------------------------------------------ */
-
-export const FOOTER = {
-  tagline: "Vikash · Web & Shopify developer",
-  base: "Based in Jaipur, India · Worldwide",
-  pages: [
-    { label: "Work", href: ROUTES.work },
-    { label: "Services", href: ROUTES.services },
-    { label: "About", href: ROUTES.about },
-    { label: "Resume", href: ROUTES.resume },
-    { label: "Journal", href: ROUTES.journal },
-    { label: "Contact", href: ROUTES.contact },
-  ],
-  legal: [
-    { label: "Privacy", href: ROUTES.privacy },
-    { label: "Terms", href: ROUTES.terms },
-  ],
-  wordmark: "vikash",
-};
-
-export const CHAT_BUBBLE = "Hi! Got a project? Message me on WhatsApp.";

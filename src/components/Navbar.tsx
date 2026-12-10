@@ -19,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { useBackgroundAudio } from "./BackgroundAudioContext";
+import { isV2Route } from "@/lib/constants/routes";
 import AnimatedLogo from "./AnimatedLogo";
 
 // Primary links directly visible in desktop navbar
@@ -73,7 +74,7 @@ const allLinks = [
   { label: "Contact", href: "/contact", category: "Inquiries" },
 ];
 
-export default function Navbar() {
+function LegacyNavbar() {
   const pathname = usePathname();
   const { playing, toggle: toggleMusic, trackTitle } = useBackgroundAudio();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -607,4 +608,15 @@ export default function Navbar() {
       </AnimatePresence>
     </>
   );
+}
+
+/**
+ * Legacy navbar. It renders only on routes that keep the old chrome (the demo sites);
+ * v2 routes get the pill navbar from the site chrome, so pages that still import this
+ * render nothing here until they are redesigned.
+ */
+export default function Navbar() {
+  const pathname = usePathname();
+  if (isV2Route(pathname)) return null;
+  return <LegacyNavbar />;
 }

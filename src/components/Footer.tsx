@@ -2,7 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
+import { isV2Route } from "@/lib/constants/routes";
 import AnimatedHeading from "./AnimatedHeading";
 import AnimatedLogo from "./AnimatedLogo";
 
@@ -29,7 +31,7 @@ const RESOURCES_LINKS = [
   { label: "Contact", href: "/contact" },
 ];
 
-export default function Footer() {
+function LegacyFooter() {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -206,4 +208,15 @@ export default function Footer() {
       </div>
     </footer>
   );
+}
+
+/**
+ * Legacy footer. It renders only on routes that keep the old chrome (the demo sites);
+ * v2 routes get the dark dot-wordmark footer from the site chrome, so pages that still import this
+ * render nothing here until they are redesigned.
+ */
+export default function Footer() {
+  const pathname = usePathname();
+  if (isV2Route(pathname)) return null;
+  return <LegacyFooter />;
 }

@@ -1,100 +1,8 @@
 /* ==========================================================================
-   Homepage v2: pill / lime design language.
-   Scoped to [data-home-v2] so no other route is affected.
+   Homepage v2: home-only sections (hero, work swiper, process line, badge, ...).
+   Tokens, base, container, buttons, reveals, nav shell, tab shapes and grow cards are
+   shared with every v2 page and live in src/styles/v2.css.
    ========================================================================== */
-
-[data-home-v2] {
-  --hv2-bg: #f1f2ee;
-  --hv2-panel: #e8eae4;
-  --hv2-card: #f7f8f5;
-  --hv2-ink: #121412;
-  --hv2-ink-2: #3c403b;
-  --hv2-ink-soft: #6b7069;
-  --hv2-ink-faint: #b7bbb4;
-  --hv2-line: rgba(18, 20, 18, 0.09);
-  --hv2-lime: #d4f53c;
-  --hv2-lime-2: #c3e82a;
-  --hv2-green: #0b4633;
-  --hv2-green-2: #07392a;
-  --hv2-green-ink: #0e5a3b;
-  --hv2-dark: #131512;
-  --hv2-dark-2: #1c1f1b;
-  --hv2-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  /* time-mirrored curves, so a scroll reveal played backwards retraces its forward motion */
-  --hv2-ease-rev: cubic-bezier(0.64, 0, 0.78, 0);
-  --hv2-ease-css-rev: cubic-bezier(0.75, 0, 0.75, 0.9);
-
-  position: relative;
-  background: var(--hv2-bg);
-  color: var(--hv2-ink);
-  font-family: var(--hv2-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  letter-spacing: -0.011em;
-  -webkit-font-smoothing: antialiased;
-}
-
-[data-home-v2] :is(h1, h2, h3, h4) {
-  font-family: var(--hv2-sans), ui-sans-serif, system-ui, sans-serif;
-  font-weight: 500;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
-}
-
-[data-home-v2] p {
-  text-wrap: pretty;
-}
-
-/* The rest of the site hides the native cursor for its custom cursor.
-   The new homepage has no custom cursor, so give the native one back. */
-body:has([data-home-v2]),
-body:has([data-home-v2]) * {
-  cursor: auto;
-}
-
-body:has([data-home-v2]) :is(a, button, summary, [role="button"], label[for]) {
-  cursor: pointer;
-}
-
-body:has([data-home-v2]) {
-  background: #121412;
-}
-
-[data-home-v2] ::selection {
-  background: var(--hv2-lime);
-  color: var(--hv2-ink);
-}
-
-[data-home-v2] :focus-visible {
-  outline: 2px solid var(--hv2-green-ink);
-  outline-offset: 3px;
-  border-radius: 999px;
-}
-
-/* ---------- layout ---------- */
-
-.hv2-container {
-  width: 100%;
-  max-width: 1320px;
-  margin-inline: auto;
-  padding-inline: clamp(16px, 5vw, 64px);
-}
-
-@media (min-width: 1920px) {
-  .hv2-container {
-    max-width: 1520px;
-  }
-}
-
-@media (min-width: 2560px) {
-  .hv2-container {
-    max-width: 1760px;
-  }
-}
-
-.hv2-mono {
-  font-family: var(--hv2-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
 
 .hv2-label {
   display: inline-flex;
@@ -105,141 +13,6 @@ body:has([data-home-v2]) {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--hv2-ink-soft);
-}
-
-/* ---------- buttons ---------- */
-
-.hv2-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  border-radius: 999px;
-}
-
-.hv2-cta__label,
-.hv2-cta__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 48px;
-  border-radius: 999px;
-  background: var(--hv2-lime);
-  color: var(--hv2-ink);
-  font-weight: 500;
-  font-size: 15px;
-  letter-spacing: -0.01em;
-  box-shadow:
-    inset 0 -2px 0 rgba(0, 0, 0, 0.08),
-    0 10px 28px -10px rgba(190, 230, 30, 0.95);
-  transition:
-    transform 0.45s var(--hv2-ease),
-    background-color 0.3s ease;
-}
-
-.hv2-cta__label {
-  padding-inline: 22px;
-  white-space: nowrap;
-}
-
-.hv2-cta__icon {
-  width: 48px;
-}
-
-.hv2-cta__icon svg {
-  transition: transform 0.45s var(--hv2-ease);
-}
-
-.hv2-cta:hover .hv2-cta__icon {
-  transform: translateX(3px);
-}
-
-.hv2-cta:hover .hv2-cta__icon svg {
-  transform: rotate(-45deg);
-}
-
-.hv2-cta:hover .hv2-cta__label {
-  background: var(--hv2-lime-2);
-}
-
-.hv2-cta--sm .hv2-cta__label,
-.hv2-cta--sm .hv2-cta__icon {
-  height: 40px;
-  font-size: 14px;
-}
-
-.hv2-cta--sm .hv2-cta__label {
-  padding-inline: 16px;
-}
-
-.hv2-cta--sm .hv2-cta__icon {
-  width: 40px;
-}
-
-.hv2-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 500;
-  font-size: 15px;
-}
-
-.hv2-link svg {
-  transition: transform 0.4s var(--hv2-ease);
-}
-
-.hv2-link:hover svg {
-  transform: translateX(4px);
-}
-
-/* ---------- reveal ----------
-   reveal.tsx sets data-shown when an element scrolls in from below and removes it once the
-   element is scrolled back out below the viewport. The shown rule carries the forward
-   transition (--hv2-delay), the base rule the same motion in reverse (mirrored easing,
-   --hv2-rdelay so staggered groups close last item first). */
-
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(26px);
-  transition:
-    opacity 0.9s var(--hv2-ease-rev) var(--hv2-rdelay, 0s),
-    transform 0.9s var(--hv2-ease-rev) var(--hv2-rdelay, 0s);
-}
-
-[data-reveal][data-shown="true"] {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 0.9s var(--hv2-ease) var(--hv2-delay, 0s),
-    transform 0.9s var(--hv2-ease) var(--hv2-delay, 0s);
-}
-
-.hv2-lines > .hv2-line {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
-}
-
-.hv2-lines > .hv2-line > span {
-  display: block;
-  transform: translateY(108%);
-  transition: transform 1.05s var(--hv2-ease-rev) var(--hv2-rdelay, 0s);
-}
-
-.hv2-lines[data-shown="true"] > .hv2-line > span {
-  transform: none;
-  transition: transform 1.05s var(--hv2-ease) var(--hv2-delay, 0s);
-}
-
-@media (scripting: none) {
-  [data-reveal] {
-    opacity: 1;
-    transform: none;
-  }
-
-  .hv2-lines > .hv2-line > span {
-    transform: none;
-  }
 }
 
 /* ---------- typewriter ---------- */
@@ -747,68 +520,6 @@ body:has([data-home-v2]) {
   mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
 
-/* ---------- pill navbar ---------- */
-
-.hv2-nav-shell {
-  background: var(--hv2-dark);
-  box-shadow:
-    0 14px 30px -14px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
-/* Concave "neck" between two pills so the nav reads as one soft shape. */
-.hv2-neck {
-  width: 18px;
-  height: 30px;
-  margin-inline: -5px;
-  flex: none;
-  background: var(--hv2-dark);
-  -webkit-mask:
-    radial-gradient(circle at 50% -7px, transparent 12.5px, #000 13px) top / 100% 51% no-repeat,
-    radial-gradient(circle at 50% calc(100% + 7px), transparent 12.5px, #000 13px) bottom / 100% 51% no-repeat;
-  mask:
-    radial-gradient(circle at 50% -7px, transparent 12.5px, #000 13px) top / 100% 51% no-repeat,
-    radial-gradient(circle at 50% calc(100% + 7px), transparent 12.5px, #000 13px) bottom / 100% 51% no-repeat;
-}
-
-/* ---------- folder / tab shapes ---------- */
-
-.hv2-tabbed {
-  --tab-w: 58%;
-  --tab-h: 34px;
-  --tab-r: 16px;
-  position: relative;
-  border-radius: var(--body-r, var(--tab-r));
-  border-top-left-radius: 0;
-}
-
-.hv2-tabbed::before,
-.hv2-tabbed::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  background: inherit;
-  -webkit-backdrop-filter: inherit;
-  backdrop-filter: inherit;
-}
-
-.hv2-tabbed::before {
-  left: 0;
-  top: calc(var(--tab-h) * -1);
-  width: var(--tab-w);
-  height: calc(var(--tab-h) + 1px);
-  border-radius: var(--tab-r) var(--tab-r) 0 0;
-}
-
-.hv2-tabbed::after {
-  left: calc(var(--tab-w) - 0.5px);
-  top: calc(var(--tab-r) * -1);
-  width: var(--tab-r);
-  height: calc(var(--tab-r) + 1px);
-  -webkit-mask: radial-gradient(circle at 100% 0, transparent calc(var(--tab-r) - 0.5px), #000 var(--tab-r));
-  mask: radial-gradient(circle at 100% 0, transparent calc(var(--tab-r) - 0.5px), #000 var(--tab-r));
-}
-
 /* ---------- project folder card ---------- */
 
 .hv2-folder {
@@ -1131,74 +842,6 @@ body:has([data-home-v2]) {
   }
 }
 
-/* ---------- cards that open up from a small shape (testimonials, CTA) ---------- */
-
-.hv2-growcard {
-  --g-r: 28px;
-  clip-path: inset(var(--g-t) var(--g-x) var(--g-b) var(--g-x) round 20px);
-  /* closing: the content fades out first, then the card shrinks back (forward run reversed) */
-  transition: clip-path 1.05s var(--hv2-ease-rev) 0.3s;
-}
-
-@media (min-width: 640px) {
-  .hv2-growcard {
-    --g-r: 36px;
-  }
-}
-
-.hv2-growcard--square {
-  --g-t: calc(100% - 120px);
-  --g-b: 24px;
-  --g-x: calc(50% - 48px);
-}
-
-.hv2-growcard--narrow {
-  --g-t: 10%;
-  --g-b: 0%;
-  --g-x: 34%;
-}
-
-.hv2-growcard[data-shown="true"] {
-  clip-path: inset(0 0 0 0 round var(--g-r));
-  transition: clip-path 1.05s var(--hv2-ease);
-}
-
-.hv2-growcard[data-done="true"] {
-  clip-path: none;
-}
-
-.hv2-growcard__content {
-  opacity: 0;
-  filter: blur(10px);
-  transform: translate3d(0, 18px, 0);
-  transition:
-    opacity 0.8s var(--hv2-ease-css-rev) 0.1s,
-    filter 0.8s var(--hv2-ease-css-rev) 0.1s,
-    transform 0.9s var(--hv2-ease-rev);
-}
-
-.hv2-growcard[data-shown="true"] .hv2-growcard__content {
-  opacity: 1;
-  filter: none;
-  transform: none;
-  transition:
-    opacity 0.8s ease 0.45s,
-    filter 0.8s ease 0.45s,
-    transform 0.9s var(--hv2-ease) 0.45s;
-}
-
-@media (scripting: none) {
-  .hv2-growcard {
-    clip-path: none;
-  }
-
-  .hv2-growcard__content {
-    opacity: 1;
-    filter: none;
-    transform: none;
-  }
-}
-
 /* ---------- work swiper ---------- */
 
 .hv2-swiper {
@@ -1426,30 +1069,15 @@ body:has([data-home-v2]) {
   will-change: transform;
 }
 
-/* ---------- reduced motion ---------- */
+/* ---------- reduced motion (home sections; shared parts are in src/styles/v2.css) ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  [data-home-v2] *,
-  [data-home-v2] *::before,
-  [data-home-v2] *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-  }
-
-  [data-reveal],
-  .hv2-lines > .hv2-line > span,
   .hv2-stagger,
   .hv2-swiper__slide,
-  .hv2-growcard__content,
   .hv2-step > span {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
-  }
-
-  .hv2-growcard {
-    clip-path: none !important;
   }
 
   .hv2-swiper-reveal .hv2-folder__sheet {
