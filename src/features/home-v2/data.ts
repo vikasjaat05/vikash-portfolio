@@ -1,4 +1,5 @@
 import { ROUTES } from "@/lib/constants/routes";
+import { WORK_CATEGORIES } from "@/data/portfolio";
 
 /**
  * Content for the redesigned homepage (home-v2).
@@ -182,11 +183,13 @@ export const BRANDS: BrandMark[] = [
 /* ------------------------------------------------------------------ */
 
 export interface FeaturedProject {
+  slug: string;
   title: string;
   subtitle: string;
   year: string;
   href: string;
-  image: string;
+  /** Project mockup. Missing for projects without a screenshot yet (the card then shows tinted sheets). */
+  image?: string;
   /** Three crops of the same mockup fan out of the folder card. */
   crops: [string, string, string];
   tint: string;
@@ -200,62 +203,65 @@ export const WORK_INTRO = {
   link: { label: "View all projects", href: ROUTES.work },
 };
 
-export const FEATURED_PROJECTS: FeaturedProject[] = [
-  {
-    title: "Maison Nagi",
-    subtitle: "Luxury fashion on Shopify Plus",
-    year: "2026",
-    href: ROUTES.caseStudy("web", "maison-nagi"),
-    image: IMAGES.maisonNagi,
-    crops: ["8% 50%", "45% 50%", "92% 50%"],
-    tint: "rgba(214, 186, 140, 0.55)",
-  },
-  {
-    title: "Solax24 Energy",
-    subtitle: "Clean-tech platform in Next.js",
-    year: "2026",
-    href: ROUTES.caseStudy("web", "solax24"),
-    image: IMAGES.solax,
-    crops: ["10% 50%", "48% 50%", "90% 50%"],
-    tint: "rgba(120, 190, 150, 0.5)",
-  },
-  {
-    title: "Flâneur Global",
-    subtitle: "Fine silver, gold and colour configurator",
-    year: "2026",
-    href: ROUTES.caseStudy("web", "flaneur-global"),
-    image: IMAGES.flaneur,
-    crops: ["12% 50%", "45% 50%", "88% 50%"],
-    tint: "rgba(226, 170, 190, 0.5)",
-  },
-  {
-    title: "The One Pill",
-    subtitle: "DTC supplement subscriptions",
-    year: "2026",
-    href: ROUTES.caseStudy("web", "the-one-pill"),
-    image: IMAGES.onePill,
-    crops: ["10% 50%", "50% 50%", "90% 50%"],
-    tint: "rgba(150, 175, 200, 0.5)",
-  },
-  {
-    title: "PTA Custom",
-    subtitle: "Custom team apparel builder",
-    year: "2026",
-    href: ROUTES.caseStudy("web", "ptacustom"),
-    image: IMAGES.pta,
-    crops: ["8% 50%", "45% 50%", "92% 50%"],
-    tint: "rgba(220, 120, 110, 0.45)",
-  },
-  {
-    title: "Avara",
-    subtitle: "Spatial audio music web app",
-    year: "2026",
-    href: ROUTES.caseStudy("app", "avara-sound-of-emotion"),
-    image: IMAGES.avara,
-    crops: ["5% 40%", "50% 40%", "95% 40%"],
-    tint: "rgba(160, 120, 230, 0.5)",
-  },
-];
+interface ProjectCardMeta {
+  /** Short card title when the portfolio title is long. */
+  title?: string;
+  // COPY: short card lines written from src/data/portfolio.ts descriptions
+  subtitle: string;
+  crops?: [string, string, string];
+  tint: string;
+}
+
+const DEFAULT_CROPS: [string, string, string] = ["10% 50%", "48% 50%", "90% 50%"];
+
+/** Card copy and colours per project slug. Order here is the order in the work slider. */
+const PROJECT_CARD_META: Record<string, ProjectCardMeta> = {
+  "maison-nagi": { subtitle: "Luxury fashion on Shopify Plus", crops: ["8% 50%", "45% 50%", "92% 50%"], tint: "rgba(214, 186, 140, 0.55)" },
+  solax24: { subtitle: "Clean-tech platform in Next.js", tint: "rgba(120, 190, 150, 0.5)" },
+  "flaneur-global": { subtitle: "Fine silver, gold and colour configurator", crops: ["12% 50%", "45% 50%", "88% 50%"], tint: "rgba(226, 170, 190, 0.5)" },
+  "the-one-pill": { subtitle: "DTC supplement subscriptions", crops: ["10% 50%", "50% 50%", "90% 50%"], tint: "rgba(150, 175, 200, 0.5)" },
+  ptacustom: { subtitle: "Custom team apparel builder", crops: ["8% 50%", "45% 50%", "92% 50%"], tint: "rgba(220, 120, 110, 0.45)" },
+  "avara-sound-of-emotion": { title: "Avara", subtitle: "Spatial audio music web app", crops: ["5% 40%", "50% 40%", "95% 40%"], tint: "rgba(160, 120, 230, 0.5)" },
+  "flaneur-kara-gold": { title: "Flâneur Kara Gold", subtitle: "Luxury silk bedding collection", tint: "rgba(222, 196, 140, 0.5)" },
+  unphltered: { title: "Unphltered", subtitle: "Streetwear store with drop countdowns", tint: "rgba(140, 140, 140, 0.45)" },
+  "sag-harbor-decor": { subtitle: "Coastal home decor catalogue", tint: "rgba(130, 180, 210, 0.5)" },
+  qudrat: { subtitle: "Sustainable tableware brand site", tint: "rgba(140, 190, 120, 0.5)" },
+  "qudrat-studio": { subtitle: "Creative studio with motion type", tint: "rgba(120, 120, 120, 0.45)" },
+  "hallmark-gold": { subtitle: "Fine jewellery with live gold rates", tint: "rgba(220, 180, 90, 0.5)" },
+  "american-bullion-brokers": { title: "American Bullion", subtitle: "Precious metals platform with live prices", tint: "rgba(200, 170, 110, 0.5)" },
+  "khushbu-choudhary": { title: "Khushbu Choudhary", subtitle: "Creator media kit and rate card", tint: "rgba(230, 150, 190, 0.5)" },
+  "zhongpan-client": { title: "Zhongpan", subtitle: "Cross-border multi-currency store", tint: "rgba(210, 110, 100, 0.45)" },
+};
+
+/** Cloudinary original from the portfolio data, capped like the other homepage images. */
+const capCloudinary = (url: string) =>
+  url.includes("/image/upload/") ? url.replace("/image/upload/", "/image/upload/c_limit,w_1400,q_auto,f_jpg/") : url;
+
+/** Drops a " - subtitle" tail (hyphen, en or em dash) from long portfolio titles. */
+const shortTitle = (title: string) => title.split(/\s[-\u2013\u2014]\s/)[0];
+
+const ORDER = Object.keys(PROJECT_CARD_META);
+
+/** Every project in src/data/portfolio.ts, so a new project shows up in the work slider automatically. */
+export const FEATURED_PROJECTS: FeaturedProject[] = WORK_CATEGORIES.flatMap((category) =>
+  category.items.map((item): FeaturedProject => {
+    const meta = PROJECT_CARD_META[item.slug];
+    return {
+      slug: item.slug,
+      title: meta?.title ?? shortTitle(item.title),
+      subtitle: meta?.subtitle ?? item.tags.slice(0, 2).join(", "),
+      year: item.year,
+      href: ROUTES.caseStudy(category.slug, item.slug),
+      image: item.imageUrl ? capCloudinary(item.imageUrl) : undefined,
+      crops: meta?.crops ?? DEFAULT_CROPS,
+      tint: meta?.tint ?? "rgba(180, 190, 170, 0.45)",
+    };
+  }),
+).sort((a, b) => {
+  const ia = ORDER.indexOf(a.slug);
+  const ib = ORDER.indexOf(b.slug);
+  return (ia === -1 ? ORDER.length : ia) - (ib === -1 ? ORDER.length : ib);
+});
 
 /* ------------------------------------------------------------------ */
 /* Services                                                            */

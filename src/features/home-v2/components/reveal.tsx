@@ -13,7 +13,7 @@ interface RevealProps {
 }
 
 /** Marks the element as shown the first time it scrolls into view (CSS does the motion). */
-function useShowOnView<T extends HTMLElement>() {
+export function useShowOnView<T extends HTMLElement>(rootMargin = "0px 0px -12% 0px") {
   const ref = useRef<T>(null);
 
   useEffect(() => {
@@ -32,11 +32,11 @@ function useShowOnView<T extends HTMLElement>() {
           }
         }
       },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.01 },
+      { rootMargin, threshold: 0.01 },
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [rootMargin]);
 
   return ref;
 }

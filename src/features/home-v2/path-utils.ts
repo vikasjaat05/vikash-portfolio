@@ -7,14 +7,34 @@ export interface Point {
  * Smooth path through points going top to bottom. Each segment leaves and enters
  * vertically, which gives the soft S-curves of the reference line. When two points share
  * an x value the segment gets a sideways wiggle so it never turns into a dead straight line.
+ * Segments listed in `loops` (index of the segment's end point) get a curl halfway down,
+ * like the hand-drawn loops of the reference line.
  */
-export function buildSmoothPath(points: Point[], wiggle = 60): string {
+export function buildSmoothPath(points: Point[], wiggle = 60, loops: number[] = []): string {
   if (points.length === 0) return "";
-  let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+  const f = (n: number) => n.toFixed(1);
+  let d = `M ${f(points[0].x)} ${f(points[0].y)}`;
   for (let i = 1; i < points.length; i++) {
     const a = points[i - 1];
     const b = points[i];
     const dy = b.y - a.y;
+    if (loops.includes(i) && dy > 160) {
+      const r = Math.min(64, dy * 0.16);
+      const k = r * 0.5523;
+      const bx = (a.x + b.x) / 2;
+      const by = a.y + dy * 0.55;
+      const cy = by - r;
+      // in: arrive at the bottom of the curl moving right
+      d += ` C ${f(a.x)} ${f(a.y + (by - a.y) * 0.55)} ${f(bx - r * 2)} ${f(by)} ${f(bx)} ${f(by)}`;
+      // one full turn (right side up, over the top, down the left side)
+      d += ` C ${f(bx + k)} ${f(by)} ${f(bx + r)} ${f(cy + k)} ${f(bx + r)} ${f(cy)}`;
+      d += ` C ${f(bx + r)} ${f(cy - k)} ${f(bx + k)} ${f(cy - r)} ${f(bx)} ${f(cy - r)}`;
+      d += ` C ${f(bx - k)} ${f(cy - r)} ${f(bx - r)} ${f(cy - k)} ${f(bx - r)} ${f(cy)}`;
+      d += ` C ${f(bx - r)} ${f(cy + k)} ${f(bx - k)} ${f(by)} ${f(bx)} ${f(by)}`;
+      // out: carry on down to the next step
+      d += ` C ${f(bx + r * 2)} ${f(by)} ${f(b.x)} ${f(b.y - (b.y - by) * 0.55)} ${f(b.x)} ${f(b.y)}`;
+      continue;
+    }
     const sameX = Math.abs(a.x - b.x) < 8;
     const side = i % 2 === 0 ? 1 : -1;
     const c1x = sameX ? a.x + wiggle * side : a.x;

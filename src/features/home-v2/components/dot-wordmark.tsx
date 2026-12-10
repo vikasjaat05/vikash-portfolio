@@ -37,10 +37,12 @@ export function DotWordmark({ text }: DotWordmarkProps) {
     let raf = 0;
     let pointer: { x: number; y: number } | null = null;
     let started = false;
+    let disposed = false;
 
     const build = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = wrap.clientWidth;
+      if (width < 1) return;
       step = width < 640 ? 5 : width < 1280 ? 7 : width < 2200 ? 8 : 11;
       const fontSize = width * 0.34;
       height = Math.round(fontSize * 0.86);
@@ -121,6 +123,7 @@ export function DotWordmark({ text }: DotWordmarkProps) {
       if (started) return;
       started = true;
       const run = () => {
+        if (disposed) return;
         build();
         draw();
       };
@@ -156,6 +159,7 @@ export function DotWordmark({ text }: DotWordmarkProps) {
     ro.observe(wrap);
 
     return () => {
+      disposed = true;
       cancelAnimationFrame(raf);
       io.disconnect();
       ro.disconnect();

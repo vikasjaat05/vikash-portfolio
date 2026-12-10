@@ -37,7 +37,7 @@ export function TestimonialSlider({ items }: TestimonialSliderProps) {
         <span aria-hidden="true" className="absolute -left-2 -top-4 font-serif text-[56px] leading-none text-white/15 sm:-left-8">
           &ldquo;
         </span>
-        <blockquote key={index} className="animate-[hv2-rise_0.8s_var(--hv2-ease)_both]">
+        <blockquote key={index} className="hv2-quote-in">
           <p className="text-[clamp(22px,2.3vw,52px)] leading-[1.3] tracking-[-0.025em] text-white">{item.quote}</p>
         </blockquote>
         <span
@@ -62,8 +62,8 @@ export function TestimonialSlider({ items }: TestimonialSliderProps) {
               aria-selected={active}
               aria-label={`${t.name}, ${t.company}`}
               onClick={() => setIndex(i)}
-              className={`flex h-11 items-center gap-2 rounded-full p-1 transition-all duration-500 ${
-                active ? "bg-white pr-4 text-[var(--hv2-ink)]" : "bg-white/5 text-white hover:bg-white/10"
+              className={`group/pill flex h-11 items-center rounded-full p-1 transition-colors duration-500 ${
+                active ? "bg-white text-[var(--hv2-ink)]" : "bg-white/5 text-white hover:bg-white/10 focus-visible:bg-white/10"
               }`}
             >
               <span
@@ -72,7 +72,15 @@ export function TestimonialSlider({ items }: TestimonialSliderProps) {
               >
                 {t.initials}
               </span>
-              {active && <span className="whitespace-nowrap text-[13px] font-medium">{t.company}</span>}
+              {/* the name slides out of the pill when it is active or hovered */}
+              <span
+                className={`hv2-pill-name ${active ? "hv2-pill-name--on" : ""}`}
+                aria-hidden="true"
+              >
+                <span className="overflow-hidden">
+                  <span className="block whitespace-nowrap pl-2 pr-3 text-[13px] font-medium">{t.company}</span>
+                </span>
+              </span>
             </button>
           );
         })}

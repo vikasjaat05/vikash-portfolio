@@ -10,18 +10,34 @@ interface ProjectFolderCardProps {
 /** Glass folder with three crops of the project mockup fanned out behind it. */
 export function ProjectFolderCard({ project }: ProjectFolderCardProps) {
   return (
-    <Link href={project.href} className="hv2-folder group" aria-label={`${project.title}: ${project.subtitle}. Open case study`}>
+    <Link
+      href={project.href}
+      draggable={false}
+      className="hv2-folder group"
+      aria-label={`${project.title}: ${project.subtitle}. Open case study`}
+    >
       <div className="hv2-folder__stage">
         {project.crops.map((pos, i) => (
           <div className="hv2-folder__sheet" key={pos + i}>
-            <Image
-              src={project.image}
-              alt=""
-              fill
-              sizes="(max-width: 768px) 40vw, 240px"
-              className="object-cover"
-              style={{ objectPosition: pos }}
-            />
+            {project.image ? (
+              <Image
+                src={project.image}
+                alt=""
+                fill
+                draggable={false}
+                sizes="(max-width: 768px) 40vw, (max-width: 2200px) 260px, 360px"
+                className="object-cover"
+                style={{ objectPosition: pos }}
+              />
+            ) : (
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 flex items-center justify-center text-[22px] font-medium tracking-[-0.04em] text-[var(--hv2-ink)]/60"
+                style={{ background: `linear-gradient(150deg, #f4f5f1, ${project.tint})` }}
+              >
+                {i === 1 ? project.title : ""}
+              </span>
+            )}
           </div>
         ))}
 

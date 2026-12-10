@@ -283,17 +283,433 @@ body:has([data-home-v2]) {
   }
 }
 
-/* ---------- hero entrance (CSS only, no JS needed for first paint) ---------- */
+/* ---------- hero (load sequence is CSS only, no JS needed for first paint) ----------
+   0.08s  heading lines slide up out of their masks, 0.13s apart
+   0.35s  card stack rises in (fan-out starts about 0.7s after first paint, hero-carousel)
+   0.85s  lime highlight sweeps under the typed word, lead paragraph lands
+   0.97s  primary CTA, 1.07s text link, 1.2s brand row
+   Only transform, opacity and filter animate. */
 
-.hv2-rise {
-  animation: hv2-rise 1s var(--hv2-ease) both;
+.hv2-hero {
+  --hv2-hero-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  padding-top: 112px;
+}
+
+@media (min-width: 640px) {
+  .hv2-hero {
+    padding-top: 128px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hv2-hero {
+    padding-top: 150px;
+  }
+}
+
+@media (min-width: 3000px) {
+  .hv2-hero {
+    padding-top: 190px;
+  }
+}
+
+.hv2-hero-title {
+  font-size: clamp(46px, 6.4vw, 150px);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+@media (min-width: 3000px) {
+  .hv2-hero-title {
+    font-size: 188px;
+  }
+}
+
+/* Each line sits in its own mask (block level, so the heading stays one large LCP element);
+   the padding keeps descenders unclipped. Three layers on line two, one transform owner each:
+   mask, reveal, recentring. */
+.hv2-hero-line {
+  display: block;
+  overflow: hidden;
+  padding: 0.02em 0 0.16em;
+  margin: -0.02em 0 -0.16em;
+}
+
+.hv2-hero-line > span {
+  display: block;
+  transform-origin: 50% 100%;
+  animation: hv2-line-in 1.15s var(--hv2-hero-ease) both;
+  animation-delay: calc(0.08s + var(--w, 0) * 0.13s);
+}
+
+@keyframes hv2-line-in {
+  from {
+    transform: translate3d(0, 110%, 0) rotate(2.5deg);
+  }
+}
+
+/* Line two keeps a fixed width (the typed word reserves its longest word) and recentres with a
+   transform, so swapping words never moves layout boxes. */
+.hv2-hero-typeline {
+  display: block;
+  transform: translate3d(var(--hv2-type-shift, 0px), 0, 0);
+  transition: transform 0.45s var(--hv2-hero-ease);
+}
+
+.hv2-type--reserve {
+  display: inline-grid;
+  padding-right: 0;
+  text-align: left;
+}
+
+.hv2-type--reserve > * {
+  grid-area: 1 / 1;
+}
+
+.hv2-type__vis {
+  position: relative;
+  justify-self: start;
+  padding-right: 0.06em;
+  white-space: nowrap;
+}
+
+.hv2-type__sizer {
+  visibility: hidden;
+  padding-right: 0.2em;
+  white-space: nowrap;
+}
+
+/* Typed word: the lime highlight is a scaled layer (not a background-size change) so it can
+   sweep in after the word lands. Scoped to the hero; About and CTA keep their own look. */
+.hv2-type--hero {
+  isolation: isolate;
+  background-image: none;
+}
+
+.hv2-type--hero .hv2-type__vis::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 13.6% 0 auto;
+  height: 78%;
+  background: linear-gradient(
+    90deg,
+    rgba(212, 245, 60, 0) 0%,
+    rgba(212, 245, 60, 0.28) 45%,
+    rgba(212, 245, 60, 0.85) 100%
+  );
+  transform-origin: 0 50%;
+  animation: hv2-hl-in 0.95s var(--hv2-hero-ease) 0.85s both;
+}
+
+@keyframes hv2-hl-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Softer caret: fades instead of hard blinking, and stays solid while letters change. */
+.hv2-type--hero .hv2-caret {
+  width: 0.055em;
+  border-radius: 0.04em;
+  animation: hv2-caret-fade 1.1s ease-in-out infinite;
+}
+
+.hv2-type--hero[data-busy] .hv2-caret {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes hv2-caret-fade {
+  0%,
+  42% {
+    opacity: 1;
+  }
+  56%,
+  88% {
+    opacity: 0;
+  }
+}
+
+/* Card drum. Card width per breakpoint is read by hero-carousel on resize. The stage has room
+   above and below the cards for the hover lift and the floor shadow; the negative margin keeps
+   the spacing to the heading and the lead the same as before. */
+.hv2-hero-stage {
+  --hv2-card-w: 150px;
+  --hv2-stage-pad: 36px;
+  height: calc(var(--hv2-card-w) / 0.76 + var(--hv2-stage-pad) * 2);
+  margin-block: calc(var(--hv2-stage-pad) * -1 + 6px);
+  overflow: hidden;
+  perspective: 1100px;
+  isolation: isolate;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+@media (min-width: 640px) {
+  .hv2-hero-stage {
+    --hv2-card-w: 184px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hv2-hero-stage {
+    --hv2-card-w: 228px;
+    --hv2-stage-pad: 40px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .hv2-hero-stage {
+    --hv2-card-w: 300px;
+    --hv2-stage-pad: 48px;
+  }
+}
+
+@media (min-width: 3000px) {
+  .hv2-hero-stage {
+    --hv2-card-w: 340px;
+  }
+}
+
+/* Soft contact shadow under the drum so the cards stand on something. */
+.hv2-hero-stage::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: calc(var(--hv2-stage-pad) - 26px);
+  width: min(86%, calc(var(--hv2-card-w) * 6));
+  height: 40px;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(18, 20, 18, 0.16), rgba(18, 20, 18, 0));
+  pointer-events: none;
+}
+
+.hv2-hero-card {
+  width: var(--hv2-card-w);
+  aspect-ratio: 0.76;
+}
+
+.hv2-hero-card__inner {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 7px;
+  background: #d9dcd5;
+  box-shadow:
+    0 26px 40px -24px rgba(0, 0, 0, 0.55),
+    0 2px 6px -2px rgba(0, 0, 0, 0.12);
+  transition: transform 0.6s var(--hv2-hero-ease);
+}
+
+/* Glass edge: hairline rim and a faint top-left sheen over the screenshot. */
+.hv2-hero-card__inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 36%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hv2-hero-stage[data-intro-done] .hv2-hero-card:hover .hv2-hero-card__inner {
+    transform: translate3d(0, -10px, 0) scale(1.04);
+  }
+}
+
+/* Card stack rises in before it fans out. */
+.hv2-hero-stack-in {
+  animation: hv2-stack-in 0.95s var(--hv2-hero-ease) 0.35s both;
+}
+
+@keyframes hv2-stack-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0) scale(0.94);
+  }
+}
+
+/* Lead, CTAs and brand row. */
+.hv2-hero-in {
+  animation: hv2-hero-in 0.9s var(--hv2-hero-ease) both;
   animation-delay: var(--hv2-delay, 0s);
 }
 
-@keyframes hv2-rise {
+@keyframes hv2-hero-in {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    filter: blur(6px);
+    transform: translate3d(0, 18px, 0);
+  }
+}
+
+/* Wide brand row: no blur (it would repaint the whole running marquee). */
+.hv2-hero-in--plain {
+  animation-name: hv2-hero-in-plain;
+}
+
+@keyframes hv2-hero-in-plain {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+}
+
+.hv2-hero-lead {
+  max-width: 34rem;
+  font-size: 15px;
+  line-height: 1.625;
+}
+
+@media (min-width: 640px) {
+  .hv2-hero-lead {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .hv2-hero-lead {
+    max-width: 42rem;
+    font-size: 19px;
+  }
+
+  .hv2-hero .hv2-link {
+    font-size: 18px;
+  }
+
+  .hv2-cta--hero .hv2-cta__label,
+  .hv2-cta--hero .hv2-cta__icon {
+    height: 58px;
+    font-size: 18px;
+  }
+
+  .hv2-cta--hero .hv2-cta__label {
+    padding-inline: 28px;
+  }
+
+  .hv2-cta--hero .hv2-cta__icon {
+    width: 58px;
+  }
+}
+
+@media (min-width: 3000px) {
+  .hv2-hero-lead {
+    max-width: 48rem;
+    font-size: 22px;
+  }
+}
+
+/* Hero CTA: light sweep across the pill on hover or focus, and a short press. */
+.hv2-cta--hero .hv2-cta__label {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hv2-cta--hero .hv2-cta__label::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.6) 50%, transparent 70%);
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+
+.hv2-cta--hero:is(:hover, :focus-visible) .hv2-cta__label::after {
+  transform: translateX(110%);
+  transition: transform 0.9s var(--hv2-hero-ease);
+}
+
+.hv2-cta--hero:active .hv2-cta__label {
+  transform: scale(0.97);
+  transition-duration: 0.12s;
+}
+
+.hv2-cta--hero:active .hv2-cta__icon {
+  transform: translateX(3px) scale(0.93);
+  transition-duration: 0.12s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hv2-hero-line > span,
+  .hv2-type--hero .hv2-type__vis::before,
+  .hv2-hero-stack-in,
+  .hv2-hero-in {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
+  .hv2-hero-card__inner {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .hv2-hero-typeline {
+    transition: none !important;
+  }
+
+  .hv2-cta--hero .hv2-cta__label::after {
+    display: none;
+  }
+
+  .hv2-type--hero .hv2-caret {
+    animation: none !important;
+    opacity: 1;
+  }
+}
+
+/* ---------- testimonial quote and avatar pills ---------- */
+
+.hv2-quote-in {
+  animation: hv2-quote-in 0.9s var(--hv2-ease) both;
+}
+
+@keyframes hv2-quote-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translate3d(0, 14px, 0);
+  }
+}
+
+/* grid-template-columns 0fr to 1fr opens the name without measuring it */
+.hv2-pill-name {
+  display: grid;
+  grid-template-columns: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-columns 0.5s var(--hv2-ease),
+    opacity 0.35s ease;
+}
+
+.hv2-pill-name > span {
+  min-width: 0;
+}
+
+.hv2-pill-name--on,
+.group\/pill:hover .hv2-pill-name,
+.group\/pill:focus-visible .hv2-pill-name {
+  grid-template-columns: 1fr;
+  opacity: 1;
+}
+
+/* Until the carousel script takes over, keep the cards stacked behind the first one so the
+   fan-out intro starts from the same picture (no-JS visitors keep the spread-out row). */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .hv2-hero-stage:not([data-ready]) > div {
+    transform: translate3d(-50%, -50%, 0) !important;
+  }
+
+  .hv2-hero-stage:not([data-ready]) > div:first-child {
+    z-index: 5;
   }
 }
 
@@ -410,7 +826,17 @@ body:has([data-home-v2]) {
   border: 3px solid rgba(255, 255, 255, 0.85);
   background: #d9dcd5;
   box-shadow: 0 18px 30px -18px rgba(0, 0, 0, 0.55);
-  transition: transform 0.7s var(--hv2-ease);
+  transition:
+    transform 0.7s var(--hv2-ease),
+    translate 0.9s var(--hv2-ease) calc(0.35s + var(--i, 0) * 0.1s + var(--s, 0) * 0.08s);
+}
+
+.hv2-folder__sheet:nth-child(2) {
+  --s: 1;
+}
+
+.hv2-folder__sheet:nth-child(3) {
+  --s: 2;
 }
 
 .hv2-folder__sheet:nth-child(1) {
@@ -544,34 +970,77 @@ body:has([data-home-v2]) {
   filter: drop-shadow(0 0 6px rgba(212, 245, 60, 0.65)) drop-shadow(0 0 18px rgba(212, 245, 60, 0.35));
 }
 
-.hv2-step > span {
-  opacity: 0.22;
-  transform: scale(0.94);
+/* step icon pops onto the line when the drawing tip reaches it, then its text slides in */
+.hv2-step > span:first-child {
+  opacity: 0;
+  transform: scale(0.4) rotate(-12deg);
   transition:
-    opacity 0.6s ease,
-    transform 0.8s var(--hv2-ease);
+    opacity 0.35s ease,
+    transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hv2-step > span:last-child {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  filter: blur(6px);
+  transition:
+    opacity 0.6s ease 0.15s,
+    transform 0.8s var(--hv2-ease) 0.15s,
+    filter 0.6s ease 0.15s;
 }
 
 .hv2-step[data-on="true"] > span {
   opacity: 1;
   transform: none;
+  filter: none;
+}
+
+@media (scripting: none) {
+  .hv2-step > span {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* rows that rise one after another when their list scrolls in */
+.hv2-stagger {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.8s var(--hv2-ease) calc(var(--i, 0) * 0.07s),
+    transform 0.9s var(--hv2-ease) calc(var(--i, 0) * 0.07s);
+}
+
+.hv2-stagger-wrap[data-shown="true"] .hv2-stagger {
+  opacity: 1;
+  transform: none;
+}
+
+@media (scripting: none) {
+  .hv2-stagger {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ---------- badge ---------- */
 
-.hv2-badge-swing {
+/* JS pendulum (id-badge.tsx) owns the transform of both elements */
+.hv2-badge {
   transform-origin: 50% 0;
-  animation: hv2-swing 6s ease-in-out infinite;
+  will-change: transform;
 }
 
-@keyframes hv2-swing {
-  0%,
-  100% {
-    transform: rotate(2.4deg);
-  }
-  50% {
-    transform: rotate(-2.4deg);
-  }
+[data-home-v2] .hv2-badge__card {
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+[data-home-v2] .hv2-badge__card[data-dragging="true"] {
+  cursor: grabbing;
 }
 
 .hv2-portrait {
@@ -648,35 +1117,243 @@ body:has([data-home-v2]) {
   }
 }
 
-/* ---------- CTA card grows with scroll (progressive enhancement) ---------- */
+/* ---------- cards that open up from a small shape (testimonials, CTA) ---------- */
 
-@supports (animation-timeline: view()) {
-  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-  .hv2-grow {
-    animation: hv2-grow linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 45%;
-  }
+.hv2-growcard {
+  --g-r: 28px;
+  clip-path: inset(var(--g-t) var(--g-x) var(--g-b) var(--g-x) round 20px);
+  transition: clip-path 1.05s var(--hv2-ease);
+}
 
-  @keyframes hv2-grow {
-    from {
-      clip-path: inset(6% 30% 6% 30% round 32px);
-    }
-    to {
-      clip-path: inset(0 0 0 0 round 32px);
-    }
-  }
+@media (min-width: 640px) {
+  .hv2-growcard {
+    --g-r: 36px;
   }
 }
 
-/* ---------- mobile slider ---------- */
+.hv2-growcard--square {
+  --g-t: calc(100% - 120px);
+  --g-b: 24px;
+  --g-x: calc(50% - 48px);
+}
 
-.hv2-snap {
+.hv2-growcard--narrow {
+  --g-t: 10%;
+  --g-b: 0%;
+  --g-x: 34%;
+}
+
+.hv2-growcard[data-shown="true"] {
+  clip-path: inset(0 0 0 0 round var(--g-r));
+}
+
+.hv2-growcard[data-done="true"] {
+  clip-path: none;
+}
+
+.hv2-growcard__content {
+  opacity: 0;
+  filter: blur(10px);
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.8s ease 0.45s,
+    filter 0.8s ease 0.45s,
+    transform 0.9s var(--hv2-ease) 0.45s;
+}
+
+.hv2-growcard[data-shown="true"] .hv2-growcard__content {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+@media (scripting: none) {
+  .hv2-growcard {
+    clip-path: none;
+  }
+
+  .hv2-growcard__content {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+/* ---------- work swiper ---------- */
+
+.hv2-swiper {
+  --hv2-gutter: clamp(16px, 5vw, 64px);
+  --hv2-swiper-gap: 16px;
+  --hv2-slide-w: 84%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  /* bleed values are measured by work-carousel.tsx; the gutter is the no-JS fallback */
+  scroll-padding-inline: var(--hv2-bleed-l, var(--hv2-gutter)) var(--hv2-bleed-r, var(--hv2-gutter));
+  margin-inline: calc(var(--hv2-bleed-l, var(--hv2-gutter)) * -1) calc(var(--hv2-bleed-r, var(--hv2-gutter)) * -1);
+  padding: 28px var(--hv2-bleed-r, var(--hv2-gutter)) 44px var(--hv2-bleed-l, var(--hv2-gutter));
+  margin-block: -28px -44px;
   scrollbar-width: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
-.hv2-snap::-webkit-scrollbar {
+.hv2-swiper::-webkit-scrollbar {
   display: none;
+}
+
+.hv2-swiper:focus-visible {
+  outline-offset: -6px;
+  border-radius: 28px;
+}
+
+[data-home-v2] .hv2-swiper {
+  cursor: grab;
+}
+
+.hv2-swiper[data-dragging="true"] {
+  scroll-snap-type: none;
+}
+
+[data-home-v2] .hv2-swiper[data-dragging="true"] {
+  cursor: grabbing;
+}
+
+.hv2-swiper[data-dragging="true"] .hv2-folder {
+  pointer-events: none;
+}
+
+.hv2-swiper__list {
+  display: flex;
+  gap: var(--hv2-swiper-gap);
+}
+
+.hv2-swiper__slide {
+  flex: 0 0 var(--hv2-slide-w);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+  .hv2-swiper {
+    --hv2-swiper-gap: 20px;
+    --hv2-slide-w: 60%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hv2-swiper {
+    --hv2-swiper-gap: 28px;
+    /* two cards and a peek of the third */
+    --hv2-slide-w: calc((100% - var(--hv2-swiper-gap) * 2) / 2.16);
+  }
+}
+
+/* cards blur up into place, then the three sheets slide out of each folder */
+.hv2-swiper__slide {
+  opacity: 0;
+  transform: translate3d(0, 48px, 0) scale(0.96);
+  filter: blur(12px);
+  transition:
+    opacity 0.9s var(--hv2-ease) calc(var(--i, 0) * 0.1s),
+    transform 1.1s var(--hv2-ease) calc(var(--i, 0) * 0.1s),
+    filter 0.9s var(--hv2-ease) calc(var(--i, 0) * 0.1s);
+}
+
+.hv2-swiper-reveal[data-shown="true"] .hv2-swiper__slide {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.hv2-swiper-reveal .hv2-folder__sheet {
+  translate: 0 70%;
+}
+
+.hv2-swiper-reveal[data-shown="true"] .hv2-folder__sheet {
+  translate: 0 0;
+}
+
+.hv2-swiper-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--hv2-dark);
+  box-shadow:
+    0 14px 30px -14px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.hv2-swiper-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: #fff;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.hv2-swiper-arrow svg {
+  transition: transform 0.45s var(--hv2-ease);
+}
+
+.hv2-swiper-arrow--next {
+  background: var(--hv2-lime);
+  color: var(--hv2-ink);
+}
+
+.hv2-swiper-arrow:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.hv2-swiper-arrow--next:not(:disabled):hover {
+  background: var(--hv2-lime-2);
+}
+
+.hv2-swiper-arrow--prev:not(:disabled):hover svg {
+  transform: translateX(-3px);
+}
+
+.hv2-swiper-arrow--next:not(:disabled):hover svg {
+  transform: translateX(3px);
+}
+
+.hv2-swiper-arrow:disabled {
+  opacity: 0.35;
+}
+
+[data-home-v2] .hv2-swiper-arrow:disabled {
+  cursor: default;
+}
+
+.hv2-swiper-arrow:focus-visible {
+  outline-color: var(--hv2-lime);
+}
+
+.hv2-swiper-progress {
+  position: relative;
+  flex: 1;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(18, 20, 18, 0.1);
+}
+
+.hv2-swiper-progress__thumb {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  border-radius: 999px;
+  background: var(--hv2-ink);
+  transition: transform 0.12s linear;
 }
 
 /* ---------- reduced motion ---------- */
@@ -691,9 +1368,22 @@ body:has([data-home-v2]) {
   }
 
   [data-reveal],
-  .hv2-lines > .hv2-line > span {
+  .hv2-lines > .hv2-line > span,
+  .hv2-stagger,
+  .hv2-swiper__slide,
+  .hv2-growcard__content,
+  .hv2-step > span {
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
+  }
+
+  .hv2-growcard {
+    clip-path: none !important;
+  }
+
+  .hv2-swiper-reveal .hv2-folder__sheet {
+    translate: none !important;
   }
 
   .hv2-marquee {

@@ -58,7 +58,7 @@ export function ProcessPath({ steps, children }: ProcessPathProps) {
       points.unshift(desktop ? { x: w * 0.5, y: 0 } : { x: 36, y: Math.max(0, (ys[0] ?? 0) - 150) });
       points.push({ x: desktop ? w * 0.45 : 36, y: h });
       nodeYs.current = ys;
-      setGeo({ w, h, d: buildSmoothPath(points, desktop ? 90 : 26) });
+      setGeo({ w, h, d: buildSmoothPath(points, desktop ? 90 : 26, desktop ? [2, 5] : []) });
     });
     ro.observe(root);
     return () => ro.disconnect();
@@ -79,16 +79,20 @@ export function ProcessPath({ steps, children }: ProcessPathProps) {
     glow.style.strokeDasharray = `${total}`;
 
     let raf = 0;
+    let drawn = -1;
     const update = () => {
       raf = 0;
       const rect = root.getBoundingClientRect();
       const targetY = reduce ? Infinity : window.innerHeight * DRAW_LINE - rect.top;
-      const len = lengthAtY(samples, targetY);
-      const offset = `${total - len}`;
+      const target = lengthAtY(samples, targetY);
+      // Ease the drawn length toward the scroll target so curls draw instead of popping in.
+      drawn = drawn < 0 || reduce ? target : drawn + (target - drawn) * 0.22;
+      if (Math.abs(target - drawn) < 0.5) drawn = target;
+      const offset = `${total - drawn}`;
       core.style.strokeDashoffset = offset;
       glow.style.strokeDashoffset = offset;
-      if (len > 2 && len < total - 2) {
-        const pt = core.getPointAtLength(len);
+      if (drawn > 2 && drawn < total - 2) {
+        const pt = core.getPointAtLength(drawn);
         tip.setAttribute("cx", pt.x.toFixed(1));
         tip.setAttribute("cy", pt.y.toFixed(1));
         tip.style.opacity = "1";
@@ -98,6 +102,7 @@ export function ProcessPath({ steps, children }: ProcessPathProps) {
       nodeRefs.current.forEach((li, i) => {
         if (li) li.dataset.on = targetY >= (nodeYs.current[i] ?? 0) - 24 ? "true" : "false";
       });
+      if (drawn !== target) raf = requestAnimationFrame(update);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);

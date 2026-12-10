@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import type { ServiceRow } from "../data";
 import { ROUTES } from "@/lib/constants/routes";
+import { useShowOnView } from "./reveal";
 
 interface ServicesListProps {
   rows: ServiceRow[];
@@ -13,10 +14,12 @@ interface ServicesListProps {
 
 /**
  * Service rows: the hovered title turns dark and slides right, the arrow becomes a dark
- * circle, and a small project preview plus a lime "View" dot follow the cursor.
+ * circle, and a small project preview plus a lime "View" dot follow the cursor. The preview
+ * flips and tilts in 3D with the cursor speed, like a card being dragged across the rows.
  */
 export function ServicesList({ rows }: ServicesListProps) {
   const listRef = useRef<HTMLUListElement>(null);
+  const revealRef = useShowOnView<HTMLDivElement>();
   const previewRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<number | null>(null);
@@ -31,16 +34,22 @@ export function ServicesList({ rows }: ServicesListProps) {
     if (!fine) return;
 
     let raf = 0;
+    let grow = 0;
     const loop = () => {
       const t = target.current;
       const p = pos.current;
       const k = reduce ? 1 : 0.16;
       const dx = t.x - p.x;
+      const dy = t.y - p.y;
       p.x += dx * k;
-      p.y += (t.y - p.y) * k;
-      const tilt = Math.max(-12, Math.min(12, dx * 0.06));
+      p.y += dy * k;
+      grow += (1 - grow) * (reduce ? 1 : 0.14);
+      const tilt = reduce ? 0 : Math.max(-12, Math.min(12, dx * 0.06));
+      // Moving between rows turns the card on its horizontal axis (seen edge-on when fast).
+      const flip = reduce ? 0 : Math.max(-70, Math.min(70, -dy * 0.9));
+      const scale = 0.55 + 0.45 * grow;
       if (previewRef.current) {
-        previewRef.current.style.transform = `translate3d(${p.x + 34}px, ${p.y - 40}px, 0) rotate(${tilt}deg)`;
+        previewRef.current.style.transform = `translate3d(${p.x + 34}px, ${p.y - 40}px, 0) perspective(600px) rotateX(${flip.toFixed(2)}deg) rotate(${tilt.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
       }
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${t.x - 22}px, ${t.y - 22}px, 0)`;
@@ -55,6 +64,7 @@ export function ServicesList({ rows }: ServicesListProps) {
     const onEnter = (e: PointerEvent) => {
       onMove(e);
       pos.current = { ...target.current };
+      grow = 0;
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(loop);
     };
@@ -77,10 +87,15 @@ export function ServicesList({ rows }: ServicesListProps) {
   const shown = active !== null;
 
   return (
-    <div className="relative">
+    <div ref={revealRef} className="hv2-stagger-wrap relative">
       <ul ref={listRef} className="relative">
         {rows.map((row, i) => (
-          <li key={row.title} onPointerEnter={() => setActive(i)}>
+          <li
+            key={row.title}
+            onPointerEnter={() => setActive(i)}
+            className="hv2-stagger"
+            style={{ "--i": i } as CSSProperties}
+          >
             <Link
               href={ROUTES.services}
               className="hv2-service-row grid grid-cols-[32px_minmax(0,1fr)] gap-x-3 gap-y-4 py-7 sm:py-8 lg:grid-cols-[64px_minmax(0,1.05fr)_minmax(0,1fr)_72px] lg:items-start lg:gap-x-6"
