@@ -20,6 +20,9 @@
   --hv2-dark: #131512;
   --hv2-dark-2: #1c1f1b;
   --hv2-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* time-mirrored curves, so a scroll reveal played backwards retraces its forward motion */
+  --hv2-ease-rev: cubic-bezier(0.64, 0, 0.78, 0);
+  --hv2-ease-css-rev: cubic-bezier(0.75, 0, 0.75, 0.9);
 
   position: relative;
   background: var(--hv2-bg);
@@ -188,19 +191,26 @@ body:has([data-home-v2]) {
   transform: translateX(4px);
 }
 
-/* ---------- reveal ---------- */
+/* ---------- reveal ----------
+   reveal.tsx sets data-shown when an element scrolls in from below and removes it once the
+   element is scrolled back out below the viewport. The shown rule carries the forward
+   transition (--hv2-delay), the base rule the same motion in reverse (mirrored easing,
+   --hv2-rdelay so staggered groups close last item first). */
 
 [data-reveal] {
   opacity: 0;
   transform: translateY(26px);
   transition:
-    opacity 0.9s var(--hv2-ease) var(--hv2-delay, 0s),
-    transform 0.9s var(--hv2-ease) var(--hv2-delay, 0s);
+    opacity 0.9s var(--hv2-ease-rev) var(--hv2-rdelay, 0s),
+    transform 0.9s var(--hv2-ease-rev) var(--hv2-rdelay, 0s);
 }
 
 [data-reveal][data-shown="true"] {
   opacity: 1;
   transform: none;
+  transition:
+    opacity 0.9s var(--hv2-ease) var(--hv2-delay, 0s),
+    transform 0.9s var(--hv2-ease) var(--hv2-delay, 0s);
 }
 
 .hv2-lines > .hv2-line {
@@ -213,11 +223,12 @@ body:has([data-home-v2]) {
 .hv2-lines > .hv2-line > span {
   display: block;
   transform: translateY(108%);
-  transition: transform 1.05s var(--hv2-ease) var(--hv2-delay, 0s);
+  transition: transform 1.05s var(--hv2-ease-rev) var(--hv2-rdelay, 0s);
 }
 
 .hv2-lines[data-shown="true"] > .hv2-line > span {
   transform: none;
+  transition: transform 1.05s var(--hv2-ease) var(--hv2-delay, 0s);
 }
 
 @media (scripting: none) {
@@ -1003,18 +1014,21 @@ body:has([data-home-v2]) {
   }
 }
 
-/* rows that rise one after another when their list scrolls in */
+/* rows that rise one after another when their list scrolls in (and sink last row first) */
 .hv2-stagger {
   opacity: 0;
   transform: translate3d(0, 28px, 0);
   transition:
-    opacity 0.8s var(--hv2-ease) calc(var(--i, 0) * 0.07s),
-    transform 0.9s var(--hv2-ease) calc(var(--i, 0) * 0.07s);
+    opacity 0.8s var(--hv2-ease-rev) calc((var(--n, 1) - 1 - var(--i, 0)) * 0.07s + 0.1s),
+    transform 0.9s var(--hv2-ease-rev) calc((var(--n, 1) - 1 - var(--i, 0)) * 0.07s);
 }
 
 .hv2-stagger-wrap[data-shown="true"] .hv2-stagger {
   opacity: 1;
   transform: none;
+  transition:
+    opacity 0.8s var(--hv2-ease) calc(var(--i, 0) * 0.07s),
+    transform 0.9s var(--hv2-ease) calc(var(--i, 0) * 0.07s);
 }
 
 @media (scripting: none) {
@@ -1122,7 +1136,8 @@ body:has([data-home-v2]) {
 .hv2-growcard {
   --g-r: 28px;
   clip-path: inset(var(--g-t) var(--g-x) var(--g-b) var(--g-x) round 20px);
-  transition: clip-path 1.05s var(--hv2-ease);
+  /* closing: the content fades out first, then the card shrinks back (forward run reversed) */
+  transition: clip-path 1.05s var(--hv2-ease-rev) 0.3s;
 }
 
 @media (min-width: 640px) {
@@ -1145,6 +1160,7 @@ body:has([data-home-v2]) {
 
 .hv2-growcard[data-shown="true"] {
   clip-path: inset(0 0 0 0 round var(--g-r));
+  transition: clip-path 1.05s var(--hv2-ease);
 }
 
 .hv2-growcard[data-done="true"] {
@@ -1156,15 +1172,19 @@ body:has([data-home-v2]) {
   filter: blur(10px);
   transform: translate3d(0, 18px, 0);
   transition:
-    opacity 0.8s ease 0.45s,
-    filter 0.8s ease 0.45s,
-    transform 0.9s var(--hv2-ease) 0.45s;
+    opacity 0.8s var(--hv2-ease-css-rev) 0.1s,
+    filter 0.8s var(--hv2-ease-css-rev) 0.1s,
+    transform 0.9s var(--hv2-ease-rev);
 }
 
 .hv2-growcard[data-shown="true"] .hv2-growcard__content {
   opacity: 1;
   filter: none;
   transform: none;
+  transition:
+    opacity 0.8s ease 0.45s,
+    filter 0.8s ease 0.45s,
+    transform 0.9s var(--hv2-ease) 0.45s;
 }
 
 @media (scripting: none) {
@@ -1250,25 +1270,37 @@ body:has([data-home-v2]) {
   }
 }
 
-/* cards blur up into place, then the three sheets slide out of each folder */
+/* cards blur up into place, then the three sheets slide out of each folder. Scrolled back out
+   below the viewport the sheets tuck back in first, then the cards sink and blur, last card
+   first (--ri is the reversed index). */
 .hv2-swiper__slide {
   opacity: 0;
   transform: translate3d(0, 48px, 0) scale(0.96);
   filter: blur(12px);
   transition:
-    opacity 0.9s var(--hv2-ease) calc(var(--i, 0) * 0.1s),
-    transform 1.1s var(--hv2-ease) calc(var(--i, 0) * 0.1s),
-    filter 0.9s var(--hv2-ease) calc(var(--i, 0) * 0.1s);
+    opacity 0.9s var(--hv2-ease-rev) calc(0.51s + var(--ri, 0) * 0.1s),
+    transform 1.1s var(--hv2-ease-rev) calc(0.31s + var(--ri, 0) * 0.1s),
+    filter 0.9s var(--hv2-ease-rev) calc(0.51s + var(--ri, 0) * 0.1s);
 }
 
 .hv2-swiper-reveal[data-shown="true"] .hv2-swiper__slide {
   opacity: 1;
   transform: none;
   filter: none;
+  transition:
+    opacity 0.9s var(--hv2-ease) calc(var(--i, 0) * 0.1s),
+    transform 1.1s var(--hv2-ease) calc(var(--i, 0) * 0.1s),
+    filter 0.9s var(--hv2-ease) calc(var(--i, 0) * 0.1s);
 }
 
 .hv2-swiper-reveal .hv2-folder__sheet {
   translate: 0 70%;
+}
+
+.hv2-swiper-reveal:not([data-shown="true"]) .hv2-folder__sheet {
+  transition:
+    transform 0.7s var(--hv2-ease),
+    translate 0.9s var(--hv2-ease-rev) calc(var(--ri, 0) * 0.1s + (2 - var(--s, 0)) * 0.08s);
 }
 
 .hv2-swiper-reveal[data-shown="true"] .hv2-folder__sheet {

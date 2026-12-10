@@ -11,7 +11,7 @@ const MAX_ANGLE = 38; // deg
 
 /**
  * Lanyard ID card hanging from the lime line. It swings like a pendulum: it drops in with a
- * swing, reacts to scrolling and to the cursor brushing past, and can be dragged with a mouse.
+ * swing (again after it was scrolled back out below the viewport), reacts to scrolling and to the cursor brushing past, and can be dragged with a mouse.
  */
 export function IdBadge() {
   const swingRef = useRef<HTMLDivElement>(null);
@@ -110,11 +110,14 @@ export function IdBadge() {
       ([entry]) => {
         near = entry.isIntersecting;
         if (near && !entered && entry.intersectionRatio > 0.2) {
-          // Drop in with a swing the first time it shows up.
+          // Drop in with a swing when it shows up.
           entered = true;
           angle = -22;
           vel = 40;
           wake();
+        } else if (!near && entry.boundingClientRect.top >= (entry.rootBounds?.bottom ?? window.innerHeight)) {
+          // Scrolled back out below the viewport: swing in again next time.
+          entered = false;
         }
       },
       { threshold: [0, 0.25] },

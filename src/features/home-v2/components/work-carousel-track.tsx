@@ -11,7 +11,7 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react";
-import { useShowOnView } from "./reveal";
+import { useScrollReveal } from "./reveal";
 import { prefersReducedMotion, useWorkCarousel } from "./work-carousel";
 
 interface WorkCarouselTrackProps {
@@ -39,7 +39,7 @@ const DRAG_THRESHOLD = 6;
  */
 export function WorkCarouselTrack({ children, label }: WorkCarouselTrackProps) {
   const { trackRef, listRef, go, step, isPinned, revealSlide, nudge } = useWorkCarousel();
-  const revealRef = useShowOnView<HTMLDivElement>("0px 0px -10% 0px");
+  const revealRef = useScrollReveal<HTMLDivElement>({ rootMargin: "0px 0px -10% 0px" });
   const drag = useRef<DragState | null>(null);
   const items = Children.toArray(children);
 
@@ -157,7 +157,7 @@ export function WorkCarouselTrack({ children, label }: WorkCarouselTrackProps) {
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${items.length}`}
               className="hv2-swiper__slide"
-              style={{ "--i": Math.min(i, 3) } as CSSProperties}
+              style={{ "--i": Math.min(i, 3), "--ri": Math.min(items.length - 1, 3) - Math.min(i, 3) } as CSSProperties}
             >
               {child}
             </li>

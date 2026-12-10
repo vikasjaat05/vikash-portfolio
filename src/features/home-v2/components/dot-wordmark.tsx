@@ -12,8 +12,12 @@ const WAVE_MS = 720;
 const ROW_MS = 140;
 const JITTER_MS = 160;
 const DOT_MS = 620;
+/** Length of the whole entrance (last dot landed). */
+const ENTRANCE_MS = WAVE_MS + ROW_MS + JITTER_MS + DOT_MS + 40;
 /** Share of the wordmark that must be uncovered before the entrance plays. */
 const REVEAL_AT = 0.4;
+/** Share at or below which it counts as covered again: the entrance plays backwards (hysteresis vs REVEAL_AT). */
+const HIDE_AT = 0.12;
 /** Colour steps between the base dot colour and lime (dots are drawn in batches per step). */
 const LEVELS = 10;
 
@@ -42,7 +46,8 @@ function parseColor(value: string, fallback: [number, number, number]): [number,
  * Giant dot-matrix wordmark at the bottom of the footer.
  * - Server HTML renders the word as real text masked into a dot grid, so it is visible without JS.
  * - On the client a canvas samples the glyphs into a pixel-snapped square-dot grid. When the
- *   wordmark is uncovered the dots fly in on a left-to-right wave, flash lime and settle.
+ *   wordmark is uncovered the dots fly in on a left-to-right wave, flash lime and settle. When it
+ *   is covered again (scrolling back up) the same entrance runs backwards, so it replays later.
  * - On hover-capable pointers, dots near the cursor swell, push aside and glow lime with a short trail.
  * - Reduced motion: static dots, no entrance, no pointer effect. All work stops when idle.
  */
@@ -95,8 +100,10 @@ export function DotWordmark({ text }: DotWordmarkProps) {
     const bctx = base.getContext("2d");
 
     let built = false;
-    let entered = false;
-    let entranceStart = 0;
+    // Entrance timeline: position in ms (0 = no dots, ENTRANCE_MS = settled) and play direction.
+    let vt = 0;
+    let dir: -1 | 0 | 1 = 0;
+    let lastNow = 0;
     let raf = 0;
     let pointer: { x: number; y: number } | null = null;
     let disposed = false;
@@ -265,12 +272,11 @@ export function DotWordmark({ text }: DotWordmarkProps) {
       ctx.drawImage(base, 0, 0);
     };
 
-    // Entrance frame: dots scale up from nothing while drifting in from a scattered spot below,
-    // flashing lime on arrival and cooling to the base colour.
-    const drawEntrance = (now: number) => {
+    // Entrance frame at timeline position t0: dots scale up from nothing while drifting in from a
+    // scattered spot below, flashing lime on arrival and cooling to the base colour.
+    const drawEntrance = (t0: number) => {
       ctx.clearRect(0, 0, W, H);
       bucketCount.fill(0);
-      const t0 = now - entranceStart;
       const half = dot / 2;
       let done = true;
       for (let j = 0; j < n; j++) {
@@ -364,21 +370,49 @@ export function DotWordmark({ text }: DotWordmarkProps) {
       return moving;
     };
 
+    const isSettled = () => dir === 0 && vt >= ENTRANCE_MS;
+
+    const settle = () => {
+      dir = 0;
+      vt = ENTRANCE_MS;
+      setState("done");
+      drawStatic();
+    };
+    const rearm = () => {
+      dir = 0;
+      vt = 0;
+      setState("armed");
+      ctx.clearRect(0, 0, W, H);
+    };
+
+    // Clear any pointer disturbance so a replayed entrance starts from clean dots.
+    const resetHover = () => {
+      pointer = null;
+      for (const j of active) {
+        offDX[j] = 0;
+        offDY[j] = 0;
+        heat[j] = 0;
+        swell[j] = 1;
+        isActive[j] = 0;
+      }
+      active = [];
+    };
+
     const loop = (now: number) => {
       raf = 0;
       if (disposed || !built) return;
-      if (!entered) return;
-      const playing = now - entranceStart < WAVE_MS + ROW_MS + JITTER_MS + DOT_MS + 40;
-      if (playing) {
-        drawEntrance(now);
-        raf = requestAnimationFrame(loop);
+      if (dir !== 0) {
+        vt = Math.min(ENTRANCE_MS, Math.max(0, vt + dir * (now - lastNow)));
+        lastNow = now;
+        if (dir > 0 && vt >= ENTRANCE_MS) settle();
+        else if (dir < 0 && vt <= 0) rearm();
+        else {
+          drawEntrance(vt);
+          raf = requestAnimationFrame(loop);
+        }
         return;
       }
-      if (wrap.dataset.state === "playing") {
-        setState("done");
-        drawStatic();
-      }
-      if (drawHover()) raf = requestAnimationFrame(loop);
+      if (isSettled() && drawHover()) raf = requestAnimationFrame(loop);
     };
     const kick = () => {
       if (!raf && !disposed) raf = requestAnimationFrame(loop);
@@ -393,17 +427,29 @@ export function DotWordmark({ text }: DotWordmarkProps) {
       return Math.max(0, bottom - top) / r.height;
     };
 
-    const startEntrance = () => {
-      if (entered || !built || disposed) return;
-      entered = true;
+    const play = (direction: -1 | 1) => {
+      if (!built || disposed || dir === direction) return;
+      if (direction > 0 ? vt >= ENTRANCE_MS : vt <= 0) return;
+      if (direction < 0) resetHover();
+      dir = direction;
+      lastNow = performance.now();
       setState("playing");
-      entranceStart = performance.now();
       kick();
     };
 
     const checkReveal = () => {
-      if (entered || !built) return;
-      if (revealedShare() >= REVEAL_AT) startEntrance();
+      if (!built || reduce) return;
+      const share = revealedShare();
+      if (share >= REVEAL_AT) play(1);
+      else if (share <= 0) {
+        // Fully covered (or jumped away): reset silently, nobody can see a backwards run.
+        if (vt > 0 || dir !== 0) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+          resetHover();
+          rearm();
+        }
+      } else if (share <= HIDE_AT) play(-1);
     };
 
     let scrollQueued = false;
@@ -412,7 +458,7 @@ export function DotWordmark({ text }: DotWordmarkProps) {
         pointer = null;
         kick();
       }
-      if (entered || scrollQueued) return;
+      if (scrollQueued) return;
       scrollQueued = true;
       requestAnimationFrame(() => {
         scrollQueued = false;
@@ -465,6 +511,8 @@ export function DotWordmark({ text }: DotWordmarkProps) {
             pointer = null;
             kick();
           }
+          // Far off screen: get ready to play the entrance again.
+          checkReveal();
           return;
         }
         scheduleBuild();
@@ -479,7 +527,7 @@ export function DotWordmark({ text }: DotWordmarkProps) {
     io.observe(wrap);
 
     const onMove = (e: PointerEvent) => {
-      if (!entered || e.pointerType === "touch") return;
+      if (!isSettled() || e.pointerType === "touch") return;
       const r = canvas.getBoundingClientRect();
       const k = W / r.width;
       pointer = { x: (e.clientX - r.left) * k, y: (e.clientY - r.top) * k };
@@ -508,13 +556,13 @@ export function DotWordmark({ text }: DotWordmarkProps) {
         pointer = null;
         if (!build()) return;
         lastWidth = cssW;
-        if (reduce || entered) {
-          if (entered && wrap.dataset.state === "playing") {
-            entranceStart = -1e9;
-            setState("done");
-          }
-          drawStatic();
-        } else checkReveal();
+        if (reduce) drawStatic();
+        else if (dir > 0 || isSettled()) settle();
+        else {
+          // Leaving or armed: start over from no dots, then see whether it is uncovered.
+          rearm();
+          checkReveal();
+        }
       });
     });
     ro.observe(wrap);

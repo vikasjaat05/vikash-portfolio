@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
-import { useShowOnView } from "./reveal";
+import { useEffect, useRef, type ReactNode } from "react";
+import { useScrollReveal } from "./reveal";
 
 interface GrowCardProps {
   /** square: grows out of a small square near the bottom. narrow: opens sideways from a slim card. */
@@ -11,32 +11,40 @@ interface GrowCardProps {
 }
 
 /**
- * Dark card that opens up from a small shape the first time it scrolls into view, then lets
- * its content fade in (testimonials and the call-to-action card in the reference).
+ * Dark card that opens up from a small shape when it scrolls into view, then lets its content
+ * fade in (testimonials and the call-to-action card in the reference). Scrolled back out
+ * below the viewport it closes up again the same way, so it replays next time.
  */
 export function GrowCard({ variant, className = "", children }: GrowCardProps) {
-  const ref = useShowOnView<HTMLDivElement>("0px 0px -18% 0px");
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const ref = useScrollReveal<HTMLDivElement>({
+    rootMargin: "0px 0px -18% 0px",
+    // Once fully open, drop the clip so the card's shadow is no longer cut off.
+    onShow: (el) => {
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => {
+        if (el.dataset.shown === "true") el.dataset.done = "true";
+      }, 1500);
+    },
+    // Put the clip back first (same shape as fully open) so the close can transition from it.
+    onHide: (el) => {
+      clearTimeout(timer.current);
+      delete el.dataset.done;
+    },
+  });
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const done = () => {
-      el.dataset.done = "true";
-    };
     const onEnd = (e: TransitionEvent) => {
-      if (e.target === el && e.propertyName === "clip-path") done();
+      if (e.target === el && e.propertyName === "clip-path" && el.dataset.shown === "true") {
+        el.dataset.done = "true";
+      }
     };
-    // Once shown, drop the clip so the card's shadow is no longer cut off.
-    const mo = new MutationObserver(() => {
-      if (el.dataset.shown === "true" && !timer) timer = setTimeout(done, 1500);
-    });
-    mo.observe(el, { attributes: true, attributeFilter: ["data-shown"] });
     el.addEventListener("transitionend", onEnd);
     return () => {
-      mo.disconnect();
       el.removeEventListener("transitionend", onEnd);
-      if (timer) clearTimeout(timer);
+      clearTimeout(timer.current);
     };
   }, [ref]);
 

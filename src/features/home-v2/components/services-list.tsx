@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import type { ServiceRow } from "../data";
 import { ROUTES } from "@/lib/constants/routes";
-import { useShowOnView } from "./reveal";
+import { useScrollReveal } from "./reveal";
 
 interface ServicesListProps {
   rows: ServiceRow[];
@@ -19,7 +19,7 @@ interface ServicesListProps {
  */
 export function ServicesList({ rows }: ServicesListProps) {
   const listRef = useRef<HTMLUListElement>(null);
-  const revealRef = useShowOnView<HTMLDivElement>();
+  const revealRef = useScrollReveal<HTMLDivElement>();
   const previewRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<number | null>(null);
@@ -87,7 +87,7 @@ export function ServicesList({ rows }: ServicesListProps) {
   const shown = active !== null;
 
   return (
-    <div ref={revealRef} className="hv2-stagger-wrap relative">
+    <div ref={revealRef} className="hv2-stagger-wrap relative" style={{ "--n": rows.length } as CSSProperties}>
       <ul ref={listRef} className="relative">
         {rows.map((row, i) => (
           <li
