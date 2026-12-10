@@ -85,7 +85,7 @@ export async function POST(req: NextRequest) {
 
     let replyText = "";
     let suggestedActions: Array<{ label: string; url: string }> = [];
-    let updatedState = { ...conversationState };
+    const updatedState = { ...conversationState };
 
     // ----------------------------------------------------
     // STEP 1: USER TELLS THEIR NAME
@@ -123,7 +123,7 @@ export async function POST(req: NextRequest) {
       query.includes("kaam")
     ) {
       const nameTag = updatedState.salutation ? `${updatedState.salutation}, ` : "";
-      replyText = `${nameTag}Vikash Choudhary ke top projects me 'Flâneur Global' (luxury 3D jewelry Shopify store) aur 'Maison Nagi' (high-speed fashion brand) shamil hain. Maine screen par Selected Work ka button de diya hai, aap check kar sakte hain.`;
+      replyText = `${nameTag}Vikash Choudhary ke top projects me 'Flâneur Global' (luxury 3D jewelry Shopify store) aur 'UNIQ Motors' (WordPress auto repair site with service booking) shamil hain. Maine screen par Selected Work ka button de diya hai, aap check kar sakte hain.`;
       suggestedActions = [
         { label: "💼 View Selected Work", url: "/work" },
         { label: "✉️ Contact Vikash Choudhary", url: "/contact" },

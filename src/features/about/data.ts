@@ -16,7 +16,7 @@ export const ABOUT_HERO = {
   leadAfter:
     ", an independent Web & Shopify Developer from Alwar, Rajasthan. I specialize in building high-speed e-commerce stores, custom Liquid themes, and scalable Next.js web applications that convert visitors into revenue.",
   primary: { label: "View Resume (CV)", href: ROUTES.resume },
-  secondary: { label: "Explore Work (14)", href: ROUTES.work },
+  secondary: { label: "Explore Work (19)", href: ROUTES.work },
   video: {
     poster: "/images/about/about-hero-poster.webp",
     /** Re-encodes of the original 4K clip (no audio, faststart): 720p for phones, 1080p for larger screens. */

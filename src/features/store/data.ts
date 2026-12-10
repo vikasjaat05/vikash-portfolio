@@ -132,8 +132,8 @@ export interface RealClient {
 }
 
 export const REAL_CLIENTS: RealClient[] = [
-  { name: "Maison Nagi", location: "New York, USA", tag: "Luxury Fashion" },
-  { name: "Solax24 GmbH", location: "Vienna, Austria", tag: "CleanTech SaaS" },
+  { name: "UNIQ Motors", location: "Glendale, USA", tag: "Auto Repair" },
+  { name: "EV Buying Co.", location: "Hertford, UK", tag: "EV Lead Gen" },
   { name: "Flâneur Global", location: "Global / India", tag: "High-AOV Commerce" },
   { name: "Qudrat Studio", location: "Bangalore, India", tag: "Bio-Innovations" },
   { name: "Sag Harborhamptons", location: "Hamptons, USA", tag: "DTC Lifestyle" },

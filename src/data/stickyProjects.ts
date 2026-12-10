@@ -10,25 +10,19 @@ export type StickyProject = {
 export const STICKY_PROJECTS: StickyProject[] = [
   {
     number: "01",
-    category: "Shopify / Luxury E-Commerce",
-    name: "Maison Nagi",
-    liveUrl: "https://www.maisonnagi.com/",
-    col1: [
-      "https://res.cloudinary.com/dh0amtajw/image/upload/v1783577413/eda9108d-48f3-4060-878a-234360ddd785_toe3tv.png",
-      "https://res.cloudinary.com/dh0amtajw/image/upload/v1783577189/b67930ea-cd12-4142-b068-f009683ec548_p1nex0.png",
-    ],
-    col2: "https://res.cloudinary.com/dh0amtajw/image/upload/v1783577413/eda9108d-48f3-4060-878a-234360ddd785_toe3tv.png",
+    category: "WordPress / Automotive",
+    name: "UNIQ Motors",
+    liveUrl: "https://uniqmotors.com/",
+    col1: ["/images/projects/uniq-motors/desktop.webp", "/images/projects/uniq-motors/section.webp"],
+    col2: "/images/projects/uniq-motors/cover.webp",
   },
   {
     number: "02",
-    category: "Web Platform / CleanTech",
-    name: "Solax24 Energy",
-    liveUrl: "https://www.solax24.at/en",
-    col1: [
-      "https://res.cloudinary.com/dh0amtajw/image/upload/v1783577279/25b3c37a-add8-4e2e-920a-fa6239df736b_jyz3ni.png",
-      "https://res.cloudinary.com/dh0amtajw/image/upload/v1783576527/556aed7f-c087-46f1-801c-c8c3b753af25_qzqgo3.png",
-    ],
-    col2: "https://res.cloudinary.com/dh0amtajw/image/upload/v1783577279/25b3c37a-add8-4e2e-920a-fa6239df736b_jyz3ni.png",
+    category: "WordPress / 3D WebGL Product Site",
+    name: "RigX",
+    liveUrl: "https://rigxdigital.com/",
+    col1: ["/images/projects/rigx/desktop.webp", "/images/projects/rigx/section.webp"],
+    col2: "/images/projects/rigx/cover.webp",
   },
   {
     number: "03",
@@ -43,13 +37,10 @@ export const STICKY_PROJECTS: StickyProject[] = [
   },
   {
     number: "04",
-    category: "Spatial Audio / Music Web App",
-    name: "Avara — Sound of Emotion",
-    liveUrl: "https://avara-ashiq.vercel.app/",
-    col1: [
-      "https://res.cloudinary.com/dh0amtajw/image/upload/v1787134027/Screenshot_2026-08-18_at_6.09.38_PM_tbjwvk.png",
-      "https://res.cloudinary.com/dh0amtajw/image/upload/v1783576020/4c21a91e-61b4-43be-93f0-737063ae7c70_ylkfat.png",
-    ],
-    col2: "https://res.cloudinary.com/dh0amtajw/image/upload/v1787134027/Screenshot_2026-08-18_at_6.09.38_PM_tbjwvk.png",
+    category: "WordPress + WooCommerce / Hospitality",
+    name: "New York Cafe",
+    liveUrl: "https://newyorkcafe.co.uk/",
+    col1: ["/images/projects/new-york-cafe/desktop.webp", "/images/projects/new-york-cafe/section.webp"],
+    col2: "/images/projects/new-york-cafe/cover.webp",
   },
 ];

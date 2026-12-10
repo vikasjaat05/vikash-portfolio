@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { getAllProjectParams } from "@/data/portfolio";
 
 const BASE_URL = "https://vikash.website";
 
@@ -139,24 +140,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // Work Projects
-  const projectSlugs = [
-    { cat: "web", project: "maison-nagi" },
-    { cat: "web", project: "solax24" },
-    { cat: "web", project: "flaneur-global" },
-    { cat: "web", project: "flaneur-kara-gold" },
-    { cat: "web", project: "unphltered" },
-    { cat: "web", project: "sag-harbor-decor" },
-    { cat: "web", project: "qudrat" },
-    { cat: "web", project: "ptacustom" },
-    { cat: "web", project: "the-one-pill" },
-    { cat: "web", project: "qudrat-studio" },
-    { cat: "web", project: "hallmark-gold" },
-    { cat: "web", project: "american-bullion-brokers" },
-    { cat: "web", project: "zhongpan-client" },
-    { cat: "app", project: "avara-sound-of-emotion" },
-    { cat: "app", project: "khushbu-choudhary" },
-  ];
+  // Work Projects (from the portfolio data, so removed projects drop out automatically)
+  const projectSlugs = getAllProjectParams().map((p) => ({ cat: p.slug, project: p.project }));
 
   const projectRoutes: MetadataRoute.Sitemap = projectSlugs.map((p) => ({
     url: `${BASE_URL}/work/${p.cat}/${p.project}`,

@@ -50,7 +50,7 @@ export const FOUNDERS: Founder[] = [
     ],
     stats: [
       { value: 1.5, suffix: "+", label: "Years Experience" },
-      { value: 14, suffix: "+", label: "Live Stores & Sites" },
+      { value: 19, suffix: "+", label: "Live Stores & Sites" },
       { value: 98, suffix: "%", label: "Client Satisfaction" },
     ],
     gradient: "linear-gradient(160deg, #1a1a1a 0%, #e10600 140%)",

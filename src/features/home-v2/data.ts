@@ -47,18 +47,16 @@ export interface CarouselImage {
 }
 
 export const HERO_CAROUSEL: CarouselImage[] = [
-  { src: IMAGES.maisonNagi, alt: "Maison Nagi Shopify store on laptop and phone", position: "30% 50%" },
+  { src: IMAGES.uniqMotors, alt: "UNIQ Motors auto repair website on laptop and phone", position: "30% 50%" },
   { src: IMAGES.flaneur, alt: "Flâneur Global jewellery store mockup", position: "50% 50%" },
+  { src: IMAGES.rigx, alt: "RigX 3D product website on laptop and phone", position: "45% 50%" },
   { src: IMAGES.avara, alt: "Avara music web app interface", position: "20% 50%" },
-  { src: IMAGES.solax, alt: "Solax24 Energy website on several devices", position: "35% 50%" },
+  { src: IMAGES.evBuyingCo, alt: "EV Buying Co. website on laptop and phone", position: "40% 50%" },
   { src: IMAGES.onePill, alt: "The One Pill supplement store mockup", position: "60% 50%" },
-  { src: IMAGES.pta, alt: "PTA Custom apparel store mockup", position: "40% 50%" },
-  { src: IMAGES.karaGold, alt: "Kara Gold jewellery collection page", position: "70% 50%" },
-  { src: IMAGES.qudrat, alt: "Qudrat Foundation website mockup", position: "35% 50%" },
+  { src: IMAGES.neope, alt: "Neope payments website on laptop and phone", position: "88% 50%" },
+  { src: IMAGES.newYorkCafe, alt: "New York Cafe restaurant website on laptop and phone", position: "35% 50%" },
   { src: IMAGES.sagHarbor, alt: "Sag Harbor Decor furniture store mockup", position: "45% 50%" },
-  { src: IMAGES.unphltered, alt: "Unphltered streetwear store mockup", position: "30% 50%" },
-  { src: IMAGES.americanBullion, alt: "American Bullion Brokers website", position: "55% 50%" },
-  { src: IMAGES.khushbu, alt: "Khushbu Choudhary media kit website", position: "60% 50%" },
+  { src: IMAGES.kelpie, alt: "Kelpie Landscape & Build website on laptop and phone", position: "30% 50%" },
 ];
 
 export interface BrandMark {
@@ -69,16 +67,18 @@ export interface BrandMark {
 export const BRANDS_LABEL = "Brands I've built for";
 
 export const BRANDS: BrandMark[] = [
-  { name: "Maison Nagi", style: "serif" },
-  { name: "SOLAX24", style: "wide" },
+  { name: "UNIQ Motors", style: "wide" },
   { name: "Flâneur", style: "serif" },
+  { name: "RigX", style: "bold" },
   { name: "The One Pill", style: "bold" },
-  { name: "PTA Custom", style: "wide" },
-  { name: "Qudrat", style: "light" },
+  { name: "EV Buying Co.", style: "mono" },
+  { name: "New York Cafe", style: "serif" },
+  { name: "Neope", style: "light" },
   { name: "American Bullion", style: "bold" },
+  { name: "KELPIE", style: "wide" },
   { name: "Sag Harbor Decor", style: "serif" },
-  { name: "Hallmark Gold", style: "mono" },
-  { name: "UNPHLTERED", style: "wide" },
+  { name: "Arlo Fulfilment", style: "light" },
+  { name: "Qudrat", style: "light" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -119,21 +119,25 @@ const DEFAULT_CROPS: [string, string, string] = ["10% 50%", "48% 50%", "90% 50%"
 
 /** Card copy and colours per project slug. Order here is the order in the work slider. */
 const PROJECT_CARD_META: Record<string, ProjectCardMeta> = {
-  "maison-nagi": { subtitle: "Luxury fashion on Shopify Plus", crops: ["8% 50%", "45% 50%", "92% 50%"], tint: "rgba(214, 186, 140, 0.55)" },
-  solax24: { subtitle: "Clean-tech platform in Next.js", tint: "rgba(120, 190, 150, 0.5)" },
+  "uniq-motors": { subtitle: "Auto repair site with service inquiry", crops: ["10% 50%", "45% 50%", "88% 50%"], tint: "rgba(225, 60, 70, 0.45)" },
   "flaneur-global": { subtitle: "Fine silver, gold and colour configurator", crops: ["12% 50%", "45% 50%", "88% 50%"], tint: "rgba(226, 170, 190, 0.5)" },
+  rigx: { subtitle: "3D character tech with a live WebGL hero", crops: ["10% 50%", "45% 50%", "88% 50%"], tint: "rgba(70, 170, 240, 0.45)" },
+  "ev-buying-co": { title: "EV Buying Co.", subtitle: "EV buyer lead site in Next.js", tint: "rgba(170, 220, 80, 0.45)" },
   "the-one-pill": { subtitle: "DTC supplement subscriptions", crops: ["10% 50%", "50% 50%", "90% 50%"], tint: "rgba(150, 175, 200, 0.5)" },
-  ptacustom: { subtitle: "Custom team apparel builder", crops: ["8% 50%", "45% 50%", "92% 50%"], tint: "rgba(220, 120, 110, 0.45)" },
+  neope: { subtitle: "Payments platform site in Next.js", tint: "rgba(140, 90, 230, 0.5)" },
+  "new-york-cafe": { subtitle: "Cafe site with booking and order and collect", tint: "rgba(170, 50, 60, 0.45)" },
   "avara-sound-of-emotion": { title: "Avara", subtitle: "Spatial audio music web app", crops: ["5% 40%", "50% 40%", "95% 40%"], tint: "rgba(160, 120, 230, 0.5)" },
+  "kelpie-build": { title: "Kelpie", subtitle: "Landscaping and groundworks site", tint: "rgba(200, 160, 80, 0.45)" },
+  thrillpay: { subtitle: "Payments, deals and local discovery app", tint: "rgba(190, 110, 240, 0.45)" },
+  "arlo-fulfilment": { subtitle: "Family-run 3PL warehouse site", tint: "rgba(200, 90, 50, 0.45)" },
   "flaneur-kara-gold": { title: "Flâneur Kara Gold", subtitle: "Luxury silk bedding collection", tint: "rgba(222, 196, 140, 0.5)" },
-  unphltered: { title: "Unphltered", subtitle: "Streetwear store with drop countdowns", tint: "rgba(140, 140, 140, 0.45)" },
+  "fishhawk-insurance": { title: "FishHawk Insurance", subtitle: "Florida insurance broker with address-first quotes", tint: "rgba(70, 120, 190, 0.45)" },
   "sag-harbor-decor": { subtitle: "Coastal home decor catalogue", tint: "rgba(130, 180, 210, 0.5)" },
-  qudrat: { subtitle: "Sustainable tableware brand site", tint: "rgba(140, 190, 120, 0.5)" },
-  "qudrat-studio": { subtitle: "Creative studio with motion type", tint: "rgba(120, 120, 120, 0.45)" },
-  "hallmark-gold": { subtitle: "Fine jewellery with live gold rates", tint: "rgba(220, 180, 90, 0.5)" },
+  "eagle-electrolysis": { subtitle: "Clinic site with booking and patient guide", tint: "rgba(200, 162, 122, 0.5)" },
   "american-bullion-brokers": { title: "American Bullion", subtitle: "Precious metals platform with live prices", tint: "rgba(200, 170, 110, 0.5)" },
   "khushbu-choudhary": { title: "Khushbu Choudhary", subtitle: "Creator media kit and rate card", tint: "rgba(230, 150, 190, 0.5)" },
-  "zhongpan-client": { title: "Zhongpan", subtitle: "Cross-border multi-currency store", tint: "rgba(210, 110, 100, 0.45)" },
+  qudrat: { subtitle: "Sustainable tableware brand site", tint: "rgba(140, 190, 120, 0.5)" },
+  "qudrat-studio": { subtitle: "Creative studio with motion type", tint: "rgba(120, 120, 120, 0.45)" },
 };
 
 /** Cloudinary original from the portfolio data, capped like the other homepage images. */
@@ -209,7 +213,7 @@ export const SERVICE_ROWS: ServiceRow[] = [
     text: "Custom Liquid themes, sections and checkout flows, without slow app bloat.",
     tags: ["Liquid", "Shopify Plus", "Custom sections"],
     highlight: "Headless ready",
-    image: IMAGES.maisonNagi,
+    image: IMAGES.flaneur,
   },
   {
     title: "Web Apps",
@@ -224,14 +228,14 @@ export const SERVICE_ROWS: ServiceRow[] = [
     sub: "Business sites and CMS",
     text: "WordPress sites your team can edit, with clean builds and no plugin mess.",
     tags: ["WordPress", "CMS", "Landing pages"],
-    image: IMAGES.qudrat,
+    image: IMAGES.newYorkCafe,
   },
   {
     title: "Speed & SEO",
     sub: "Core Web Vitals",
     text: "Sub-second loads and 95+ Lighthouse scores, so Google and buyers both stay.",
     tags: ["Core Web Vitals", "Technical SEO", "CRO"],
-    image: IMAGES.solax,
+    image: IMAGES.rigx,
   },
   {
     title: "Launch & Care",
@@ -343,7 +347,8 @@ export interface TestimonialItem {
   company: string;
   initials: string;
   color: string;
-  href: string;
+  /** Case study link; left out when the project is no longer in the portfolio. */
+  href?: string;
 }
 
 export const TESTIMONIALS_LABEL = "Testimonials";
@@ -357,7 +362,6 @@ export const TESTIMONIALS: TestimonialItem[] = [
     company: "Maison Nagi",
     initials: "ER",
     color: "#c9a46a",
-    href: ROUTES.caseStudy("web", "maison-nagi"),
   },
   {
     quote:
@@ -377,7 +381,6 @@ export const TESTIMONIALS: TestimonialItem[] = [
     company: "Solax24 Energy",
     initials: "MG",
     color: "#6fb58c",
-    href: ROUTES.caseStudy("web", "solax24"),
   },
   {
     quote:
@@ -482,7 +485,7 @@ export const STUDIO = {
 
 export const CTA = {
   pill: "Brands I've built for",
-  pillInitials: ["MN", "S24", "FG", "OP"],
+  pillInitials: ["UM", "RX", "FG", "OP"],
   lineOne: "Have an idea?",
   lineTwoPrefix: "Let's",
   rotating: ["build it.", "launch it.", "ship it.", "grow it."],
@@ -500,12 +503,12 @@ export interface StripTile {
 }
 
 export const PROJECT_STRIP: StripTile[] = [
-  { src: IMAGES.solax, alt: "Solax24 Energy website mockup", size: "wide" },
-  { src: IMAGES.qudrat, alt: "Qudrat website mockup", size: "stack", second: { src: IMAGES.unphltered, alt: "Unphltered store mockup" } },
-  { src: IMAGES.maisonNagi, alt: "Maison Nagi store mockup", size: "square" },
+  { src: IMAGES.uniqMotors, alt: "UNIQ Motors website mockup", size: "wide" },
+  { src: IMAGES.neope, alt: "Neope website mockup", size: "stack", second: { src: IMAGES.kelpie, alt: "Kelpie Landscape & Build website mockup" } },
+  { src: IMAGES.rigx, alt: "RigX website mockup", size: "square" },
   { src: IMAGES.flaneur, alt: "Flâneur Global store mockup", size: "wide" },
-  { src: IMAGES.pta, alt: "PTA Custom store mockup", size: "stack", second: { src: IMAGES.sagHarbor, alt: "Sag Harbor Decor store mockup" } },
+  { src: IMAGES.evBuyingCo, alt: "EV Buying Co. website mockup", size: "stack", second: { src: IMAGES.sagHarbor, alt: "Sag Harbor Decor store mockup" } },
   { src: IMAGES.onePill, alt: "The One Pill store mockup", size: "square" },
-  { src: IMAGES.americanBullion, alt: "American Bullion Brokers website", size: "wide" },
-  { src: IMAGES.karaGold, alt: "Kara Gold collection mockup", size: "square" },
+  { src: IMAGES.newYorkCafe, alt: "New York Cafe website mockup", size: "wide" },
+  { src: IMAGES.arlo, alt: "Arlo Fulfilment website mockup", size: "square" },
 ];

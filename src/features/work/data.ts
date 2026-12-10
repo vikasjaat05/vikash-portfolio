@@ -32,22 +32,23 @@ export const EXPERTISE_LABEL = "What We Do";
 export const GALLERY = {
   title: ["Crafted with precision."],
   searchLabel: "Search projects",
-  searchPlaceholder: "Search by brand, tech (Shopify, Next.js)...",
+  searchPlaceholder: "Search by brand, tech (Shopify, WordPress, Next.js)...",
   clear: "Clear",
   filtersLabel: "Filter projects",
   empty: "No projects match your search.",
   reset: "Reset Filters",
   caseStudy: "Read Case Study",
-  live: "Visit Live Store",
+  live: "Visit Live Site",
   wip: "In Dev",
   passwordPrefix: "Pass:",
 } as const;
 
-export type GalleryFilterId = "all" | "shopify" | "web" | "app";
+export type GalleryFilterId = "all" | "shopify" | "wordpress" | "web" | "app";
 
 export const GALLERY_FILTERS: readonly { id: GalleryFilterId; label: string }[] = [
   { id: "all", label: "All Projects" },
   { id: "shopify", label: "Shopify & E-Commerce" },
+  { id: "wordpress", label: "WordPress" },
   { id: "web", label: "Web Platforms & Next.js" },
   { id: "app", label: "Web Apps & Audio" },
 ];

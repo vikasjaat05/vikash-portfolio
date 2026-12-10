@@ -38,7 +38,7 @@ export const PRICING_FAQS = [
   {
     question: "Do you work with international clients across different time zones?",
     answer:
-      "Yes. Most of my client projects are based in the United States, United Kingdom, and Europe (such as Maison Nagi, The One Pill, Solax24, PTA Custom). I ensure smooth asynchronous communication with daily updates via Slack, WhatsApp, and email.",
+      "Yes. Most of my client projects are based in the United States, United Kingdom, and Europe (such as UNIQ Motors, The One Pill, EV Buying Co., New York Cafe). I ensure smooth asynchronous communication with daily updates via Slack, WhatsApp, and email.",
     category: "Collaboration",
   },
   {

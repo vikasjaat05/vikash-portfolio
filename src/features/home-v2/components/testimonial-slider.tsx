@@ -86,13 +86,15 @@ export function TestimonialSlider({ items }: TestimonialSliderProps) {
         })}
       </div>
 
-      <Link
-        href={item.href}
-        className="hv2-link mt-6 text-[14px] text-[var(--hv2-lime)]"
-      >
-        View project
-        <ArrowRight size={15} aria-hidden="true" />
-      </Link>
+      {item.href && (
+        <Link
+          href={item.href}
+          className="hv2-link mt-6 text-[14px] text-[var(--hv2-lime)]"
+        >
+          View project
+          <ArrowRight size={15} aria-hidden="true" />
+        </Link>
+      )}
     </div>
   );
 }

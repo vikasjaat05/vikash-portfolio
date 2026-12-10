@@ -1,6 +1,6 @@
 import { EXPERTISE } from "@/data/expertise";
 import type { Service } from "@/data/services";
-import { cld } from "@/lib/constants/media";
+import { IMAGES, cld } from "@/lib/constants/media";
 import { ROUTES } from "@/lib/constants/routes";
 import type { HeroClipSource } from "@/features/company/components/hero-clip";
 
@@ -53,22 +53,22 @@ export interface ServicePreview {
 
 const SERVICE_PREVIEWS: Record<string, ServicePreview> = {
   "Shopify & E-Commerce": {
-    title: "Maison Nagi",
-    client: "Maison Nagi (US / Global)",
-    tag: "Shopify Plus / Custom Liquid",
-    imageUrl: cld("v1783577413/eda9108d-48f3-4060-878a-234360ddd785_toe3tv.png", 900),
-    slug: ROUTES.caseStudy("web", "maison-nagi"),
-    metric: "0.6s Load Time • +38% Mobile Conversion",
+    title: "Sag Harbor Decor",
+    client: "Sag Harbor Decor (US / Hamptons NY)",
+    tag: "Shopify / Home Decor",
+    imageUrl: cld("v1783577015/e7e8aa79-c5bd-4a65-b0ae-06dc47b98be7_rmq3nb.png", 900),
+    slug: ROUTES.caseStudy("web", "sag-harbor-decor"),
+    metric: "Custom Shopify store • Furniture and decor catalogue",
     turnaround: "2-4 Weeks",
     idealFor: "Luxury brands, high-growth DTC stores & global merchants",
   },
   "Web Applications": {
-    title: "Solax24 Energy",
-    client: "Solax24 GmbH (Austria / Europe)",
-    tag: "Next.js 15 / CleanTech Platform",
-    imageUrl: cld("v1783577279/25b3c37a-add8-4e2e-920a-fa6239df736b_jyz3ni.png", 900),
-    slug: ROUTES.caseStudy("web", "solax24"),
-    metric: "99/100 Lighthouse • 3.2x Inquiries",
+    title: "ThrillPay",
+    client: "ThrillPay Inc.",
+    tag: "Next.js / Payments Web App",
+    imageUrl: IMAGES.thrillpay,
+    slug: ROUTES.caseStudy("app", "thrillpay"),
+    metric: "Stripe QR payments • Public vendor and deals explorer",
     turnaround: "3-6 Weeks",
     idealFor: "SaaS startups, enterprise tools, portals & complex web apps",
   },
@@ -101,7 +101,7 @@ export function getServicePreview(service: Service): ServicePreview {
       title: service.title,
       client: "Curated Client Project",
       tag: service.subtitle ?? "Engineered Solution",
-      imageUrl: cld("v1783577413/eda9108d-48f3-4060-878a-234360ddd785_toe3tv.png", 900),
+      imageUrl: IMAGES.uniqMotors,
       slug: SERVICE_LINKS[service.title] ?? ROUTES.work,
       metric: "Engineered for Speed & Conversion",
       turnaround: "2-4 Weeks",

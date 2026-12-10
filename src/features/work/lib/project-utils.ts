@@ -27,11 +27,13 @@ export function projectDomain(item: PortfolioItem): string {
 const hasTag = (item: PortfolioItem, ...needles: string[]) =>
   item.tags.some((t) => needles.some((n) => t.toLowerCase().includes(n)));
 
-/** Tab rules of the old gallery, unchanged. */
+/** Tab rules of the gallery (WooCommerce counts as e-commerce; WordPress has its own tab). */
 export function matchesFilter(item: GalleryProject, filter: GalleryFilterId): boolean {
   switch (filter) {
     case "shopify":
-      return hasTag(item, "shopify", "e-commerce") || Boolean(item.liveUrl?.includes("shopify.com"));
+      return hasTag(item, "shopify", "e-commerce", "woocommerce") || Boolean(item.liveUrl?.includes("shopify.com"));
+    case "wordpress":
+      return hasTag(item, "wordpress");
     case "web":
       return hasTag(item, "next.js", "react", "web platform", "cleantech");
     case "app":

@@ -76,7 +76,7 @@ export const WHAT_WE_DO = {
 export interface StudioProject {
   slug: string;
   title: string;
-  /** Width-capped Cloudinary URL. */
+  /** Width-capped Cloudinary URL, or a local /images/projects path. */
   image: string;
   /** Larger version for the wide first card / hero frame. */
   imageLarge: string;
@@ -88,12 +88,14 @@ const webProjects = WORK_CATEGORIES[0].items;
 
 function toProject(item: (typeof webProjects)[number]): StudioProject | null {
   if (!item.imageUrl) return null;
+  // Local mockups (/images/projects/...) are served as-is; next/image resizes them.
+  const local = item.imageUrl.startsWith("/");
   const path = cldPath(item.imageUrl);
   return {
     slug: item.slug,
     title: plainTitle(item.title),
-    image: cld(path, 700),
-    imageLarge: cld(path, 1800),
+    image: local ? item.imageUrl : cld(path, 700),
+    imageLarge: local ? item.imageUrl : cld(path, 1800),
     tag: item.tags[0] ?? "",
     href: ROUTES.caseStudy("web", item.slug),
   };
@@ -116,7 +118,7 @@ export const SELECTED_WORK = {
   title: ["Proof is in", "the pixels."],
   link: { label: "See all projects", href: ROUTES.work },
   caption: "Selected project",
-  projects: ["maison-nagi", "solax24", "flaneur-global"]
+  projects: ["uniq-motors", "rigx", "flaneur-global"]
     .map((slug) => webProjects.find((item) => item.slug === slug))
     .map((item) => (item ? toProject(item) : null))
     .filter(isProject),
