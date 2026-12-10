@@ -1,0 +1,323 @@
+/* Orbit of project cards from the old agency hero (AgencyOrbitHero), now inside the v2
+   PageHero media frame. Geometry and motion are the original ones; only the frame changed. */
+
+.frame {
+  position: relative;
+  height: 560px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #020305 0%, #04070c 48%, #08121d 100%);
+  isolation: isolate;
+}
+
+.frame::before {
+  position: absolute;
+  inset: 20% -20% 0;
+  content: "";
+  background: radial-gradient(ellipse at 50% 100%, rgba(212, 245, 60, 0.12), transparent 56%);
+  pointer-events: none;
+}
+
+.stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  border-radius: 50%;
+  background: #fff;
+  pointer-events: none;
+}
+
+.visual {
+  /* Fixed scene height anchored to the frame bottom, so scaling it up on big screens
+     keeps the ring and the browser in the same place relative to each other. */
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 560px;
+  transform-origin: 50% 100%;
+}
+
+.ring {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  perspective: 900px;
+  perspective-origin: 50% 145%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.card {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  width: 170px;
+  height: 265px;
+  margin-left: -85px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: #15232c;
+  box-shadow:
+    0 24px 46px rgba(0, 0, 0, 0.6),
+    0 3px 8px rgba(0, 0, 0, 0.5);
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  visibility: hidden;
+  will-change: transform;
+}
+
+.cardShade {
+  position: absolute;
+  inset: 25% 0 0;
+  background: linear-gradient(transparent, rgba(3, 10, 20, 0.87));
+}
+
+.cardCopy {
+  position: absolute;
+  right: 10px;
+  bottom: 13px;
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #fff;
+  text-align: left;
+}
+
+.cardCopy small {
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cardCopy strong {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.browser {
+  position: absolute;
+  z-index: 100;
+  right: 50%;
+  bottom: -70px;
+  display: block;
+  width: min(860px, 78%);
+  height: 325px;
+  overflow: hidden;
+  border: 1px solid rgba(200, 230, 245, 0.19);
+  border-bottom: 0;
+  border-radius: 25px 25px 0 0;
+  background: #151b26;
+  box-shadow: 0 -14px 44px rgba(0, 0, 0, 0.55);
+  color: #fff;
+  transform: translateX(50%);
+}
+
+.browserBar {
+  position: relative;
+  display: flex;
+  height: 43px;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(25, 31, 54, 0.97), rgba(15, 19, 38, 0.95));
+}
+
+.browserDots {
+  position: absolute;
+  left: 26px;
+  display: flex;
+  gap: 5px;
+}
+
+.browserDots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ee5c62;
+}
+
+.browserDots i:nth-child(2) {
+  background: #f6b719;
+}
+
+.browserDots i:nth-child(3) {
+  background: #12c02f;
+}
+
+.browserAddress {
+  display: grid;
+  width: 43%;
+  min-width: 240px;
+  height: 27px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 7px;
+  background: #090e1d;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.browserArrow {
+  position: absolute;
+  right: 24px;
+  opacity: 0.8;
+  transition: transform 200ms ease;
+}
+
+.browser:hover .browserArrow,
+.browser:focus-visible .browserArrow {
+  transform: translate(2px, -2px);
+}
+
+.browserPage {
+  position: relative;
+  display: block;
+  height: calc(100% - 43px);
+  overflow: hidden;
+  border: 7px solid #0c1420;
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: #1a2734;
+}
+
+.browserPage::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(3, 9, 20, 0.08) 20%, rgba(3, 9, 20, 0.82));
+  content: "";
+}
+
+.browserCaption {
+  position: absolute;
+  z-index: 1;
+  right: 24px;
+  bottom: 96px;
+  left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+
+.browserCaption {
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+}
+
+.browserCaption small {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.browserCaption strong {
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+@media (max-width: 700px) {
+  .frame {
+    height: 440px;
+  }
+
+  .visual {
+    height: 440px;
+  }
+
+  .ring {
+    perspective: 740px;
+    perspective-origin: 50% 150%;
+  }
+
+  .card {
+    top: 36px;
+    width: 126px;
+    height: 205px;
+    margin-left: -63px;
+  }
+
+  .cardCopy strong {
+    font-size: 12px;
+  }
+
+  .cardCopy small {
+    font-size: 6px;
+  }
+
+  .browser {
+    bottom: -60px;
+    width: calc(100% - 24px);
+    height: 260px;
+    border-radius: 21px 21px 0 0;
+  }
+
+  .browserAddress {
+    width: 62%;
+    min-width: 0;
+    padding-inline: 8px;
+    font-size: 8px;
+    text-overflow: ellipsis;
+  }
+
+  .browserDots {
+    left: 16px;
+    gap: 4px;
+  }
+
+  .browserDots i {
+    width: 6px;
+    height: 6px;
+  }
+
+  .browserArrow {
+    right: 13px;
+    width: 14px;
+  }
+
+  .browserCaption {
+    right: 15px;
+    bottom: 80px;
+    left: 15px;
+  }
+
+  .browserCaption strong {
+    font-size: 20px;
+  }
+}
+
+/* Big screens: same scene, scaled up from the bottom edge so it fills the wider frame. */
+@media (min-width: 2200px) {
+  .frame {
+    height: 720px;
+  }
+
+  .visual {
+    transform: scale(1.28);
+  }
+}
+
+@media (min-width: 3000px) {
+  .frame {
+    height: 900px;
+  }
+
+  .visual {
+    transform: scale(1.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .browserArrow {
+    transition: none;
+  }
+}
